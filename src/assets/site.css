@@ -450,6 +450,3 @@ ul,ol{margin:0;padding:0}
 .consent details[open]>p{margin-top:.75rem}
 .consent details[open]>button{margin-top:.75rem}
 @media(min-width:800px){.consent{grid-template-columns:1fr auto auto;align-items:center;gap:1rem}.consent details[open]{grid-column:1/-1}}
-
-@media (min-width:1200px) and (max-width:1499px){.nav,.header__cta{display:none}.menu-btn{display:inline-flex}}@media(min-width:1500px){.nav ul{gap:clamp(.65rem,1.1vw,1.3rem)}}
-
