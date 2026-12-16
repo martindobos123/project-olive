@@ -1,5 +1,5 @@
-export const rates = [[12990,10990,8990],[17990,15990,13990],[32990,28990,24990]];
-export const quotePrice = (a,i) => Math.round(estimate(a,rates[i])*(i===1?.9:1));
+export const rates = [[12990,10990,8990],[16191,14391,12591],[32990,28990,24990]];
+export const quotePrice = (a,i) => Math.round(estimate(a,rates[i]));
 export const sliderToArea = p => Math.round(p<=100?10+p*.25:p<=200?35+(p-100)*.25:60+(p-200)*1.4);
 export const areaToSlider = a => a<=35?(a-10)*4:a<=60?100+(a-35)*4:200+(a-60)/1.4;
 export function estimate(a,r) {
@@ -43,8 +43,6 @@ if (typeof document !== 'undefined') {
       number.value = String(size);
       rates.forEach((rate,index) => {
         const total = quotePrice(size,index);
-        const original = document.querySelector('[data-original="'+index+'"]');
-        if(original) original.textContent = format(estimate(size,rate));
         document.querySelector('[data-price="'+index+'"]').textContent = format(total);
         document.querySelector('[data-unit="'+index+'"]').textContent = format(Math.round(total/size))+'/m²';
       });
