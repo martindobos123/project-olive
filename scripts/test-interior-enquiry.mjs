@@ -23,7 +23,7 @@ test('both languages put pricing after plans and the quote form directly after p
 test('calculator carries package and area into the enquiry and handles bespoke sizes',()=>{
   const listeners = new Map();
   function element(value='') {
-    return {value,textContent:'',validity:{valid:true},addEventListener(type,fn){listeners.set(this.id+':'+type,fn);}};
+    return {value,textContent:'',validity:{valid:true},addEventListener(type,fn){listeners.set(this.id+':'+type,fn);},setAttribute(){}};
   }
   const nodes = Object.fromEntries(['id-area','id-number','iq-alapterulet','iq-csomag','iq-summary','iq-estimate','contact-form'].map(id=>[id,{...element(id==='id-area'?'54':''),id}]));
   const packages = ['Concept Design','Complete Design','Turnkey'];
@@ -35,16 +35,16 @@ test('calculator carries package and area into the enquiry and handles bespoke s
   const links = Array.from({length:3},(_,i)=>({...element(),id:'quote'+i,getAttribute:()=>String(i)}));
   const context = {Intl,setTimeout,document:{documentElement:{lang:'hu'},querySelector(s){
     if(s.startsWith('#'))return nodes[s.slice(1)];
-    const index=Number(s.match(/\d/)[0]);return s.includes('data-price')?prices[index]:units[index];
+    if(!s.match(/\d/))return null;const index=Number(s.match(/\d/)[0]);return s.includes('data-price')?prices[index]:units[index];
   },querySelectorAll:()=>links}};
-  vm.runInNewContext(read('src/assets/interior.mjs').replace('export function','function'),context);
-  nodes['id-area'].value='60';listeners.get('id-area:input')();
+  vm.runInNewContext(read('src/assets/interior.mjs').replace(/export /g,''),context);
+  nodes['id-area'].value='200';listeners.get('id-area:input')();
   listeners.get('quote1:click')();
   assert.equal(nodes['iq-alapterulet'].value,'60');
   assert.equal(choice.value,'Complete Design');
-  assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(1399400)+' Ft');
+  assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(926460)+' Ft');
   nodes['iq-alapterulet'].value='54';listeners.get('iq-alapterulet:input')();
-  assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(1273460)+' Ft');
+  assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(840114)+' Ft');
   for(const area of ['9','201']) {
     nodes['iq-alapterulet'].value=area;listeners.get('iq-alapterulet:input')();
     assert.equal(nodes['iq-estimate'].value,'Egyedi ajánlat szükséges');

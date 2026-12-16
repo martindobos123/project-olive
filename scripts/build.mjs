@@ -64,6 +64,7 @@ function layout(page, lang) {
   const hreflang = alternates
     ? [...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}${alternates[l]}">`), `<link rel="alternate" hreflang="x-default" href="${site.url}${alternates.hu}">`].join('\n')
     : '';
+  const pageCsp = page.interiorAssets ? CSP.replace(`frame-src ${sources.frame}`, `frame-src ${sources.frame === "'none'" ? "" : sources.frame + " "}https://www.coohom.com`) : CSP;
   const og = img(page.ogImage);
   if (!og.og) throw new Error(`${page.path}: az OG-képnek (${page.ogImage}) nincs -og.jpg változata (image-sources.json: "og": true)`);
   const ogUrl = `${site.url}/images/projects/${page.ogImage}-og.jpg`;
@@ -72,7 +73,7 @@ function layout(page, lang) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta http-equiv="Content-Security-Policy" content="${pageCsp}">
 <meta name="referrer" content="origin">
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
@@ -150,3 +151,4 @@ out('site.webmanifest', JSON.stringify({
 }, null, 2) + '\n');
 
 console.log(`${pages.length} oldal + átirányítás, sitemap, robots, manifest kész.`);
+
