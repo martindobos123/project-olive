@@ -34,9 +34,9 @@ export const site = {
   // key = route-kulcs (src/i18n.mjs); hash = horgony a céloldalon
   nav: [
     { label: { hu: 'Szolgáltatások', en: 'Services' }, key: 'services' },
-    { label: { hu: 'Lakberendezés', en: 'Interior design' }, key: 'interior' },
     { label: { hu: 'Projektek', en: 'Projects' }, key: 'projects' },
     { label: { hu: 'Értéknövelés', en: 'Sell your apartment' }, key: 'valueEnhancement' },
+    { label: { hu: 'Lakberendezés', en: 'Interior design' }, key: 'interior' },
     { label: { hu: 'Befektetőknek', en: 'Investors' }, key: 'investors' },
     { label: { hu: 'Rólunk', en: 'About' }, key: 'about' },
     { label: { hu: 'Kapcsolat', en: 'Contact' }, key: 'contact' },
@@ -79,3 +79,4 @@ export const why = [
   { hu: 'A műszaki részletekre és a berendezésre is figyelünk', en: 'Attention to both the building work and the furnishings' },
   { hu: 'Egyszerre kevés munkát vállalunk, hogy mindegyikre legyen időnk', en: 'Only a few projects at a time, so we have time for each one' },
 ];
+

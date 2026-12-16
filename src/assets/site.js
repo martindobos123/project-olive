@@ -10,7 +10,7 @@
     sending: 'Sending…',
     sent: 'Thank you, your message has arrived. We will be in touch soon.',
     failed: 'We could not send your message right now. Please email or call us — you will find our details below.',
-    labels: { nev: 'Name', email: 'Email', telefon: 'Phone', helyszin: 'Property location', szolgaltatas: 'Service', kezdes: 'Planned start', keret: 'Estimated budget', leiras: 'Description' },
+    labels: { nev: 'Name', email: 'Email', telefon: 'Phone', helyszin: 'Property location', szolgaltatas: 'Service / package', alapterulet: 'Area (m²)', kalkulalt_dij: 'Indicative gross service fee', kezdes: 'Planned start', keret: 'Estimated budget', leiras: 'Description' },
     subject: 'Project enquiry — ',
     mailto: function (to) { return 'We opened your email app with a pre-filled message — press send to deliver it. If it did not open, write to us directly at ' + to + '.'; },
   } : {
@@ -20,7 +20,7 @@
     sending: 'Küldés…',
     sent: 'Köszönjük, az üzenet megérkezett. Hamarosan jelentkezünk.',
     failed: 'Az üzenetet most nem sikerült elküldeni. Kérjük, írjon e-mailt vagy hívjon minket — az elérhetőségeket lent találja.',
-    labels: { nev: 'Név', email: 'E-mail', telefon: 'Telefon', helyszin: 'Ingatlan helye', szolgaltatas: 'Érdekelt szolgáltatás', kezdes: 'Tervezett kezdés', keret: 'Becsült keret', leiras: 'Leírás' },
+    labels: { nev: 'Név', email: 'E-mail', telefon: 'Telefon', helyszin: 'Ingatlan helye', szolgaltatas: 'Szolgáltatás / csomag', alapterulet: 'Alapterület (m²)', kalkulalt_dij: 'Tájékoztató bruttó szolgáltatási díj', kezdes: 'Tervezett kezdés', keret: 'Becsült keret', leiras: 'Leírás' },
     subject: 'Projekt-megkeresés — ',
     mailto: function (to) { return 'Megnyitottuk a levelezőprogramját egy előre kitöltött üzenettel — a küldés gombbal juttathatja el hozzánk. Ha nem nyílt meg, írjon közvetlenül a ' + to + ' címre.'; },
   };
@@ -50,7 +50,7 @@
       if (e.target === mnav) mnav.close(); // a háttérre kattintás bezár
       if (e.target.closest('a')) mnav.close();
     });
-    window.addEventListener('resize', function () { if (window.innerWidth >= 1200 && mnav.open) mnav.close(); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1280 && mnav.open) mnav.close(); });
   } else if (menuBtn) {
     menuBtn.addEventListener('click', function () { window.location.href = T.contact; });
   }
@@ -222,7 +222,7 @@
         if (v) lines.push(labels[k] + ': ' + v);
       });
       var to = form.getAttribute('data-mailto');
-      var href = 'mailto:' + to + '?subject=' + encodeURIComponent(T.subject + (data.get('helyszin') || '')) + '&body=' + encodeURIComponent(lines.join('\n'));
+      var href = 'mailto:' + to + '?subject=' + encodeURIComponent((form.getAttribute('data-subject') || T.subject) + (data.get('helyszin') || '')) + '&body=' + encodeURIComponent(lines.join('\n'));
       status.textContent = T.mailto(to);
       if (window.ufsMeasurement) window.ufsMeasurement.track('email_draft_open', { form_id: 'contact' });
       window.location.href = href;
@@ -230,6 +230,3 @@
   }
 
 })();
-
-/* Compatibility for previously generated static pages; future builds include this link natively. */
-(function(){var hu=document.documentElement.lang==='hu',href=hu?'/lakberendezes/':'/en/interior-design/',label=hu?'Lakberendezés':'Interior design';document.querySelectorAll('.nav ul,.mnav nav ul,.footer nav ul').forEach(function(ul){if(ul.querySelector('a[href="'+href+'"]'))return;var a=document.createElement('a'),li=document.createElement('li');a.href=href;a.textContent=label;li.appendChild(a);var first=ul.querySelector('a[href="'+(hu?'/projektek/':'/en/projects/')+'"]');if(first)ul.insertBefore(li,first.closest('li'));else ul.appendChild(li);});})();

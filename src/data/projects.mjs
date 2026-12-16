@@ -21,8 +21,8 @@ export const projects = [
     location: { hu: 'Vámház körút, Kálvin tér környéke, Budapest', en: 'Vámház körút, near Kálvin tér, Budapest' },
     shortLocation: { hu: 'Budapest, Kálvin tér környéke', en: 'Budapest, near Kálvin tér' },
     summary: {
-      hu: 'Ezt a belvárosi lakást teljesen felújítottuk. A közel négyméteres belmagasságot egy új galériával használtuk ki, a lakás így 79 m²-es lett. A nagy ablakokhoz és a műemléki házhoz világos színeket, természetes anyagokat választottunk.',
-      en: 'We fully renovated this downtown apartment. A new gallery level made use of the almost four-metre ceiling height, bringing the floor area to 79 m². We chose light colours and natural materials to suit the large windows and the listed building.',
+      hu: 'Ezt a belvárosi lakást teljesen felújítottuk. A 4,6 méteres belmagasságot egy új galériával használtuk ki, a lakás így 79 m²-es lett. A nagy ablakokhoz és az épület karakteréhez világos színeket, természetes anyagokat választottunk.',
+      en: 'We fully renovated this downtown apartment. A new gallery level made use of the 4.6-metre ceiling height, bringing the floor area to 79 m². We chose light colours and natural materials to suit the large windows and the building\'s character.',
     },
     cardText: {
       hu: '79 m²-es belvárosi lakás egy Ybl Miklós tervezte műemléki épületben — belső második szinttel és fényaknával.',
@@ -45,15 +45,15 @@ export const projects = [
       { label: { hu: 'Alapterület', en: 'Floor area' }, value: { hu: '79 m² (eredetileg 58 m²)', en: '79 m² (originally 58 m²)' } },
       { label: { hu: 'Hálószobák', en: 'Bedrooms' }, value: '2' },
       { label: { hu: 'Fürdőszobák', en: 'Bathrooms' }, value: '2' },
-      { label: { hu: 'Belmagasság', en: 'Ceiling height' }, value: { hu: 'közel 4 m', en: 'almost 4 m' } },
-      { label: { hu: 'Épület', en: 'Building' }, value: { hu: 'Ybl Miklós tervezte műemléki ház', en: 'Listed building designed by Miklós Ybl' } },
+      { label: { hu: 'Belmagasság', en: 'Ceiling height' }, value: { hu: '4,6 m', en: '4.6 m' } },
+      { label: { hu: 'Épület', en: 'Building' }, value: { hu: 'Ybl Miklós tervezte saroképület', en: 'Corner building designed by Miklós Ybl' } },
       { label: { hu: 'Munka', en: 'Scope' }, value: { hu: 'Teljes enteriőrtervezés és felújítás', en: 'Complete interior design and renovation' } },
-      BUILD_TIME,
+      { label: { hu: 'Kivitelezési idő', en: 'Build time' }, value: { hu: '4 hónap', en: '4 months' } },
     ],
     starting: [
       {
-        hu: 'A lakás egy Ybl Miklós tervezte, műemléki saroképületben található, a Kálvin tér közelében. Az adottságok különlegesek voltak: közel négyméteres belmagasság, nagy, osztott ablakok és egy felülvilágítós fényakna.',
-        en: 'The apartment is in a listed corner building designed by Miklós Ybl, close to Kálvin tér. Its features were exceptional: ceilings almost four metres high, large divided windows and a skylit light well.',
+        hu: 'A lakás egy Ybl Miklós tervezte saroképületben található, a Kálvin tér közelében. Az adottságok különlegesek voltak: 4,6 méteres belmagasság, nagy, osztott ablakok és egy felülvilágítós fényakna.',
+        en: 'The apartment is in a corner building designed by Miklós Ybl, close to Kálvin tér. Its features were exceptional: 4.6-metre-high ceilings, large divided windows and a skylit light well.',
       },
       {
         hu: 'A felújítás előtt a lakás elhanyagolt állapotban volt: elavult gépészet és villamos hálózat, régi konyha és fürdőszoba, valamint egy rögtönzött, létrával megközelíthető galéria.',
@@ -62,7 +62,7 @@ export const projects = [
     ],
     goal: {
       hu: 'A nagy belmagasságot egy új lakószinttel szerettük volna kihasználni. Emellett a gépészetet és az elektromos hálózatot is felújítottuk, a berendezést pedig a régi házhoz illő anyagokból és színekből állítottuk össze.',
-      en: 'The aim was to turn the ceiling height into real living space, keep the character of the listed building, and create a calm, contemporary home built on natural materials — with up-to-date technical systems.',
+      en: 'The aim was to turn the ceiling height into real living space, keep the character of the building, and create a calm, contemporary home built on natural materials — with up-to-date technical systems.',
     },
     solutions: [
       {
@@ -383,3 +383,4 @@ export const projects = [
     story: null,
   },
 ];
+

@@ -1,3 +1,66 @@
-const rates=[[11990,9990,7990],[24990,20990,17990],[34990,29990,25990]];
-export function estimate(a,r){return Math.min(a,35)*r[0]+Math.min(Math.max(a-35,0),25)*r[1]+Math.max(a-60,0)*r[2];}
-if(typeof document!=='undefined'){const s=document.querySelector('#id-area'),n=document.querySelector('#id-number');if(s&&n){const hu=document.documentElement.lang==='hu',f=x=>new Intl.NumberFormat(hu?'hu-HU':'en-GB').format(x)+' Ft';function update(a){a=Math.max(10,Math.min(200,Math.round(Number(a)||10)));s.value=n.value=a;rates.forEach((r,i)=>{const total=estimate(a,r);document.querySelector('[data-price="'+i+'"]').textContent=f(total);document.querySelector('[data-unit="'+i+'"]').textContent=f(Math.round(total/a))+'/m²';document.querySelector('[data-quote="'+i+'"]').href='mailto:martin@urbanflipstudio.com?subject='+encodeURIComponent(hu?'Lakberendezési ajánlatkérés':'Interior design enquiry')+'&body='+encodeURIComponent(['Concept Design','Complete Design','Turnkey'][i]+' — '+a+' m² — '+f(total));});}s.addEventListener('input',()=>update(s.value));n.addEventListener('change',()=>update(n.value));n.addEventListener('input',()=>{if(+n.value>=10&&+n.value<=200)update(n.value);});update(s.value);}}
+const rates = [[11990,9990,7990],[24990,20990,17990],[34990,29990,25990]];
+export function estimate(a,r) {
+  return Math.min(a,35)*r[0] + Math.min(Math.max(a-35,0),25)*r[1] + Math.max(a-60,0)*r[2];
+}
+
+if (typeof document !== 'undefined') {
+  const slider = document.querySelector('#id-area');
+  const number = document.querySelector('#id-number');
+  const area = document.querySelector('#iq-alapterulet');
+  const choice = document.querySelector('#iq-csomag');
+  const summary = document.querySelector('#iq-summary');
+  const fee = document.querySelector('#iq-estimate');
+  const hu = document.documentElement.lang === 'hu';
+  const format = n => new Intl.NumberFormat(hu?'hu-HU':'en-GB').format(n)+' Ft';
+
+  function updateQuote() {
+    if (!area || !choice || !summary || !fee) return;
+    const index = choice.selectedOptions[0]?.getAttribute('data-package');
+    const size = Number(area.value);
+    const validSize = area.value !== '' && area.validity.valid;
+    if (validSize && size >= 10 && size <= 200 && index !== null && index !== undefined) {
+      const total = format(estimate(size,rates[Number(index)]));
+      fee.value = total;
+      summary.textContent = (hu?'Tájékoztató bruttó szolgáltatási díj: ':'Indicative gross service fee: ')+total;
+    } else {
+      const custom = !!choice.value && validSize;
+      fee.value = custom ? (hu?'Egyedi ajánlat szükséges':'Bespoke quote required') : '';
+      summary.textContent = custom
+        ? (hu?'Egyedi ajánlatot készítünk az egyeztetett feladatra.':'We will prepare a bespoke quote for the agreed scope.')
+        : (hu?'Adja meg az alapterületet és válasszon csomagot a tájékoztató díjhoz.':'Enter the area and choose a package to see an indicative fee.');
+    }
+  }
+
+  if (slider && number) {
+    function update(value) {
+      const size = Math.max(10,Math.min(200,Math.round(Number(value)||10)));
+      slider.value = number.value = String(size);
+      rates.forEach((rate,index) => {
+        const total = estimate(size,rate);
+        document.querySelector('[data-price="'+index+'"]').textContent = format(total);
+        document.querySelector('[data-unit="'+index+'"]').textContent = format(Math.round(total/size))+'/m²';
+      });
+      if (area) area.value = String(size);
+      updateQuote();
+    }
+    slider.addEventListener('input',()=>update(slider.value));
+    number.addEventListener('change',()=>update(number.value));
+    number.addEventListener('input',()=>{
+      if (number.validity.valid && number.value !== '') update(number.value);
+    });
+    document.querySelectorAll('[data-quote]').forEach(link=>{
+      link.addEventListener('click',()=>{
+        if (!choice || !area) return;
+        const option = choice.querySelector('[data-package="'+link.getAttribute('data-quote')+'"]');
+        if (option) choice.value = option.value;
+        area.value = slider.value;
+        updateQuote();
+      });
+    });
+    update(slider.value);
+  }
+  area?.addEventListener('input',updateQuote);
+  choice?.addEventListener('change',updateQuote);
+  document.querySelector('#contact-form')?.addEventListener('reset',()=>setTimeout(updateQuote,0));
+}
+
