@@ -14,7 +14,6 @@ if (typeof document !== 'undefined') {
   const summary = document.querySelector('#iq-summary');
   const fee = document.querySelector('#iq-estimate');
   const hu = document.documentElement.lang === 'hu';
-  document.querySelector('[data-load-tour]')?.addEventListener('click',event=>{const frame=document.querySelector('[data-tour-frame]');frame.src=frame.dataset.src;frame.hidden=false;event.currentTarget.hidden=true;});
   const format = n => new Intl.NumberFormat(hu?'hu-HU':'en-GB').format(n)+' Ft';
 
   function updateQuote() {
