@@ -10,6 +10,7 @@ export const t = (v) => (v && typeof v === 'object' && !Array.isArray(v) && 'hu'
 const ROUTES = {
   home: { hu: '/', en: '/en/' },
   services: { hu: '/szolgaltatasok/', en: '/en/services/' },
+  interior: { hu: '/lakberendezes/', en: '/en/interior-design/' },
   projects: { hu: '/projektek/', en: '/en/projects/' },
   about: { hu: '/rolunk/', en: '/en/about/' },
   contact: { hu: '/kapcsolat/', en: '/en/contact/' },

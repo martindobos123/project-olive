@@ -1,3 +1,4 @@
+import { interiorPage } from './interior-page.mjs';
 import { legalPages } from './legal-pages.mjs';
 // Oldalsablonok. Minden oldal: { key, path, title, description, ogImage, jsonLd, overlayHeader, body }.
 // A build nyelvenként egyszer hívja az allPages()-t (src/i18n.mjs → setLang); a key-ből jön a
@@ -519,7 +520,7 @@ ${PageHead({ eyebrow: '404', title: 'Ezt az oldalt nem találjuk', intro: 'Lehet
 
 export function allPages() {
   resetMidCta();
-  const pages = [home(), servicesPage(), projectsIndex(), ...projects.map(projectPage), about(), contact(), ...legalPages(), investorPage(), investorPage(true), ...projects.map(investorProjectPage), valueEnhancementPage()];
+  const pages = [home(), servicesPage(), projectsIndex(), ...projects.map(projectPage), about(), contact(), ...legalPages(), investorPage(), investorPage(true), ...projects.map(investorProjectPage), valueEnhancementPage(), interiorPage()];
   for (const p of pages) p.path = href(p.key);
   if (lang === 'hu') pages.push(notFound());
   return pages;

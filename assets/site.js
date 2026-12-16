@@ -230,3 +230,6 @@
   }
 
 })();
+
+/* Compatibility for previously generated static pages; future builds include this link natively. */
+(function(){var hu=document.documentElement.lang==='hu',href=hu?'/lakberendezes/':'/en/interior-design/',label=hu?'Lakberendezés':'Interior design';document.querySelectorAll('.nav ul,.mnav nav ul,.footer nav ul').forEach(function(ul){if(ul.querySelector('a[href="'+href+'"]'))return;var a=document.createElement('a'),li=document.createElement('li');a.href=href;a.textContent=label;li.appendChild(a);var first=ul.querySelector('a[href="'+(hu?'/projektek/':'/en/projects/')+'"]');if(first)ul.insertBefore(li,first.closest('li'));else ul.appendChild(li);});})();

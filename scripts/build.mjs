@@ -32,6 +32,8 @@ const assetSrc = {
   'site.js': readFileSync(join(ROOT, 'src', 'assets', 'site.js'), 'utf8'),
   'investor.css': readFileSync(join(ROOT, 'src', 'assets', 'investor.css'), 'utf8'),
   'investor.js': readFileSync(join(ROOT, 'src', 'assets', 'investor.mjs'), 'utf8'),
+  'interior.css': readFileSync(join(ROOT, 'src', 'assets', 'interior.css'), 'utf8'),
+  'interior.js': readFileSync(join(ROOT, 'src', 'assets', 'interior.mjs'), 'utf8'),
   'value.css': readFileSync(join(ROOT, 'src', 'assets', 'value-enhancement.css'), 'utf8'),
   'value.js': readFileSync(join(ROOT, 'src', 'assets', 'value-enhancement.mjs'), 'utf8'),
   // Régi /project-olive/ cím → projektoldal; a query stringet (pl. az OpenAI ?oppref=… attribúciós
@@ -95,6 +97,7 @@ ${PRELOAD_FONTS.map((f) => `<link rel="preload" href="/assets/fonts/${f}" as="fo
 <link rel="stylesheet" href="${assets['site.css']}">
 <script src="${assets['measurement.js']}" defer></script>
 ${page.investorAssets ? `<link rel="stylesheet" href="${assets['investor.css']}"><script type="module" src="${assets['investor.js']}"></script>` : ''}
+${page.interiorAssets ? `<link rel="stylesheet" href="${assets['interior.css']}"><script type="module" src="${assets['interior.js']}"></script>` : ''}
 ${page.valueAssets ? `<link rel="stylesheet" href="${assets['value.css']}"><script type="module" src="${assets['value.js']}"></script><script type="module" src="${assets['investor.js']}"></script>` : ''}
 <script src="${assets['site.js']}" defer></script>
 ${page.jsonLd.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}

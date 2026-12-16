@@ -58,6 +58,8 @@ export const services = [
   },
   {
     slug: 'lakberendezes',
+    pageKey: 'interior',
+    cta: { hu: 'Csomagok és árkalkulátor', en: 'Packages and price calculator' },
     title: { hu: 'Enteriőrtervezés és lakberendezés', en: 'Interior design and furnishing' },
     short: { hu: 'Lakberendezés', en: 'Interiors' },
     teaser: { hu: 'Segítünk kiválasztani a bútorokat, a színeket és a kiegészítőket.', en: 'Help choosing furniture, colours and finishing touches.' },

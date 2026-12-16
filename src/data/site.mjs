@@ -34,6 +34,7 @@ export const site = {
   // key = route-kulcs (src/i18n.mjs); hash = horgony a céloldalon
   nav: [
     { label: { hu: 'Szolgáltatások', en: 'Services' }, key: 'services' },
+    { label: { hu: 'Lakberendezés', en: 'Interior design' }, key: 'interior' },
     { label: { hu: 'Projektek', en: 'Projects' }, key: 'projects' },
     { label: { hu: 'Értéknövelés', en: 'Sell your apartment' }, key: 'valueEnhancement' },
     { label: { hu: 'Befektetőknek', en: 'Investors' }, key: 'investors' },
