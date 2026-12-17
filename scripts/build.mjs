@@ -27,6 +27,8 @@ if (process.env.OAI_PIXEL_ID || site.oaiPixelId || site.goatcounter || !/^https:
 const measurementPaths = LANGS.flatMap(l => { setLang(l); return allPages().map(p => p.path); });
 setLang('hu');
 const assetSrc = {
+  'guides.css': readFileSync(join(ROOT,'src/assets/guides.css'),'utf8'),
+  'renovation.js': readFileSync(join(ROOT,'src/assets/renovation.mjs'),'utf8'),
   'site.css': readFileSync(join(ROOT, 'src', 'assets', 'fonts.css'), 'utf8') + readFileSync(join(ROOT, 'src', 'assets', 'site.css'), 'utf8'),
   'measurement.js': 'window.__ufsMeasurementConfig = ' + JSON.stringify({ ...measurement, paths: measurementPaths }) + ';\n' + readFileSync(join(ROOT, 'src/assets/measurement.js'), 'utf8'),
   'site.js': readFileSync(join(ROOT, 'src', 'assets', 'site.js'), 'utf8'),
@@ -65,6 +67,7 @@ function layout(page, lang) {
     ? [...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}${alternates[l]}">`), `<link rel="alternate" hreflang="x-default" href="${site.url}${alternates.hu}">`].join('\n')
     : '';
   let pageCsp = page.interiorAssets ? CSP.replace(`frame-src ${sources.frame}`, `frame-src ${sources.frame === "'none'" ? "" : sources.frame + " "}https://www.coohom.com`) : CSP;
+  if (page.body.includes('class="uf-bar"')) pageCsp=pageCsp.replace("img-src 'self'", "img-src 'self' https://www.lakaskultura.hu");
   if (page.body.includes('id="contact-form"')) pageCsp = pageCsp.replace("connect-src 'self'", "connect-src 'self' https://formspree.io");
   const og = page.ogImagePath ? null : img(page.ogImage);
   if (!page.ogImagePath && !og.og) throw new Error(`${page.path}: az OG-képnek (${page.ogImage}) nincs -og.jpg változata (image-sources.json: "og": true)`);
@@ -97,6 +100,8 @@ ${page.ogImagePath ? `<meta name="twitter:image" content="${ogUrl}">\n` : ''}<li
 <link rel="manifest" href="/site.webmanifest">
 ${PRELOAD_FONTS.map((f) => `<link rel="preload" href="/assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="${assets['site.css']}">
+${page.body.includes('class="uf-')||page.body.includes('wrap uf-')?`<link rel="stylesheet" href="${assets['guides.css']}">`:''}
+${page.key==='renovation'?`<script type="module" src="${assets['renovation.js']}"></script>`:''}
 <script src="${assets['measurement.js']}" defer></script>
 ${page.investorAssets ? `<link rel="stylesheet" href="${assets['investor.css']}"><script type="module" src="${assets['investor.js']}"></script>` : ''}
 ${page.interiorAssets ? `<link rel="stylesheet" href="${assets['interior.css']}"><script type="module" src="${assets['interior.js']}"></script>` : ''}

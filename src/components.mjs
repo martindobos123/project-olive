@@ -286,7 +286,7 @@ export function Footer() {
   return `<footer class="footer"><div class="wrap">
   <div class="footer__grid">
     <div><p class="footer__brand">${esc(site.name)}</p><p>${esc(t(site.tagline))}</p></div>
-    <nav aria-label="${t({ hu: 'Lábléc navigáció', en: 'Footer navigation' })}"><h2>${t({ hu: 'Oldalak', en: 'Pages' })}</h2><ul>${site.nav.filter((n) => !n.hash).map((n) => `<li><a href="${navHref(n)}">${esc(t(n.label))}</a></li>`).join('')}</ul></nav>
+    <nav aria-label="${t({ hu: 'Lábléc navigáció', en: 'Footer navigation' })}"><h2>${t({ hu: 'Oldalak', en: 'Pages' })}</h2><ul>${[...site.nav.filter((n) => !n.hash),{key:"renovation",label:{hu:"Lakásfelújítás",en:"Renovation"}},{key:"guides",label:{hu:"Tudástár",en:"Guides"}}].map((n) => `<li><a href="${navHref(n)}">${esc(t(n.label))}</a></li>`).join('')}</ul></nav>
     <div><h2>${t({ hu: 'Kapcsolat', en: 'Contact' })}</h2><ul><li><a href="${site.phoneHref}">${esc(site.phone)}</a></li><li><a href="mailto:${site.email}">${esc(site.email)}</a></li><li><a href="${site.whatsapp}" rel="noopener" target="_blank">WhatsApp</a></li><li><a href="${site.instagram}" rel="noopener" target="_blank">Instagram</a></li></ul></div>
   </div>
   <div class="footer__bottom"><span>© ${year} ${esc(site.name)}</span><a href="${href('privacy')}">${t({ hu: 'Adatkezelési tájékoztató', en: 'Privacy notice' })}</a> · <a href="${href('imprint')}">${t({hu:'Impresszum',en:'Legal notice'})}</a> · <a href="${href('terms')}">${t({hu:'ÁSZF',en:'Terms'})}</a> · <a href="${href('cookies')}">${t({hu:'Sütitájékoztató',en:'Cookies'})}</a>${measurement.active ? `<a href="#consent" data-consent-open>${t({ hu: 'Mérési beállítások', en: 'Measurement settings' })}</a>` : ''}<span>Budapest</span></div>

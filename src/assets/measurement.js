@@ -293,8 +293,8 @@
   }, true);
   var calculators = new WeakSet();
   document.addEventListener('change', function (e) {
-    var calc = e.target.closest && e.target.closest('[data-invest-calculator], [data-preparation-fee]');
-    if (calc && !calculators.has(calc) && track('calculator_interaction', { calculator_id: calc.hasAttribute('data-invest-calculator') ? 'investor' : 'preparation' })) calculators.add(calc);
+    var calc = e.target.closest && e.target.closest('[data-invest-calculator], [data-preparation-fee], #reno-budget, #kalkulator');
+    if (calc && !calculators.has(calc) && track('calculator_interaction', { calculator_id: calc.id === 'reno-budget' ? 'renovation' : calc.id === 'kalkulator' ? 'interior' : calc.hasAttribute('data-invest-calculator') ? 'investor' : 'preparation' })) calculators.add(calc);
   });
   var errors = 0;
   window.addEventListener('error', function (event) { if (errors < 10 && track(event.target && event.target !== window ? 'resource_error' : 'js_error', { error_kind: 'runtime' })) errors++; }, true);

@@ -7,7 +7,11 @@ export const setLang = (l) => { lang = l; };
 
 export const t = (v) => (v && typeof v === 'object' && !Array.isArray(v) && 'hu' in v ? (v[lang] ?? v.hu) : v);
 
+import { guides } from './data/guides.mjs';
 const ROUTES = {
+  guides:{hu:'/tudastar/',en:'/en/guides/'},
+  renovation:{hu:'/lakasfelujitas-budapest/',en:'/en/apartment-renovation-budapest/'},
+  ...Object.fromEntries(guides.map(([hu,en],i)=>['guide:'+i,{hu:'/tudastar/'+hu+'/',en:'/en/guides/'+en+'/'}])),
   home: { hu: '/', en: '/en/' },
   services: { hu: '/szolgaltatasok/', en: '/en/services/' },
   interior: { hu: '/lakberendezes/', en: '/en/interior-design/' },

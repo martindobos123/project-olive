@@ -1,3 +1,4 @@
+import {guidePages,guideLinks,press} from './guides.mjs';
 import { interiorPage } from './interior-page.mjs';
 import { legalPages } from './legal-pages.mjs';
 // Oldalsablonok. Minden oldal: { key, path, title, description, ogImage, jsonLd, overlayHeader, body }.
@@ -87,6 +88,7 @@ ${Hero({
     { label: t({ hu: 'Befektetőként csatlakoznék', en: 'Explore investing' }), href: href('investors') },
   ],
 })}
+${press()}
 <section class="section" aria-labelledby="intro-title"><div class="wrap split split--top">
   <div>
     <span class="eyebrow">Urban Flip Studio</span>
@@ -153,6 +155,7 @@ ${Hero({
   <figure class="media media--45" style="max-width:30rem">${Picture('site/rolunk', { alt: { hu: 'Az Urban Flip Studio két alapítója, házaspárként', en: 'The two founders of Urban Flip Studio, a married couple' }, sizes: '(min-width: 900px) 30rem, 100vw' })}</figure>
 </div></section>
 
+${guideLinks()}
 ${closingCta()}
 </main>`,
   };
@@ -183,6 +186,7 @@ ${PageHead({
     en: 'Commission standalone design, a full renovation or furnishing. We offer a separate sale-preparation service and manage investor projects from property search to settlement. Scope and fees are agreed for each service.',
   }),
 })}
+${guideLinks()}
 <section class="section section--flush" style="padding-top:0"><div class="wrap">
   ${services.map((s) => `<article class="sblock" id="${s.slug}" aria-labelledby="h-${s.slug}">
     <div>
@@ -265,6 +269,7 @@ function projectPage(p, i) {
   <p class="lead">${esc(summary)}</p>
   ${Tags(p.tags, 'tags mt-md')}
 </div></header>
+${p.slug==='vamhaz-korut'?press():''}
 <div class="phero">${Picture(p.hero, { alt: p.heroAlt, eager: true, sizes: '100vw' })}</div>
 
 <section class="section" aria-labelledby="adatok"><div class="wrap">
@@ -488,7 +493,7 @@ ${PageHead({ eyebrow: '404', title: 'Ezt az oldalt nem találjuk', intro: 'Lehet
 
 export function allPages() {
   resetMidCta();
-  const pages = [home(), servicesPage(), projectsIndex(), ...projects.map(projectPage), about(), contact(), ...legalPages(), investorPage(), investorPage(true), ...projects.map(investorProjectPage), valueEnhancementPage(), interiorPage()];
+  const pages = [home(), servicesPage(), projectsIndex(), ...projects.map(projectPage), about(), contact(), ...legalPages(), investorPage(), investorPage(true), ...projects.map(investorProjectPage), valueEnhancementPage(), interiorPage(), ...guidePages()];
   for (const p of pages) p.path = href(p.key);
   if (lang === 'hu') pages.push(notFound());
   return pages;
