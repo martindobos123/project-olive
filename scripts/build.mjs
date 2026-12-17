@@ -65,9 +65,9 @@ function layout(page, lang) {
     ? [...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}${alternates[l]}">`), `<link rel="alternate" hreflang="x-default" href="${site.url}${alternates.hu}">`].join('\n')
     : '';
   const pageCsp = page.interiorAssets ? CSP.replace(`frame-src ${sources.frame}`, `frame-src ${sources.frame === "'none'" ? "" : sources.frame + " "}https://www.coohom.com`) : CSP;
-  const og = img(page.ogImage);
-  if (!og.og) throw new Error(`${page.path}: az OG-képnek (${page.ogImage}) nincs -og.jpg változata (image-sources.json: "og": true)`);
-  const ogUrl = `${site.url}/images/projects/${page.ogImage}-og.jpg`;
+  const og = page.ogImagePath ? null : img(page.ogImage);
+  if (!page.ogImagePath && !og.og) throw new Error(`${page.path}: az OG-képnek (${page.ogImage}) nincs -og.jpg változata (image-sources.json: "og": true)`);
+  const ogUrl = site.url + (page.ogImagePath || `/images/projects/${page.ogImage}-og.jpg`);
   return `<!DOCTYPE html>
 <html lang="${lang}" data-measure-path="${esc(page.path)}">
 <head>
@@ -91,7 +91,7 @@ ${alternates ? LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:lo
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${page.ogImagePath ? `<meta name="twitter:image" content="${ogUrl}">\n` : ''}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 ${PRELOAD_FONTS.map((f) => `<link rel="preload" href="/assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
