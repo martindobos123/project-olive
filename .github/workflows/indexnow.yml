@@ -1,0 +1,23 @@
+name: Notify IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**/index.html', 'index.html', 'sitemap.xml', '.github/workflows/indexnow.yml', 'scripts/indexnow.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Send public URLs after deployment
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          sleep 60
+          node scripts/indexnow.mjs
