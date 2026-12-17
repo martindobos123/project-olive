@@ -34,3 +34,16 @@
 @media(max-width:850px){.uf-story,.uf-cost form{grid-template-columns:1fr}.uf-story aside{position:static}.uf-story aside picture{max-width:32rem}}
 @media(max-width:560px){.uf-fields{grid-template-columns:1fr}.uf-bar a{gap:.65rem}.uf-text table{font-size:.9rem}.uf-sum{padding:1rem}}
 .page-head h1,.page-head .breadcrumb{overflow-wrap:anywhere;hyphens:auto}.uf-cost [hidden]{display:none}
+.uf-directory{padding-block:3rem 4rem}
+.uf-directory h2{font-size:clamp(1.9rem,3vw,2.7rem);margin-bottom:1.4rem}
+.uf-directory>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:0 2.5rem}
+.uf-directory a{padding:1.1rem 0;border-top:1px solid var(--line);line-height:1.5;overflow-wrap:anywhere}
+.uf-directory a:hover{text-decoration:underline;text-underline-offset:.25em}
+.uf-links a,.uf-story aside a{overflow-wrap:anywhere;max-width:100%}
+.id-page .id-hero h1{max-width:100%;font-size:clamp(1.95rem,8.7vw,4.35rem);overflow-wrap:anywhere}
+@media(min-width:900px){.id-page .id-hero h1{font-size:clamp(2rem,4.5vw,4.35rem)}}
+.uf-rooms h2{margin-bottom:1.75rem;font-size:clamp(2rem,4vw,3rem)}
+.uf-rooms section{scroll-margin-top:7rem}
+.uf-rooms h3{font-size:clamp(1.6rem,3vw,2.25rem)}
+.uf-rooms .uf-cards{padding-block:1.5rem 3rem}
+.uf-rooms .uf-cards p{margin-top:.4rem;font-size:.95rem}

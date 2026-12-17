@@ -235,3 +235,71 @@ export const guides = [
 'Alongside the main living space, look for the light well in the project gallery. Its before-and-after views show how the interior changed away from the street windows. The floor plans show the relationship between the two levels.'
 ]]
 ];
+
+// Slugs and illustrated field notes, with matching HU and EN sections.
+for(const [hu,en,ref,copy] of [
+['panel-55-m2-arak','55-sqm-panel-budget',5,[
+'Mire elég a keret egy 55 m²-es panelben?','Budgeting for a 55 m² panel flat',
+'A Gőzmozdony utcai konyha és fürdő példáján mutatjuk meg, milyen tételeket kérjen az ajánlatba. A számok mai modellértékek, a projekt tényleges költségét nem közöljük.','Using the Gőzmozdony kitchen and bathroom, we show what to include in a quote. These estimates do not represent the historical invoice.',
+'Mennyi marad a konyhára?','How much is left for the kitchen?',
+'Az alábbi sávban a kivitelezést számoljuk. Ha 18 millió forint a teljes keret, a felső érték mellett 2,05 millió marad minden másra, még a tartalék levonása előtt.','The range below covers building work. With an 18 million forint ceiling, the higher figure leaves 2.05 million for everything else before contingency.',
+'Az ablak alatti pult','The counter under the window',
+'A pult hosszából vonja le a főzőlap és a mosogató szélességét. Két rövid felület helyett gyakran egyetlen összefüggő szakaszon kényelmesebb főzni. A kiállások módosítását még a bútor megrendelése előtt árazza be.','Deduct sink and hob widths from the run. One continuous work area is often easier to use than two short ones. Price any connection changes before ordering cabinetry.',
+'A fürdő mellett a WC is számít','Include the separate WC',
+'A burkolat mellett külön kérdezzen rá a bontásra, a strang körüli burkolható szerkezetre és a hozzáférésre. A Gőzmozdony utcai képpárokon mindkét helyiség átalakítása látható.','Ask about strip-out, boxing around risers and access panels as well as tiling. The photo pairs show how both rooms changed.']],
+['35-m2-berendezes','35-sqm-layout',7,[
+'Hogyan fér el egy külön háló 35 m²-en?','Making room for a bed in 35 m²',
+'Egy 35 m²-es mintalakás két elrendezését hasonlítjuk össze. A fotó a nagyobb, Gőzmozdony utcai lakásból mutat egy átvehető részletet.','Two layout ideas for a hypothetical 35 m² flat. The photograph shows a detail from our larger Gőzmozdony project.',
+'Ágy az ablak mellett','Bed by the window',
+'Egy 160 × 200 cm-es ágy két oldalán 50–50 cm tervezett hellyel már 260 cm szélességet kell keresni. A keret és a függöny további helyet kérhet. Mérje le a faltól a radiátor első síkjáig tartó távolságot is.','A 160 × 200 cm bed with a planned 50 cm on either side takes 260 cm of width before accounting for its frame or curtains. Measure how far the radiator projects.',
+'Ágy a tároló mögött','Bed behind storage',
+'Egy 60 cm mély szekrény és egy 200 cm hosszú ágy együtt már 260 cm. Ha az ágy végén vezet az út az ablakhoz, annak helyét külön adja hozzá. Nyitott polc esetén több fény jut át, de a két oldalról látható tárgyak is megmaradnak.','A 60 cm wardrobe and a 200 cm bed already take 260 cm end to end. Add a path to the window if needed. Open shelving lets light through but exposes items from both sides.',
+'Próba festőszalaggal','Test with masking tape',
+'Jelölje a padlón az ágyat és a bútorokat. Vigyen végig egy teli szennyeskosarat a fürdőig, majd nyissa ki egyszerre a gardróbot és a szobaajtót. Ahol megakad, ott a rajzon is változtatni kell.','Tape out the furniture. Carry a laundry basket to the bathroom, then open the wardrobe and room door together. Mark any collisions on the drawing.']],
+['felujitas-10-20-30-millio','renovating-on-10-20-30-million',1,[
+'Lakásfelújítás 10, 20 vagy 30 millió forintból','Renovating with 10, 20 or 30 million forints',
+'Ugyanazt az 50 m²-es lakást vizsgáljuk három kerettel. Előre félretesszük a teljes összeg tizedét váratlan munkákra.','Compare three budgets for the same 50 m² flat, setting aside ten per cent of the total for surprises.',
+'10 millióból mi legyen az első?','Where to start with 10 million',
+'Kilencmillió marad szerződésre. Az alap kivitel 13–14,5 milliós példája ennél magasabb. Kérjen első ütemet a feltárt műszaki hibákra, majd külön árat a festésre és a megtartható bútorok frissítésére.','Nine million remains for contracts, below the standard 13–14.5 million example. Scope repairs identified during inspection first, then price paint and furniture updates separately.',
+'20 milliónál hol a határ?','What fits into 20 million?',
+'A 18 milliós munkakeretből az alap kivitel után 3,5–5 millió marad. Ebből kell még fedezni például a konyhát, a gépeket és a tervezést. Egyetlen ablakcsere-ajánlat is megváltoztathatja a sorrendet.','After standard work, 3.5–5 million of the 18 million remains for items such as a kitchen, appliances and design. A window quote can change priorities.',
+'30 milliónál mit hasonlítsunk össze?','What to compare at 30 million',
+'Az emelt szintű 20,5–22,5 milliós kivitelezési példa mellett 4,5–6,5 millió marad a 27 milliós keretből. Kérjen két változatot ugyanarra az alaprajzra, az egyikben több egyedi bútorral, a másikban drágább burkolatokkal.','Upgraded works at 20.5–22.5 million leave 4.5–6.5 million of 27 million. Compare custom storage with higher-spec finishes on the same layout.']],
+['berendezes-butorokkal','furnishing-costs',10,[
+'Mennyibe kerül egy lakás berendezése bútorokkal együtt?','What does furnishing a flat cost including furniture?',
+'Egy 54 m²-es példán választjuk szét a stúdió díját, a termékek vételárát és a helyszíni munkát.','A 54 m² example separates studio fees, product purchases and on-site work.',
+'Hogyan áll össze a végösszeg?','Adding up the budget',
+'A kulcsrakész berendezés díjához az alábbi példában hárommillió forint feltételezett termékkeretet adunk. Ezt cserélje le a saját bevásárlólistája összegére.','We add an illustrative three million forints for products to our turnkey furnishing fee. Substitute your actual shopping list.',
+'Mi marad ki könnyen?','Easy items to miss',
+'Az ágykerethez matrac, ágyrács és olvasólámpa is tartozhat. Az étkezőasztal mellé számolja oda a székek darabszámát és a lámpát. A loggiára szánt kültéri bútorokat külön soron érdemes vezetni.','Check whether the bed includes slats, mattress and reading lights. Count dining chairs and the pendant. Keep outdoor furniture on its own line.',
+'Hogyan kerülhető el a dupla elszámolás?','Avoiding duplicate charges',
+'A szállításnál és az összeszerelésnél ellenőrizze, melyik feladat része a választott csomagnak. Csak az ezen felüli munkákat adja hozzá. A példa a lakás építési munkáit nem tartalmazza.','Check delivery and assembly against package inclusions. Add only extra work. The example excludes renovation.']],
+['tiz-felujitasi-hiba','ten-renovation-checks',3,[
+'Tíz felújítási hiba, amit még a terven kiszúrhat','Ten renovation mistakes to catch on paper',
+'A konyhától az átadásig tíz próbát mutatunk saját budapesti projektjeink részletei alapján.','Ten practical tests from the kitchen to handover, illustrated by details from Budapest projects.',
+'Konyha és étkező','Kitchen and dining',
+'1. Nyissa ki az ablakot a tervezett csaptelep fölött. 2. Rajzolja be a lenyitott mosogatógépet. 3. Ellenőrizze a sarokban találkozó fiókok fogantyúit. 4. A lámpa helyét az asztal végleges közepéhez mérje.','1. Check the window clears the tap. 2. Draw the open dishwasher. 3. Test handles where corner drawers meet. 4. Centre the pendant on the final table position.',
+'Háló és fürdő','Bedroom and bath',
+'5. Az ágykerettel együtt mérje a szabad helyet. 6. Nézze meg, eltakarja-e a fejtámla a kapcsolót. 7. A mosdó alatti fiókot a szifonnal együtt tervezze meg.','5. Include the bed frame in clearances. 6. Check the headboard leaves switches accessible. 7. Draw the basin trap inside the vanity drawer layout.',
+'Megrendelés és átadás','Ordering and handover',
+'8. Mérje le a liftajtót a kanapé rendelése előtt. 9. A burkolatból tegyen félre javításhoz azonos gyártási tételt. 10. Fotózza le a vezetékek helyét a falak lezárása előtt, méretjelöléssel.','8. Measure the lift door before ordering a sofa. 9. Keep spare tiles from the same batch. 10. Photograph services with measurements before closing walls.']]
+])guides.push([hu,en,guides[ref][2],guides[ref][3],copy]);
+guides.push(
+['ferencvaros-lakasfelujitas','district-ix-renovation',guides[12][2],'Vámház körút',[
+'Lakásfelújítás a IX. kerületben – két ferencvárosi otthon','Renovation in District IX – two Ferencváros homes',
+'A Vámház körúton felfelé, a Balázs Béla utcában a loggia felé bővült a lakók által használható tér. Két budapesti példa arra, hogyan változhat meg egy lakás az eredeti határain belül.','At Vámház körút we looked up. At Balázs Béla utca we looked out onto the loggia. Two ways to find usable space inside the existing boundaries of a home.',
+'Vámház körút · mi kerüljön a konyha fölé?','Vámház körút · above the kitchen',
+'A konyha fölé helyezett hálóval az ablakok előtti nappali magas maradhatott. A galériát és a konyhát ugyanazon a metszeten érdemes megvizsgálni. A födém vastagsága és a lámpatestek belógása mindkét szint használatát befolyásolja.','Putting the bedroom above the kitchen preserved the tall living room beside the windows. Draw the kitchen and mezzanine in the same section to see how structure and lighting affect headroom on both levels.',
+'Balázs Béla utca · két étkező egy lakáshoz','Balázs Béla utca · two places for meals',
+'A konyha mellett kerek étkezőasztal áll. A loggiára kisebb étkezősarok és függőfotel került. Az alaprajzon a két asztalt a teraszajtóval együtt nézze meg. A konyhából egy tálcával is kényelmesen ki kell jutni.','A round table sits beside the kitchen. The loggia has a second dining spot and hanging chair. Look at both tables in relation to the balcony door. Could you carry a tray outside comfortably?',
+'Mit mutasson meg a bejáráson?','What to show us on the first visit',
+'Ablak, belmagasság, erkélykapcsolat. Válassza ki azt az adottságot, amiért eredetileg megszerette a lakást. A vázlaton ezt hagyjuk szabadon, és köré szervezzük a napi útvonalakat.','Pick the detail that made you love the flat, whether a tall window or an outdoor connection. We keep it clear on the first sketch and plan the daily routes around it.']],
+['kobanya-panel-felujitas','district-x-panel-renovation',guides[11][2],'Gőzmozdony utca',[
+'Panelfelújítás Kőbányán – a Gőzmozdony utcai lakás','A panel renovation in Kőbánya, District X',
+'A X. kerületi otthonban a konyhaablaktól a hálórészig követjük végig, hol segített a pontos bútorméret. Az átalakítást a felújítás előtti képekkel is összevetheti.','Follow the furniture dimensions from kitchen window to sleeping area in this District X flat. Compare each decision with photographs taken before the work.',
+'Az ablakos konyhafal','The kitchen window wall',
+'A fa munkalap az ablak alatt fut. A világos frontok mögé gépek kerültek. Hasonló konyhához készítsen egy képet nyitott ablakkal is, így a csaptelep helye már az első vázlaton ellenőrizhető.','The timber counter runs under the window with appliances behind light fronts. Send a photograph with the sash open so the tap position can be checked in the first drawing.',
+'A gardrób két oldala','Two sides of the wardrobe',
+'A nappali felől a kanapé és a puff zárja a pihenősarkot. A tükrös gardrób mögött külön hálórész kapott helyet. A bútor méretét az ágy mellett maradó hely és a nappali ülőbútorai együtt határozták meg.','The sofa and ottoman define the sitting area. Behind a mirrored wardrobe is a separate sleeping space. Clearance around the bed and the seating arrangement together determine the available wardrobe depth.',
+'Mit kérjen a saját lakásához?','What to request for your flat',
+'Kérjen vázlatot a jelenlegi kiállásokkal és egyet az áthelyezésükkel. Ha csak néhány centimétert nyer a munkafelületen, a különbözetből több hasznos fiók is kijöhet. A két lehetőséget ugyanazzal a géplistával hasonlítsa össze.','Ask for a sketch with existing utility points and one with them moved. If the second buys only a little prep space, extra drawers may be a better use of the budget. Use the same appliance list for both versions.']]);

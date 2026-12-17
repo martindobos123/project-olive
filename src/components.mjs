@@ -1,3 +1,4 @@
+import {specialties} from './data/specialties.mjs';
 import { measurement } from './measurement-config.mjs';
 // Újrafelhasználható HTML-komponensek (sima függvények → HTML-string). Nincs keretrendszer,
 // nincs függőség: a scripts/build.mjs ebből állítja elő a statikus oldalakat.
@@ -289,6 +290,8 @@ export function Footer() {
     <nav aria-label="${t({ hu: 'Lábléc navigáció', en: 'Footer navigation' })}"><h2>${t({ hu: 'Oldalak', en: 'Pages' })}</h2><ul>${[...site.nav.filter((n) => !n.hash),{key:"renovation",label:{hu:"Lakásfelújítás",en:"Renovation"}},{key:"guides",label:{hu:"Tudástár",en:"Guides"}}].map((n) => `<li><a href="${navHref(n)}">${esc(t(n.label))}</a></li>`).join('')}</ul></nav>
     <div><h2>${t({ hu: 'Kapcsolat', en: 'Contact' })}</h2><ul><li><a href="${site.phoneHref}">${esc(site.phone)}</a></li><li><a href="mailto:${site.email}">${esc(site.email)}</a></li><li><a href="${site.whatsapp}" rel="noopener" target="_blank">WhatsApp</a></li><li><a href="${site.instagram}" rel="noopener" target="_blank">Instagram</a></li></ul></div>
   </div>
+  <details class="uf-foot"><summary>${t({hu:'Szolgáltatások lakástípus és feladat szerint',en:'Services by property type and project'})}</summary><ul>${specialties.map((row,i)=>`<li><a href="${href('special:'+i)}">${esc(row[lang==='hu'?5:6][0])}</a></li>`).join('')}</ul></details>
+  <p><a href="${href('projects')}#inspiracio">${t({hu:"Galéria helyiségenként",en:"Gallery by room"})} →</a></p>
   <div class="footer__bottom"><span>© ${year} ${esc(site.name)}</span><a href="${href('privacy')}">${t({ hu: 'Adatkezelési tájékoztató', en: 'Privacy notice' })}</a> · <a href="${href('imprint')}">${t({hu:'Impresszum',en:'Legal notice'})}</a> · <a href="${href('terms')}">${t({hu:'ÁSZF',en:'Terms'})}</a> · <a href="${href('cookies')}">${t({hu:'Sütitájékoztató',en:'Cookies'})}</a>${measurement.active ? `<a href="#consent" data-consent-open>${t({ hu: 'Mérési beállítások', en: 'Measurement settings' })}</a>` : ''}<span>Budapest</span></div>
 </div></footer>`;
 }

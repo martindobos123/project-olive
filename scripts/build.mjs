@@ -85,7 +85,7 @@ ${page.path==='/'?'<meta name="google-site-verification" content="9ss25vD4_WaONK
 ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 ${hreflang}
 <meta name="theme-color" content="#FAF8F3">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${page.article?'article':'website'}">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:locale" content="${t(site.locale)}">
 ${alternates ? LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${site.locale[l]}">`).join('\n') : ''}
@@ -93,8 +93,8 @@ ${alternates ? LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:lo
 <meta property="og:description" content="${esc(page.description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${ogUrl}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+${page.ogImagePath?'':`<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">`}
 <meta name="twitter:card" content="summary_large_image">
 ${page.ogImagePath ? `<meta name="twitter:image" content="${ogUrl}">\n` : ''}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -146,8 +146,8 @@ out('project-olive/index.html', `<!DOCTYPE html>
 
 const today = new Date().toISOString().slice(0, 10);
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${site.url}${p.path}</loc>${LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${site.url}${href(p.key, l)}"/>`).join('')}<lastmod>${today}</lastmod></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${site.url}${p.path}</loc>${LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${site.url}${href(p.key, l)}"/>`).join('')}<lastmod>${today}</lastmod>${p.key.startsWith('project:')?[...new Set(Array.from(p.body.matchAll(/src="(\/images\/projects\/[^"]+\.jpg)"/g),m=>m[1]))].map(src=>`<image:image><image:loc>${site.url}${src}</image:loc></image:image>`).join(''):''}</url>`).join('\n')}
 </urlset>
 `);
 out('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);

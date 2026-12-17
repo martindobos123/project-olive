@@ -1,4 +1,4 @@
-import {guidePages,guideLinks,press} from './guides.mjs';
+import {directory,relatedWork,specialtyPages,guidePages,guideLinks,press} from './guides.mjs';
 import { interiorPage } from './interior-page.mjs';
 import { legalPages } from './legal-pages.mjs';
 // Oldalsablonok. Minden oldal: { key, path, title, description, ogImage, jsonLd, overlayHeader, body }.
@@ -33,6 +33,7 @@ const orgLd = () => ({
   image: abs(`/images/projects/${site.defaultOgImage}-og.jpg`),
   description: t(site.tagline),
   areaServed: { '@type': 'City', name: 'Budapest' },
+  openingHours:'Mo-Su 10:00-19:00',
   sameAs: [site.instagram],
   inLanguage: lang,
 });
@@ -186,6 +187,7 @@ ${PageHead({
     en: 'Commission standalone design, a full renovation or furnishing. We offer a separate sale-preparation service and manage investor projects from property search to settlement. Scope and fees are agreed for each service.',
   }),
 })}
+${directory()}
 ${guideLinks()}
 <section class="section section--flush" style="padding-top:0"><div class="wrap">
   ${services.map((s) => `<article class="sblock" id="${s.slug}" aria-labelledby="h-${s.slug}">
@@ -236,6 +238,7 @@ ${PageHead({
 <section class="section" style="padding-top:0"><div class="wrap">
   <ul class="projects">${projects.map((p) => ProjectCard(p, { headingLevel: 2 })).join('')}</ul>
 </div></section>
+${roomGallery()}
 <section class="section section--alt" aria-labelledby="reszprojektek"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Részprojektek', en: 'Partial projects' }), title: t({ hu: 'Kisebb munkáink', en: 'Smaller jobs' }), id: 'reszprojektek', split: true, intro: t(subprojectsIntro) })}
   <ul class="subprojects">${subprojects.map(SubprojectCard).join('')}</ul>
@@ -257,14 +260,14 @@ function projectPage(p, i) {
   const summary = t(p.summary);
   return {
     key: `project:${p.slug}`,
-    title: `${titleFull} — ${t({ hu: 'lakásfelújítás és enteriőr', en: 'renovation and interior design' })}${BRAND}`,
+    title: `${titleFull} · ${district(p)} — ${t({ hu: 'lakásfelújítás és enteriőr', en: 'renovation and interior design' })}${BRAND}`,
     description: `${summary.split('. ')[0].replace(/\.$/, '')}. ${t({ hu: 'Előtte–utána képek, megoldások és galéria.', en: 'Before-and-after photos, solutions and gallery.' })}`,
     ogImage: p.hero,
     jsonLd: [breadcrumbLd(crumbs)],
     body: `<main id="tartalom" tabindex="-1">
 <header class="page-head"><div class="wrap">
   ${Breadcrumb(crumbs)}
-  <span class="eyebrow">${esc(t(p.location))}</span>
+  <span class="eyebrow">${esc(t(p.location))} · ${district(p)}</span>
   <h1>${esc(title)}${p.subtitle ? ` <span style="font-style:italic;color:var(--olive)">– ${esc(p.subtitle)}</span>` : ''}</h1>
   <p class="lead">${esc(summary)}</p>
   ${Tags(p.tags, 'tags mt-md')}
@@ -308,6 +311,7 @@ ${p.slug==='vamhaz-korut'?press():''}
   <ul class="solutions">${p.solutions.map((s) => `<li><h3>${esc(t(s.title))}</h3><p>${esc(t(s.text))}</p></li>`).join('')}</ul>
 </div></section>
 
+${relatedWork(p.slug)}
 ${p.floorplans.length || p.plans?.length ? `<section class="section" aria-labelledby="alaprajz"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Alaprajz és tervek', en: 'Floor plan and drawings' }), title: p.floorplans.length > 1 ? t({ hu: 'Alaprajzok', en: 'Floor plans' }) : t({ hu: 'Alaprajz', en: 'Floor plan' }), id: 'alaprajz' })}
   <div class="plans">${p.floorplans.map((f) => `<figure>${Picture(f.image, { alt: f.alt, sizes: '(min-width: 800px) 45vw, 100vw' })}<figcaption>${esc(t(f.caption))}</figcaption></figure>`).join('')}</div>
@@ -316,7 +320,8 @@ ${p.floorplans.length || p.plans?.length ? `<section class="section" aria-labell
   ${PlanCarousel(p.plans, { id: `plans-${p.slug}` })}` : ''}
 </div></section>` : ''}
 
-${p.video || p.press || p.story ? `<section class="section${p.floorplans.length || p.plans?.length ? ' section--alt' : ''}" aria-labelledby="tortenet"><div class="wrap split" style="align-items:start">
+${p.video || p.press || p.story ? `<section class="section${relatedWork(p.slug)}
+${p.floorplans.length || p.plans?.length ? ' section--alt' : ''}" aria-labelledby="tortenet"><div class="wrap split" style="align-items:start">
   <div>
     <span class="eyebrow">${t({ hu: 'A projekt története', en: 'The story of the project' })}</span>
     <h2 id="tortenet">${esc(p.subtitle || title)}</h2>
@@ -493,9 +498,22 @@ ${PageHead({ eyebrow: '404', title: 'Ezt az oldalt nem találjuk', intro: 'Lehet
 
 export function allPages() {
   resetMidCta();
-  const pages = [home(), servicesPage(), projectsIndex(), ...projects.map(projectPage), about(), contact(), ...legalPages(), investorPage(), investorPage(true), ...projects.map(investorProjectPage), valueEnhancementPage(), interiorPage(), ...guidePages()];
+  const pages = [home(), servicesPage(), projectsIndex(), ...projects.map(projectPage), about(), contact(), ...legalPages(), investorPage(), investorPage(true), ...projects.map(investorProjectPage), valueEnhancementPage(), interiorPage(), ...guidePages(),...specialtyPages()];
   for (const p of pages) p.path = href(p.key);
   if (lang === 'hu') pages.push(notFound());
   return pages;
 }
 
+const rooms=[['konyha','Konyhák','Kitchens'],['furdo','Fürdőszobák','Bathrooms'],['nappali','Nappalik','Living rooms'],['haloszoba','Hálószobák','Bedrooms']];
+function roomGallery(){
+ return `<section class="wrap uf-rooms" id="inspiracio"><h2>${t({hu:'Helyiségek három budapesti otthonból',en:'Rooms from three Budapest homes'})}</h2>
+ <div class="uf-links">${rooms.map(([id,hu,en])=>`<a href="#${id}">${t({hu,en})}</a>`).join('')}</div>
+ ${rooms.map(([id,hu,en])=>`<section id="${id}"><h3>${t({hu,en})}</h3><div class="uf-cards">${projects.map(p=>{
+ const pic=p.gallery.find(g=>g.image.split('/').pop().startsWith(id));
+ return `<a href="${href('project:'+p.slug)}#galeria">${Picture(pic.image,{alt:t(pic.alt),sizes:'(max-width:720px) 90vw, 33vw'})}<strong>${t(p.title)} ↗</strong><p>${esc(t(pic.alt))}</p></a>`;
+ }).join('')}</div></section>`).join('')}
+ <div class="uf-links"><a href="${href('interior')}">${t({hu:'Lakberendezési tervek és árak',en:'Interior design plans and fees'})} →</a></div></section>`;
+}
+function district(p){
+ return p.slug==='gozmozdony-utca'?t({hu:'X. kerület · Kőbánya',en:'District X · Kőbánya'}):t({hu:'IX. kerület · Ferencváros',en:'District IX · Ferencváros'});
+}
