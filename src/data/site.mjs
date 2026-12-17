@@ -16,8 +16,8 @@ export const site = {
   instagram: 'https://www.instagram.com/urbanflipstudio/',
   // Legacy providers remain disabled; use measurement-config.mjs and build-time env IDs.
   oaiPixelId: '',
-  formEndpoint: 'https://formsubmit.co/ajax/martindobos123@gmail.com',
-  // Public FormSubmit endpoint; no secret key is shipped to the browser.
+  formEndpoint: 'https://formspree.io/f/xyejdkwg',
+  // Public Formspree endpoint; no secret key is shipped to the browser.
   investorFormEndpoint: '',
   // GoatCounter kód (süti nélküli látogatásmérés). Üresen inaktív.
   goatcounter: '',

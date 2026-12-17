@@ -215,19 +215,19 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (form.getAttribute('aria-busy') === 'true' || !form.reportValidity()) return;
-      if (form.elements.namedItem('_honey').value) return;
-      if (window.ufsMeasurement) window.ufsMeasurement.track('form_submit_attempt', { form_id: 'contact' });
+      if (form.elements.namedItem('_gotcha').value) return;
+      if (window.ufsMeasurement) window.ufsMeasurement.track('form_submit_attempt', { form_id: form.hasAttribute('data-subject') ? 'interior' : 'contact' });
       var data = new FormData(form);
       var endpoint = form.getAttribute('data-endpoint');
       if (endpoint) {
         var button = form.querySelector('button[type="submit"]');
         var controller = new AbortController();
-        var timer = setTimeout(function () { controller.abort(); }, 45000);
+        var timer = setTimeout(function () { controller.abort(); }, 20000);
         form.setAttribute('aria-busy', 'true');
         button.disabled = true;
         status.textContent = T.sending;
-        data.set('_subject', form.hasAttribute('data-subject') ? 'Urban Flip Studio – Lakberendezési ajánlatkérés' : 'Urban Flip Studio – Kapcsolat');
-        data.set('_template', 'table');
+        data.set('subject', form.hasAttribute('data-subject') ? 'Urban Flip Studio – Lakberendezési ajánlatkérés' : 'Urban Flip Studio – Kapcsolat');
+        data.set('language', EN ? 'en' : 'hu');
         fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' },
           signal: controller.signal, credentials: 'omit', referrerPolicy: 'origin', redirect: 'error' })
           .then(function (r) {
@@ -235,15 +235,15 @@
             return r.json();
           })
           .then(function (result) {
-            if (!result || (result.success !== true && result.success !== 'true')) throw new Error('Rejected');
+            if (!result || result.error || (result.errors && result.errors.length) || (result.ok !== true && result.success !== true && typeof result.next !== 'string')) throw new Error('Rejected');
             status.textContent = T.sent;
             form.reset();
-            if (window.ufsMeasurement) window.ufsMeasurement.track('generate_lead', { form_id: 'contact' });
+            if (window.ufsMeasurement) window.ufsMeasurement.track('generate_lead', { form_id: form.hasAttribute('data-subject') ? 'interior' : 'contact' });
           })
           .catch(function () {
             status.textContent = T.failed + ' ';
             status.appendChild(fallback);
-            if (window.ufsMeasurement) window.ufsMeasurement.track('form_error', { form_id: 'contact' });
+            if (window.ufsMeasurement) window.ufsMeasurement.track('form_error', { form_id: form.hasAttribute('data-subject') ? 'interior' : 'contact' });
           })
           .finally(function () {
             clearTimeout(timer);
@@ -254,7 +254,7 @@
       }
       var href = draftUrl(data);
       status.textContent = T.mailto(to);
-      if (window.ufsMeasurement) window.ufsMeasurement.track('email_draft_open', { form_id: 'contact' });
+      if (window.ufsMeasurement) window.ufsMeasurement.track('email_draft_open', { form_id: form.hasAttribute('data-subject') ? 'interior' : 'contact' });
       window.location.href = href;
     });
   }
