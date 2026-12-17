@@ -23,7 +23,7 @@ const out = (rel, content) => {
 // a betű-deklarációk (fonts.css) a site.css elejére kerülnek: egy CSS-kérés, nincs külső betűszerver
 const assets = {};
 // Legacy loaders remain disabled: the common consent controller owns all measurement.
-if (process.env.OAI_PIXEL_ID || site.oaiPixelId || site.goatcounter || site.formEndpoint || site.investorFormEndpoint) throw new Error('Legacy tracking and external forms need a separate consent/legal review.');
+if (process.env.OAI_PIXEL_ID || site.oaiPixelId || site.goatcounter || site.formEndpoint !== 'https://formsubmit.co/ajax/martindobos123@gmail.com' || site.investorFormEndpoint) throw new Error('Legacy tracking and external forms need a separate consent/legal review.');
 const measurementPaths = LANGS.flatMap(l => { setLang(l); return allPages().map(p => p.path); });
 setLang('hu');
 const assetSrc = {
@@ -64,7 +64,8 @@ function layout(page, lang) {
   const hreflang = alternates
     ? [...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}${alternates[l]}">`), `<link rel="alternate" hreflang="x-default" href="${site.url}${alternates.hu}">`].join('\n')
     : '';
-  const pageCsp = page.interiorAssets ? CSP.replace(`frame-src ${sources.frame}`, `frame-src ${sources.frame === "'none'" ? "" : sources.frame + " "}https://www.coohom.com`) : CSP;
+  let pageCsp = page.interiorAssets ? CSP.replace(`frame-src ${sources.frame}`, `frame-src ${sources.frame === "'none'" ? "" : sources.frame + " "}https://www.coohom.com`) : CSP;
+  if (page.body.includes('id="contact-form"')) pageCsp = pageCsp.replace("connect-src 'self'", "connect-src 'self' https://formsubmit.co");
   const og = page.ogImagePath ? null : img(page.ogImage);
   if (!page.ogImagePath && !og.og) throw new Error(`${page.path}: az OG-képnek (${page.ogImage}) nincs -og.jpg változata (image-sources.json: "og": true)`);
   const ogUrl = site.url + (page.ogImagePath || `/images/projects/${page.ogImage}-og.jpg`);

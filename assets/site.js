@@ -8,7 +8,7 @@
     compare: 'Before and after comparison', compareHint: 'Higher values show more of the “before” photo.',
     before: 'Before', after: 'after',
     sending: 'Sending…',
-    sent: 'Thank you, your message has arrived. We will be in touch soon.',
+    sent: 'Thank you, your message was submitted. We will be in touch soon.',
     failed: 'We could not send your message right now. Please email or call us — you will find our details below.',
     labels: { nev: 'Name', email: 'Email', telefon: 'Phone', helyszin: 'Property location', szolgaltatas: 'Service / package', alapterulet: 'Area (m²)', latvanyterv: '3D visualisation option', felujitas: 'Separate renovation quote', kalkulalt_dij: 'Indicative gross service fee', kezdes: 'Planned start', keret: 'Estimated budget', leiras: 'Description' },
     subject: 'Project enquiry — ',
@@ -18,7 +18,7 @@
     compare: 'Előtte–utána összehasonlítás', compareHint: 'Nagyobb értéknél több látszik az „előtte” képből.',
     before: 'Előtte', after: 'utána',
     sending: 'Küldés…',
-    sent: 'Köszönjük, az üzenet megérkezett. Hamarosan jelentkezünk.',
+    sent: 'Köszönjük, az üzenetet elküldtük. Hamarosan jelentkezünk.',
     failed: 'Az üzenetet most nem sikerült elküldeni. Kérjük, írjon e-mailt vagy hívjon minket — az elérhetőségeket lent találja.',
     labels: { nev: 'Név', email: 'E-mail', telefon: 'Telefon', helyszin: 'Ingatlan helye', szolgaltatas: 'Szolgáltatás / csomag', alapterulet: 'Alapterület (m²)', latvanyterv: '3D látványtervezés', felujitas: 'Külön felújítási ajánlat', kalkulalt_dij: 'Tájékoztató bruttó szolgáltatási díj', kezdes: 'Tervezett kezdés', keret: 'Becsült keret', leiras: 'Leírás' },
     subject: 'Projekt-megkeresés — ',
@@ -196,22 +196,40 @@
     var status = form.querySelector('.form__status');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!form.reportValidity()) return;
+      if (form.getAttribute('aria-busy') === 'true' || !form.reportValidity()) return;
+      if (form.elements.namedItem('_honey').value) return;
       if (window.ufsMeasurement) window.ufsMeasurement.track('form_submit_attempt', { form_id: 'contact' });
       var data = new FormData(form);
       var endpoint = form.getAttribute('data-endpoint');
       if (endpoint) {
+        var button = form.querySelector('button[type="submit"]');
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, 20000);
+        form.setAttribute('aria-busy', 'true');
+        button.disabled = true;
         status.textContent = T.sending;
-        fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        data.set('_subject', form.hasAttribute('data-subject') ? 'Urban Flip Studio – Lakberendezési ajánlatkérés' : 'Urban Flip Studio – Kapcsolat');
+        data.set('_template', 'table');
+        fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' },
+          signal: controller.signal, credentials: 'omit', referrerPolicy: 'origin', redirect: 'error' })
           .then(function (r) {
             if (!r.ok) throw new Error(String(r.status));
+            return r.json();
+          })
+          .then(function (result) {
+            if (!result || (result.success !== true && result.success !== 'true')) throw new Error('Rejected');
             status.textContent = T.sent;
-            if (window.ufsMeasurement) window.ufsMeasurement.track('generate_lead', { form_id: 'contact' });
             form.reset();
+            if (window.ufsMeasurement) window.ufsMeasurement.track('generate_lead', { form_id: 'contact' });
           })
           .catch(function () {
             status.textContent = T.failed;
             if (window.ufsMeasurement) window.ufsMeasurement.track('form_error', { form_id: 'contact' });
+          })
+          .finally(function () {
+            clearTimeout(timer);
+            button.disabled = false;
+            form.removeAttribute('aria-busy');
           });
         return;
       }

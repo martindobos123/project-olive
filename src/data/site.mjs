@@ -16,10 +16,7 @@ export const site = {
   instagram: 'https://www.instagram.com/urbanflipstudio/',
   // Legacy providers remain disabled; use measurement-config.mjs and build-time env IDs.
   oaiPixelId: '',
-  // TODO: valódi űrlap-fogadó végpont (pl. Formspree / saját backend). Amíg üres, az űrlap
-  // a látogató levelezőprogramjában nyit egy előre kitöltött e-mailt — nem jelez hamis sikert.
-  // Ha megadod, a Content-Security-Policy form-action / connect-src listájába is fel kell venni.
-  formEndpoint: '',
+  formEndpoint: 'https://formsubmit.co/ajax/martindobos123@gmail.com',
   // Public FormSubmit endpoint; no secret key is shipped to the browser.
   investorFormEndpoint: '',
   // GoatCounter kód (süti nélküli látogatásmérés). Üresen inaktív.
