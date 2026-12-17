@@ -25,8 +25,9 @@ test('calculator carries package and area into the enquiry and handles bespoke s
   function element(value='') {
     return {value,textContent:'',validity:{valid:true},addEventListener(type,fn){listeners.set(this.id+':'+type,fn);},setAttribute(){}};
   }
-  const nodes = Object.fromEntries(['id-area','id-number','iq-alapterulet','iq-csomag','iq-summary','iq-estimate','contact-form','id-3d','iq-3d','iq-3d-group','iq-visualisation'].map(id=>[id,{...element(id==='id-area'?'54':''),id}]));
-  nodes['id-3d'].checked=true;nodes['iq-3d'].checked=true;
+  const nodes = Object.fromEntries(['id-area','id-number','iq-alapterulet','iq-csomag','iq-summary','iq-estimate','contact-form','id-3d-0','id-3d-1','id-3d-2','iq-3d','iq-3d-group','iq-visualisation'].map(id=>[id,{...element(id==='id-area'?'54':''),id}]));
+  const toggles=[0,1,2].map(i=>Object.assign(nodes['id-3d-'+i],{checked:true,getAttribute:()=>String(i)}));
+  nodes['iq-3d'].checked=true;
   const packages = ['Alaprajz és stílustervezés','Teljes lakberendezés','Kulcsrakész berendezés'];
   const choice = nodes['iq-csomag'];
   choice.querySelector = s => ({value:packages[Number(s.match(/\d/)[0])]});
@@ -37,7 +38,7 @@ test('calculator carries package and area into the enquiry and handles bespoke s
   const context = {Intl,setTimeout,document:{documentElement:{lang:'hu'},querySelector(s){
     if(s.startsWith('#'))return nodes[s.slice(1)];
     if(!s.match(/\d/))return null;const index=Number(s.match(/\d/)[0]);return s.includes('data-price')?prices[index]:units[index];
-  },querySelectorAll:()=>links}};
+  },querySelectorAll:s=>s==='[data-3d]'?toggles:links}};
   vm.runInNewContext(read('src/assets/interior.mjs').replace(/export /g,''),context);
   nodes['id-area'].value='200';listeners.get('id-area:input')();
   listeners.get('quote1:click')();
@@ -48,20 +49,30 @@ test('calculator carries package and area into the enquiry and handles bespoke s
   assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(1268460)+' Ft');
   assert.equal(nodes['iq-3d-group'].hidden,false);
   assert.equal(nodes['iq-3d'].disabled,false);
-  nodes['id-3d'].checked=false;listeners.get('id-3d:change')();
+  nodes['id-3d-1'].checked=false;listeners.get('id-3d-1:change')();
   assert.equal(nodes['iq-alapterulet'].value,'54');
   assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(971460)+' Ft');
   assert.equal(nodes['iq-visualisation'].value,'3D látványtervek nélkül');
   assert.equal(nodes['iq-3d'].checked,false);
   nodes['iq-3d'].checked=true;listeners.get('iq-3d:change')();
-  assert.equal(nodes['id-3d'].checked,true);
+  assert.equal(nodes['id-3d-1'].checked,true);
   assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(1268460)+' Ft');
   choice.value=packages[0];listeners.get('iq-csomag:change')();
-  assert.equal(nodes['iq-3d-group'].hidden,true);assert.equal(nodes['iq-3d'].disabled,true);
-  assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(663460)+' Ft');
+  assert.equal(nodes['iq-3d-group'].hidden,false);assert.equal(nodes['iq-3d'].disabled,false);
+  assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(960460)+' Ft');
   choice.value=packages[2];listeners.get('iq-csomag:change')();
   assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(1705460)+' Ft');
-  assert.match(nodes['iq-visualisation'].value,/a csomagban/);
+  assert.match(nodes['iq-visualisation'].value,/5 500/);
+  for(const index of [0,2]) {
+    choice.value=packages[index];listeners.get('iq-csomag:change')();
+    const before=nodes['iq-estimate'].value;
+    nodes['id-3d-'+index].checked=false;listeners.get('id-3d-'+index+':change')();
+    assert.notEqual(nodes['iq-estimate'].value,before);
+    assert.equal(nodes['iq-3d'].checked,false);
+    assert.equal(nodes['id-3d-1'].checked,true);
+    nodes['iq-3d'].checked=true;listeners.get('iq-3d:change')();
+    assert.equal(nodes['iq-estimate'].value,before);
+  }
   choice.value=packages[1];listeners.get('iq-csomag:change')();
   for(const area of ['9','201']) {
     nodes['iq-alapterulet'].value=area;listeners.get('iq-alapterulet:input')();
@@ -91,4 +102,4 @@ test('quote draft includes package, area and fee, respects validation and does n
   }
 });
 
-test('both languages expose selected-by-default 3D and carry the option into enquiry fields',()=>{for(const file of ['lakberendezes/index.html','en/interior-design/index.html']){const html=read(file);assert.match(html,/<input id="id-3d" type="checkbox" checked/);assert.match(html,/id="iq-3d" checked disabled/);assert.match(html,/name="latvanyterv"/);assert.match(html,/data-design-price/);assert.match(html,/data-3d-price/);assert.ok(!html.includes('Concept Design'));}const hu=read('lakberendezes/index.html');for(const name of ['Alaprajz és stílustervezés','Teljes lakberendezés','Kulcsrakész berendezés'])assert.ok(hu.includes(name));assert.doesNotMatch(hu,/Complete Design|Turnkey/);});
+test('both languages expose selected-by-default 3D and carry the option into enquiry fields',()=>{for(const file of ['lakberendezes/index.html','en/interior-design/index.html']){const html=read(file);const cards=[...html.matchAll(/<article class="id-card[^"]*">(.*?)<\/article>/gs)];assert.equal(cards.length,3);for(const [i,card] of cards.entries()){assert.match(card[1],/data-3d="[012]" type="checkbox" checked/);assert.ok(card[1].indexOf('</ul>')<card[1].indexOf('class="id-3d-option"'));}assert.equal((html.match(/data-3d="[012]"/g)||[]).length,3);assert.match(html,/id="iq-3d" checked disabled/);assert.match(html,/name="latvanyterv"/);assert.match(html,/data-design-price/);assert.match(html,/data-3d-price/);assert.ok(!html.includes('Concept Design'));}const hu=read('lakberendezes/index.html');for(const name of ['Alaprajz és stílustervezés','Teljes lakberendezés','Kulcsrakész berendezés'])assert.ok(hu.includes(name));assert.doesNotMatch(hu,/Complete Design|Turnkey/);});
