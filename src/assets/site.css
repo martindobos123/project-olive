@@ -128,13 +128,13 @@ ul,ol{margin:0;padding:0}
 .menu-btn{display:inline-flex;align-items:center;gap:.55rem;min-height:var(--tap);min-width:var(--tap);padding:0 .25rem;background:none;border:0;color:inherit;font:500 .95rem var(--font-body);cursor:pointer}
 .menu-btn__bars{display:grid;gap:5px;width:22px}
 .menu-btn__bars span{display:block;height:1.5px;background:currentColor}
-@media (min-width:1280px){
+@media (min-width:1400px){
   .nav{display:block}
   .header__cta{display:inline-flex}
   .menu-btn{display:none}
 }
 /* The full navigation opens only when the links and project CTA have room. */
-@media (min-width:700px) and (max-width:1279px){.header__cta{display:inline-flex}}
+@media (min-width:700px) and (max-width:1399px){.header__cta{display:inline-flex}}
 /* átlátszó fejléc a kezdőlap hero-ja fölött, görgetés után visszafogott sticky */
 .header--overlay{position:fixed;left:0;right:0;background:transparent;border-bottom-color:transparent;color:var(--on-dark);backdrop-filter:none;-webkit-backdrop-filter:none}
 .header--overlay .header__cta{background:var(--on-dark);color:var(--ink)}

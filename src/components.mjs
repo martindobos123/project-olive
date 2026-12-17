@@ -57,7 +57,7 @@ export function Header({ path, overlay = false, alternates }) {
   return `<header class="header${overlay ? ' header--overlay' : ''}">
   <div class="header__inner">
     <a class="brand" href="${href('home')}" aria-label="${esc(site.name)} – ${t({ hu: 'kezdőlap', en: 'home' })}">${esc(site.name)}</a>
-    <nav class="nav" aria-label="${t({ hu: 'Fő navigáció', en: 'Main navigation' })}"><ul>${site.nav.filter((n) => n.key !== site.headerCta.key).map((n) => navLink(n, path)).join('')}</ul></nav>
+    <nav class="nav" aria-label="${t({ hu: 'Fő navigáció', en: 'Main navigation' })}"><ul>${site.nav.map((n) => navLink(n, path)).join('')}</ul></nav>
     <div class="header__end">
       ${LangSwitch(alternates)}
       <a class="btn btn--solid header__cta" href="${href(site.headerCta.key)}">${esc(t(site.headerCta.label))}</a>

@@ -1,8 +1,8 @@
-// Owner-supplied offer and historical figures, confirmed 2026-10-24.
+// Owner-supplied offer and historical figures; Vámház return updated 2026-12-17.
 // Financial reference data stays separate from the renovation portfolio.
 export const investorResults = {
   "vamhaz-korut": {
-    "projectReturn": 30,
+    "projectReturn": 15,
     "months": 12
   },
   "gozmozdony-utca": {
@@ -140,8 +140,8 @@ export const investorFaq = [
       "en": "What results did earlier projects achieve?"
     },
     "a": {
-      "hu": "A Vámház körúti lakásnál körülbelül 30% volt a teljes projekt hozama 12 hónap alatt. A Gőzmozdony utcánál 18% 4 hónap alatt, a Balázs Béla utcánál 21% 5 hónap alatt. Ezek a saját adataink, adózás előtt, a teljes ráfordított tőkéhez viszonyítva. Nem korábbi külső befektetők kifizetéseit mutatják. A mai 50–50-es megosztásban ennek fele jutna a befektetőnek. A pontos vételárakat és eladási árakat nem közöljük, mert magánadatok. A korábbi eredmények nem ígérnek ugyanekkora jövőbeli hozamot.",
-      "en": "Vámház körút returned approximately 30% over 12 months, Gőzmozdony utca 18% over 4 months and Balázs Béla utca 21% over 5 months, before tax. These are owner-reported full-project returns, not payouts to a previous external investor. Exact purchase and sale figures are private. The investor share under the 50–50 model is illustrated separately; past results do not promise the same future returns."
+      "hu": "A Vámház körúti lakásnál körülbelül 15% volt a teljes projekt hozama 12 hónap alatt. A Gőzmozdony utcánál 18% 4 hónap alatt, a Balázs Béla utcánál 21% 5 hónap alatt. Ezek a saját adataink, adózás előtt, a teljes ráfordított tőkéhez viszonyítva. Nem korábbi külső befektetők kifizetéseit mutatják. A mai 50–50-es megosztásban ennek fele jutna a befektetőnek. A pontos vételárakat és eladási árakat nem közöljük, mert magánadatok. A korábbi eredmények nem ígérnek ugyanekkora jövőbeli hozamot.",
+      "en": "Vámház körút returned approximately 15% over 12 months, Gőzmozdony utca 18% over 4 months and Balázs Béla utca 21% over 5 months, before tax. These are owner-reported full-project returns, not payouts to a previous external investor. Exact purchase and sale figures are private. The investor share under the 50–50 model is illustrated separately; past results do not promise the same future returns."
     }
   },
   {
@@ -207,3 +207,4 @@ export const investorSteps = [
     }
   }
 ];
+
