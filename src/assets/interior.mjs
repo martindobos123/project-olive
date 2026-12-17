@@ -1,4 +1,6 @@
-export const rates = [[12990,10990,8990],[17990,17990,17990],[27490,23490,19490]];
+// Progressive base fees: first 35 m², next 25 m², then the portion above 60 m².
+// The same approximate +20% / reference / -20% proportions apply to all packages.
+export const rates = [[13190,10990,8790],[19190,15990,12790],[27590,22990,18390]];
 export const visualisationRate = 5500;
 export const packageNames = hu => hu ? ['Alaprajz és stílustervezés','Teljes lakberendezés','Kulcsrakész berendezés'] : ['Layout and style design','Complete interior design','Turnkey furnishing'];
 export const priceBreakdown = (a,i,with3d=true) => {
