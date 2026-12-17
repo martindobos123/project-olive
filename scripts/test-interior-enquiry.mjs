@@ -25,8 +25,9 @@ test('calculator carries package and area into the enquiry and handles bespoke s
   function element(value='') {
     return {value,textContent:'',validity:{valid:true},addEventListener(type,fn){listeners.set(this.id+':'+type,fn);},setAttribute(){}};
   }
-  const nodes = Object.fromEntries(['id-area','id-number','iq-alapterulet','iq-csomag','iq-summary','iq-estimate','contact-form'].map(id=>[id,{...element(id==='id-area'?'54':''),id}]));
-  const packages = ['Concept Design','Complete Design','Turnkey'];
+  const nodes = Object.fromEntries(['id-area','id-number','iq-alapterulet','iq-csomag','iq-summary','iq-estimate','contact-form','id-3d','iq-3d','iq-3d-group','iq-visualisation'].map(id=>[id,{...element(id==='id-area'?'54':''),id}]));
+  nodes['id-3d'].checked=true;nodes['iq-3d'].checked=true;
+  const packages = ['Alaprajz és stílustervezés','Teljes lakberendezés','Kulcsrakész berendezés'];
   const choice = nodes['iq-csomag'];
   choice.querySelector = s => ({value:packages[Number(s.match(/\d/)[0])]});
   Object.defineProperty(choice,'selectedOptions',{get(){return [{getAttribute(){const i=packages.indexOf(choice.value);return i<0?null:String(i);}}];}});
@@ -41,10 +42,27 @@ test('calculator carries package and area into the enquiry and handles bespoke s
   nodes['id-area'].value='200';listeners.get('id-area:input')();
   listeners.get('quote1:click')();
   assert.equal(nodes['iq-alapterulet'].value,'60');
-  assert.equal(choice.value,'Complete Design');
-  assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(926460)+' Ft');
+  assert.equal(choice.value,'Teljes lakberendezés');
+  assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(1409400)+' Ft');
   nodes['iq-alapterulet'].value='54';listeners.get('iq-alapterulet:input')();
-  assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(840114)+' Ft');
+  assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(1268460)+' Ft');
+  assert.equal(nodes['iq-3d-group'].hidden,false);
+  assert.equal(nodes['iq-3d'].disabled,false);
+  nodes['id-3d'].checked=false;listeners.get('id-3d:change')();
+  assert.equal(nodes['iq-alapterulet'].value,'54');
+  assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(971460)+' Ft');
+  assert.equal(nodes['iq-visualisation'].value,'3D látványtervek nélkül');
+  assert.equal(nodes['iq-3d'].checked,false);
+  nodes['iq-3d'].checked=true;listeners.get('iq-3d:change')();
+  assert.equal(nodes['id-3d'].checked,true);
+  assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(1268460)+' Ft');
+  choice.value=packages[0];listeners.get('iq-csomag:change')();
+  assert.equal(nodes['iq-3d-group'].hidden,true);assert.equal(nodes['iq-3d'].disabled,true);
+  assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(663460)+' Ft');
+  choice.value=packages[2];listeners.get('iq-csomag:change')();
+  assert.equal(nodes['iq-estimate'].value,new Intl.NumberFormat('hu-HU').format(1705460)+' Ft');
+  assert.match(nodes['iq-visualisation'].value,/a csomagban/);
+  choice.value=packages[1];listeners.get('iq-csomag:change')();
   for(const area of ['9','201']) {
     nodes['iq-alapterulet'].value=area;listeners.get('iq-alapterulet:input')();
     assert.equal(nodes['iq-estimate'].value,'Egyedi ajánlat szükséges');
@@ -58,7 +76,7 @@ test('quote draft includes package, area and fee, respects validation and does n
     const handlers = {};
     const status = {textContent:''};
     const form = {reportValidity:()=>true,addEventListener:(type,fn)=>handlers[type]=fn,querySelector:()=>status,getAttribute:key=>({'data-mailto':'martin@urbanflipstudio.com','data-subject':'Interior design enquiry — '})[key]};
-    const data = new Map([['nev','Test & Name'],['email','test@example.com'],['helyszin','Budapest'],['szolgaltatas','Complete Design'],['alapterulet','54'],['kalkulalt_dij','1 273 460 Ft'],['leiras','Living room & kitchen']]);
+    const data = new Map([['nev','Test & Name'],['email','test@example.com'],['helyszin','Budapest'],['szolgaltatas','Complete Design'],['alapterulet','54'],['kalkulalt_dij','971 460 Ft'],['latvanyterv','3D nélkül'],['leiras','Living room & kitchen']]);
     const context = {document:{documentElement:{lang},querySelector:()=>null,getElementById:id=>id==='contact-form'?form:null,querySelectorAll:()=>[]},window:{location:{href:''}},FormData:class{get(k){return data.get(k);}},fetch:()=>assert.fail('The request must remain an email draft')};
     vm.runInNewContext(read('src/assets/site.js'),context);
     handlers.submit({preventDefault(){}});
@@ -66,9 +84,11 @@ test('quote draft includes package, area and fee, respects validation and does n
     assert.equal(url.protocol,'mailto:');
     assert.equal(url.pathname,'martin@urbanflipstudio.com');
     assert.equal(url.searchParams.get('subject'),'Interior design enquiry — Budapest');
-    for (const value of ['Test & Name','Complete Design','54','1 273 460 Ft','Living room & kitchen']) assert.ok(url.searchParams.get('body').includes(value));
+    for (const value of ['Test & Name','Complete Design','54','971 460 Ft','3D nélkül','Living room & kitchen']) assert.ok(url.searchParams.get('body').includes(value));
     assert.match(status.textContent,/pre-filled|előre kitöltött/);
     form.reportValidity=()=>false;context.window.location.href='';handlers.submit({preventDefault(){}});
     assert.equal(context.window.location.href,'');
   }
 });
+
+test('both languages expose selected-by-default 3D and carry the option into enquiry fields',()=>{for(const file of ['lakberendezes/index.html','en/interior-design/index.html']){const html=read(file);assert.match(html,/<input id="id-3d" type="checkbox" checked/);assert.match(html,/id="iq-3d" checked disabled/);assert.match(html,/name="latvanyterv"/);assert.match(html,/data-design-price/);assert.match(html,/data-3d-price/);assert.ok(!html.includes('Concept Design'));}const hu=read('lakberendezes/index.html');for(const name of ['Alaprajz és stílustervezés','Teljes lakberendezés','Kulcsrakész berendezés'])assert.ok(hu.includes(name));assert.doesNotMatch(hu,/Complete Design|Turnkey/);});
