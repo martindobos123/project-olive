@@ -84,7 +84,7 @@ export function valueEnhancementPage() {
           ['original',60,tx('Eladási ár jelenlegi állapotban (millió Ft)','Sale price in current condition (HUF million)')],
           ['prepared',65,tx('Eladási ár felkészítés után (millió Ft)','Sale price after preparation (HUF million)')],
         ].map(([name,value,label])=>`<div class="value-fee__control" data-price-control><label for="value-${name}">${label}</label><div class="value-fee__inputs"><input type="range" min="10" max="300" step="1" value="${value}" aria-label="${label}"><input id="value-${name}" name="${name}" type="number" min="10" max="300" step="1" value="${value}" inputmode="numeric"></div></div>`).join('')}
-        <dl class="value-fee__breakdown"><div><dt>${tx('A felkészítés értéktöbblete','Added sale value')}</dt><dd data-uplift-output>${money(example.uplift)}</dd></div><div><dt>${tx('Urbanflip jutaléka, bruttó','Urbanflip commission, gross')}</dt><dd data-fee-output>${money(example.fee)}</dd></div></dl>
+        <dl class="value-fee__breakdown"><div><dt>${tx('A felkészítés értéktöbblete','Added sale value')}</dt><dd data-uplift-output>${money(example.uplift)}</dd></div><div><dt>${tx('Urban Flip Studio jutaléka, bruttó','Urban Flip Studio commission, gross')}</dt><dd data-fee-output>${money(example.fee)}</dd></div></dl>
         <div class="value-fee__result" role="status" aria-live="polite" aria-atomic="true"><p class="value-fee__label" data-extra-label>${tx('Ennyivel marad több Önnél a jutalék után','Extra proceeds you keep after commission')}</p><output class="value-fee__amount" for="value-original value-prepared" data-extra-output>${money(example.extra)}</output></div>
         <p class="value-small" data-outcome-negative hidden>${tx('Ezekkel az árakkal a magasabb eladási ár nem fedezi a jutalékot.','At these prices, the increase does not cover the commission.')}</p>
         <p class="value-small">${tx('Jutalék: 3% a felkészítés utáni eladási árból, minimum bruttó 1 500 000 Ft. A megadott árakkal számolt példa; a tényleges eladási ár eltérhet.','Commission: 3% of the sale price after preparation, minimum HUF 1,500,000 gross. This is an illustration using your inputs; the actual sale price may differ.')}</p><p class="value-small" data-fee-error hidden>${tx('Mindkét árhoz 10 és 300 közötti egész összeget adjon meg, millió Ft-ban.','For both prices, enter a whole number from 10 to 300, in HUF million.')}</p>
@@ -111,7 +111,7 @@ export function valueEnhancementPage() {
     </div></section>
 
     <section class="section" aria-labelledby="value-renovation-title"><div class="wrap value-renovation">
-      <div><span class="eyebrow">${tx('Ha nagyobb munkára van szükség','When more work is needed')}</span><h2 id="value-renovation-title">${tx('Teljes felújítást és korszerűsítést is vállalunk.','We also offer full renovation and modernisation.')}</h2>
+      <div><span class="eyebrow">${tx('Ha nagyobb munkára van szükség','When more work is needed')}</span><h2 id="value-renovation-title">${tx('Teljes generálfelújítást is vállalunk.','We also undertake full apartment renovations.')}</h2>
       <p>${tx('Felújítandó vagy félkész lakásnál is érdemes egyeztetnünk. Ha a célhoz több kell egy felfrissítésnél, külön ajánlatot adunk a szükséges munkákra.','We can also discuss apartments needing renovation or completion. Where a refresh is not enough, we quote separately for the necessary work.')}</p>
       <p class="value-small">${tx('A teljes felújítás és a nagyobb műszaki korszerűsítés külön, a tulajdonos által finanszírozott megrendelés.','Full renovation and substantial technical upgrades are separate, owner-funded projects.')}</p><a class="link-arrow" href="${href('services')}#felujitas">${tx('A felújítás részletei','Explore renovation services')}</a></div>
       <figure class="media media--43">${Picture('site/munka-kozben',{alt:{hu:'Festés előkészítése saját lakásprojektünkben',en:'Preparing paint for one of our own apartment projects'},sizes:'(min-width: 900px) 40vw, 100vw',objectPosition:'55% 65%'})}</figure>
@@ -126,3 +126,4 @@ export function valueEnhancementPage() {
     </main>`.replace(/[ \t]+\n/g,'\n'),
   };
 }
+

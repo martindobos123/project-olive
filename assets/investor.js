@@ -8,7 +8,7 @@ export function calculateProject({ purchase, renovation, other, sale, months }) 
   const minimum = Math.round(total * .03);
   const investor = Math.max(Math.floor(profit / 2), minimum);
   const operator = profit - investor;
-  // A shortfall requires actual money from Urbanflip; never imply it comes from sale proceeds.
+  // A shortfall requires actual money from Urban Flip Studio; never imply it comes from sale proceeds.
   const guaranteeFunding = Math.max(0, -operator);
   const roi = investor / total * 100;
   const annualized = (Math.pow(1 + investor / total, 12 / months) - 1) * 100;
@@ -46,7 +46,7 @@ if (typeof document !== 'undefined') {
         return;
       }
       status.textContent = numbers.guaranteeFunding > 0
-        ? (en ? 'This result includes ' + money(numbers.guaranteeFunding) + ' funded by Urbanflip to meet its contractual profit guarantee. This amount is not covered by sale proceeds.' : 'A profitgarancia teljesítéséhez ez a példa ' + money(numbers.guaranteeFunding) + ' Urbanflip-pótlást tartalmaz. Ezt az összeget az eladási bevétel nem fedezi.')
+        ? (en ? 'This result includes ' + money(numbers.guaranteeFunding) + ' funded by Urban Flip Studio to meet its contractual profit guarantee. This amount is not covered by sale proceeds.' : 'A profitgarancia teljesítéséhez ez a példa ' + money(numbers.guaranteeFunding) + ' Urban Flip Studio-pótlást tartalmaz. Ezt az összeget az eladási bevétel nem fedezi.')
         : (numbers.roi <= 3 ? (en ? 'The calculation applies the 3% contractual profit guarantee.' : 'A számítás a projektenkénti 3%-os profitgaranciát alkalmazza.') : '');
       for (const key of ['total', 'profit', 'operator', 'investor', 'settlement']) root.querySelector(`[data-result="${key}"]`).textContent = money(numbers[key]);
       root.querySelector('[data-result="annualized"]').textContent = number(numbers.annualized) + '%';
@@ -93,3 +93,4 @@ if (typeof document !== 'undefined') {
     status.focus();
   });
 }
+

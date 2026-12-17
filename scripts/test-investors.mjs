@@ -73,10 +73,12 @@ test('investor service is discoverable in both languages without replacing renov
   const structured=[...service.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1])).flat();
   assert.ok(structured.some(x=>x['@type']==='Service'&&x.url===`https://urbanflipstudio.com${url}`));
   const enquiry=read(`${prefix}${contact}/index.html`);
-  assert.ok(enquiry.includes(`href="${url}#erdeklodes"`));
+  assert.ok(enquiry.includes(`href="${url}"`));
+  assert.doesNotMatch(enquiry,/contact-investor|contact-value-title/);
   assert.ok(enquiry.includes('id="f-helyszin"')); // Existing renovation enquiry stays available.
   for(const html of [home,service,enquiry,read(`${prefix}projektek/index.html`.replace('en/projektek','en/projects'))]){
    for(const nav of html.matchAll(/<nav\b[\s\S]*?<\/nav>/g))assert.doesNotMatch(nav[0],/>\s*(Folyamat|Process)\s*</);
   }
  }
 });
+

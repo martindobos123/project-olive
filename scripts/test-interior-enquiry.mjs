@@ -93,7 +93,7 @@ test('quote draft includes package, area and fee, respects validation and does n
     const handlers = {};
     const status = {textContent:''};
     const form = {reportValidity:()=>true,addEventListener:(type,fn)=>handlers[type]=fn,querySelector:()=>status,getAttribute:key=>({'data-mailto':'martin@urbanflipstudio.com','data-subject':'Interior design enquiry — '})[key]};
-    const data = new Map([['nev','Test & Name'],['email','test@example.com'],['helyszin','Budapest'],['szolgaltatas','Complete Design'],['alapterulet','54'],['kalkulalt_dij','971 460 Ft'],['latvanyterv','3D nélkül'],['leiras','Living room & kitchen']]);
+    const data = new Map([['nev','Test & Name'],['email','test@example.com'],['helyszin','Budapest'],['szolgaltatas','Complete Design'],['alapterulet','54'],['kalkulalt_dij','971 460 Ft'],['latvanyterv','3D nélkül'],['felujitas','Külön felújítási ajánlatot kérek'],['leiras','Living room & kitchen']]);
     const context = {document:{documentElement:{lang},querySelector:()=>null,getElementById:id=>id==='contact-form'?form:null,querySelectorAll:()=>[]},window:{location:{href:''}},FormData:class{get(k){return data.get(k);}},fetch:()=>assert.fail('The request must remain an email draft')};
     vm.runInNewContext(read('src/assets/site.js'),context);
     handlers.submit({preventDefault(){}});
@@ -101,7 +101,7 @@ test('quote draft includes package, area and fee, respects validation and does n
     assert.equal(url.protocol,'mailto:');
     assert.equal(url.pathname,'martin@urbanflipstudio.com');
     assert.equal(url.searchParams.get('subject'),'Interior design enquiry — Budapest');
-    for (const value of ['Test & Name','Complete Design','54','971 460 Ft','3D nélkül','Living room & kitchen']) assert.ok(url.searchParams.get('body').includes(value));
+    for (const value of ['Test & Name','Complete Design','54','971 460 Ft','3D nélkül','Külön felújítási ajánlatot kérek','Living room & kitchen']) assert.ok(url.searchParams.get('body').includes(value));
     assert.match(status.textContent,/pre-filled|előre kitöltött/);
     form.reportValidity=()=>false;context.window.location.href='';handlers.submit({preventDefault(){}});
     assert.equal(context.window.location.href,'');

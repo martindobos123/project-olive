@@ -267,17 +267,17 @@ export function ContactForm({ services: opts }) {
   const wa = t({ hu: 'WhatsAppon', en: 'on WhatsApp' });
   return `<form class="form" id="contact-form" novalidate${site.formEndpoint ? ` data-endpoint="${esc(site.formEndpoint)}"` : ''} data-mailto="${esc(site.email)}" aria-describedby="form-note">
   <div class="form__row">${field('nev', { hu: 'Név', en: 'Name' }, { required: true, auto: 'name' })}${field('email', { hu: 'E-mail', en: 'Email' }, { type: 'email', required: true, auto: 'email' })}</div>
-  <div class="form__row">${field('telefon', { hu: 'Telefonszám', en: 'Phone number' }, { type: 'tel', auto: 'tel', optional: true })}${field('helyszin', { hu: 'Hol van a lakás?', en: 'Property location or district' }, { required: true })}</div>
+  <div class="form__row">${field('telefon', { hu: 'Telefonszám', en: 'Phone number' }, { type: 'tel', auto: 'tel', optional: true })}${field('helyszin', { hu: 'Lakás helye vagy kerület', en: 'Property location or district' }, { optional: true })}</div>
   <div class="form__row">
     <div class="field"><label for="f-szolgaltatas">${t({ hu: 'Miben segíthetünk?', en: 'Service you are interested in' })}</label><select id="f-szolgaltatas" name="szolgaltatas" required><option value="">${t({ hu: 'Válasszon…', en: 'Please choose…' })}</option>${t(opts).map((o) => `<option>${esc(o)}</option>`).join('')}</select></div>
     ${field('kezdes', { hu: 'Tervezett kezdés', en: 'Planned start' }, { optional: true })}
   </div>
-  <div class="form__row">${field('keret', { hu: 'Mennyit szán a felújításra?', en: 'Estimated budget' }, { optional: true })}<div></div></div>
-  <div class="field"><label for="f-leiras">${t({ hu: 'Mit szeretne felújítani?', en: 'Short description' })}</label><textarea id="f-leiras" name="leiras" required></textarea></div>
+  <div class="form__row">${field('keret', { hu: 'Tervezett költségkeret', en: 'Estimated budget' }, { optional: true })}<div></div></div>
+  <div class="field"><label for="f-leiras">${t({ hu: 'Miben kér segítséget?', en: 'Short description' })}</label><textarea id="f-leiras" name="leiras" required></textarea></div>
   <div class="field field--check"><input id="f-consent" name="hozzajarulas" type="checkbox" required><label for="f-consent">${t({ hu: 'A megadott adataimat Dobos Martin a megkeresésem megválaszolásához kezeli. Megismertem az', en: 'Dobos Martin processes the data I provide to respond to my enquiry. I have read the' })} <a href="${href('privacy')}" target="_blank" rel="noopener">${t({ hu: 'adatkezelési tájékoztatót', en: 'privacy notice' })}</a>.</label></div>
-  <div><button class="btn btn--solid" type="submit">${t({ hu: 'Üzenet küldése', en: 'Send message' })}</button></div>
+  <div><button class="btn btn--solid" type="submit">${t(site.formEndpoint ? {hu:'Üzenet küldése',en:'Send message'} : {hu:'E-mail előkészítése',en:'Prepare email'})}</button></div>
   <p class="form__status" role="status" aria-live="polite"></p>
-  <p class="form__alt" id="form-note">${site.formEndpoint ? '' : t({ hu: 'A küldés gomb a levelezőprogramjában nyit egy előre kitöltött üzenetet. ', en: 'The send button opens a pre-filled message in your email app. ' })}${t({ hu: 'Ha egyszerűbb: hívjon a', en: 'If it’s easier, call' })} <a href="${site.phoneHref}">${esc(site.phone)}</a>${t({ hu: ' számon, írjon a', en: ', email' })} <a href="mailto:${site.email}">${esc(site.email)}</a>${t({ hu: ' címre, vagy üzenjen', en: ', or message us' })} <a href="${site.whatsapp}" rel="noopener" target="_blank">${wa}</a>.</p>
+  <p class="form__alt" id="form-note">${site.formEndpoint ? '' : t({ hu: 'A gomb a levelezőprogramjában készít elő egy üzenetet. Az üzenetet ott kell elküldenie. ', en: 'The button prepares a message in your email app. Send it there to deliver it. ' })}${t({ hu: 'Ha egyszerűbb: hívjon a', en: 'If it’s easier, call' })} <a href="${site.phoneHref}">${esc(site.phone)}</a>${t({ hu: ' számon, írjon a', en: ', email' })} <a href="mailto:${site.email}">${esc(site.email)}</a>${t({ hu: ' címre, vagy üzenjen', en: ', or message us' })} <a href="${site.whatsapp}" rel="noopener" target="_blank">${wa}</a>.</p>
 </form>`;
 }
 

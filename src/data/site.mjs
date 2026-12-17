@@ -28,8 +28,8 @@ export const site = {
   // Az adatkezelő cégszerű adatait (cégnév/székhely/adószám) a tulajdonos pótolja — lásd privacy().
   defaultOgImage: 'vamhaz-korut/after/nappali-szemben',
   tagline: {
-    hu: 'Lakásfelújítás, enteriőrtervezés, home staging és befektetői együttműködés Budapesten.',
-    en: 'Apartment renovation, interior design, home staging and investor partnerships in Budapest.',
+    hu: 'Generálfelújítás, lakberendezés és styling, eladásra felkészítés és befektetői együttműködés Budapesten.',
+    en: 'Full apartment renovation, interior design and styling, sale preparation and investor partnerships in Budapest.',
   },
   // key = route-kulcs (src/i18n.mjs); hash = horgony a céloldalon
   nav: [
@@ -80,3 +80,23 @@ export const why = [
   { hu: 'Egyszerre kevés munkát vállalunk, hogy mindegyikre legyen időnk', en: 'Only a few projects at a time, so we have time for each one' },
 ];
 
+
+// Shared profiles keep the About and interior-design pages consistent.
+export const team = {
+  sugi: {
+    name: 'Sugi',
+    role: {hu:'Lakberendezés és styling',en:'Interior design and styling'},
+    bio: {
+      hu:'Sugi tervezi meg a helyiségek elrendezését, a térszervezést és a világítást, és kiválasztja a teljes bútorzatot, a burkolatokat, a kiegészítőket és a dekorációkat. A megvalósítás végén ő rendezi be a tereket, és a textilekkel, képekkel, dekorációkkal adja meg az otthon végső hangulatát.',
+      en:'Sugi plans the room layouts, space and lighting, and selects all the furniture, finishes, accessories and decor. She then furnishes the rooms and brings the home together with textiles, artwork and the finishing touches.',
+    },
+  },
+  martin: {
+    name: 'Martin',
+    role: {hu:'Szervezés és megvalósítás',en:'Coordination and implementation'},
+    bio: {
+      hu:'Martin a műszaki egyeztetéseket és a kivitelezést szervezi, összefogja a szakemberek munkáját, és figyeli az ütemezést. Így a berendezési elképzeléseket a megvalósítás részleteivel együtt tudjuk átgondolni.',
+      en:'Martin organises technical coordination and construction, brings the trades together and keeps track of the schedule. This lets us consider furnishing ideas alongside the practical details of implementation.',
+    },
+  },
+};

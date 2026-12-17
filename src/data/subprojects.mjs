@@ -3,8 +3,8 @@
 // írják le; helyszínt, megrendelőt vagy évszámot nem találunk ki — ha a tulajdonos megadja,
 // a `where` mező tölthető (null → nem jelenik meg).
 export const subprojectsIntro = {
-  hu: 'Kisebb munkával is kereshet minket. Szerkezetépítést, szigetelést, bontást és falazást külön is vállalunk.',
-  en: 'You can also come to us for smaller jobs, including structural work, insulation, demolition and new walls.',
+  hu: 'A teljes felújítások mellett külön részfeladatokat is vállalunk. Az alábbi képek korábbi szerkezetépítési, szigetelési, bontási és falazási munkáinkból mutatnak részleteket.',
+  en: 'Alongside full renovations, we also undertake individual parts of a build. These photographs show details from our earlier structural, insulation, demolition and masonry work.',
 };
 
 export const subprojects = [
@@ -50,3 +50,4 @@ export const subprojects = [
     ],
   },
 ];
+

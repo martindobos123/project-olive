@@ -3,14 +3,14 @@
 export const services = [
   {
     slug: 'felujitas',
-    title: { hu: 'Teljes körű lakásfelújítás', en: 'Full-scope apartment renovation' },
+    title: { hu: 'Teljes generálfelújítás', en: 'Full apartment renovation' },
     short: { hu: 'Teljes körű felújítás', en: 'Full renovation' },
-    teaser: { hu: 'A bontástól a kész lakásig mi szervezzük a munkát.', en: 'We organise the work from demolition to the finished apartment.' },
+    teaser: { hu: 'A bontástól az átadásig vállaljuk a teljes kivitelezést, egy kapcsolattartóval.', en: 'Full renovation from demolition to handover, with one point of contact.' },
     image: 'site/felujitas-parketta', // a tulajdonos választotta (2026-10-06): a csapat halszálkás parkettát fektet
     imagePosition: '50% 40%',
     text: {
-      hu: 'A bontástól az átadásig mi szervezzük a felújítást. Egyeztetünk a szakemberekkel, intézzük a beszerzést, és ellenőrizzük az elkészült munkát. Önnek egy kapcsolattartóval kell egyeztetnie.',
-      en: 'From demolition to the handover of the finished apartment, we organise and manage the entire build. We coordinate the trades, keep track of the schedule and make sure the technical solutions match the design.',
+      hu: 'Teljes generálfelújítást vállalunk Budapesten: a bontástól és a gépészeti munkáktól a burkoláson, festésen és padlózáson át az átadásig. Mi fogjuk össze a szakembereket, az ütemezést és az egyeztetett beszerzéseket. A lakberendezést és a kivitelezést együtt is ránk bízhatja; a munkák körét és díját a felmérés után, egyedi ajánlatban rögzítjük.',
+      en: 'We undertake full apartment renovations in Budapest, from demolition and building services to tiling, painting, flooring and handover. We coordinate the trades, schedule and agreed purchases. Interior design and construction can be commissioned together; we confirm the scope and fee in a bespoke quote after the survey.',
     },
     listTitle: { hu: 'Fő munkaterületek', en: 'Main areas of work' },
     list: {
@@ -32,15 +32,18 @@ export const services = [
   },
   {
     slug: 'tervezes',
-    title: { hu: 'Alaprajzi és műszaki tervezés', en: 'Technical and spatial planning' },
+    pageKey: 'interior',
+    cta: {hu:'Tervek, csomagok és árak',en:'Plans, packages and prices'},
+    note: {hu:'A lakberendezői kiállási tervek a kivitelezés előkészítését segítik. A szükséges statikai, engedélyezési vagy szakági mérnöki dokumentáció külön feladat, megfelelő jogosultságú szakemberrel.',en:'Interior point layouts support construction preparation. Any required structural, permit or licensed engineering documentation is a separate scope with the appropriate specialist.'},
+    title: { hu: 'Alaprajzi tervezés és műszaki előkészítés', en: 'Layout design and technical coordination' },
     short: { hu: 'Tervezés', en: 'Design' },
     teaser: { hu: 'Előre megtervezzük az alaprajzot, a világítást és az anyagokat.', en: 'Layout, functions, light and materials — before construction starts.' },
     image: 'vamhaz-korut/floorplans/fo-szint',
     // a /szolgaltatasok oldalon a kép helyett lapozható tervsorozat (PlanCarousel) — a Vámház körúti projekt tervei
     plans: 'vamhaz-korut',
     text: {
-      hu: 'Felmérjük a lakást, és átbeszéljük, mire van szüksége. Megtervezzük a helyiségek elrendezését, a világítást és az anyagokat, hogy a kivitelezés előtt tiszták legyenek a fontos döntések.',
-      en: 'Good decisions start with the floor plan. We survey the apartment, organise your requirements and create a plan in which functions, light and materials work together.',
+      hu: 'Felmérjük a lakást, átgondoljuk az elrendezést, és a választott feladathoz elkészítjük a lakberendezési és kiállási terveket. Így a konyha, a világítás, a konnektorok és a vízkiállások helye már a kivitelezés előtt összehangolható.',
+      en: 'We survey the apartment, work through the layout and prepare interior and point layouts for the agreed scope. Kitchen, lighting, socket and plumbing locations can then be coordinated before construction starts.',
     },
     listTitle: { hu: 'A tervezés tartalma', en: 'What the design covers' },
     list: {
@@ -60,18 +63,18 @@ export const services = [
     slug: 'lakberendezes',
     pageKey: 'interior',
     cta: { hu: 'Csomagok és árkalkulátor', en: 'Packages and price calculator' },
-    title: { hu: 'Enteriőrtervezés és lakberendezés', en: 'Interior design and furnishing' },
+    title: { hu: 'Lakberendezés és styling', en: 'Interior design and styling' },
     short: { hu: 'Lakberendezés', en: 'Interiors' },
-    teaser: { hu: 'Segítünk kiválasztani a bútorokat, a színeket és a kiegészítőket.', en: 'Help choosing furniture, colours and finishing touches.' },
+    teaser: { hu: '2D alaprajz, moodboard, részletes tervek és választható 3D, igény szerint berendezéssel.', en: '2D layouts, moodboards, detailed plans and optional 3D, with furnishing if requested.' },
     image: 'balazs-bela-utca/gallery/nappali',
     text: {
-      hu: 'Segítünk kiválasztani a burkolatokat, a lámpákat, a bútorokat és a textileket. Olyan lakást tervezünk, amely illik Önhöz, és a mindennapokban is kényelmes.',
-      en: 'We help you choose finishes, lighting, furniture and textiles. The aim is a home that feels like yours and is comfortable to live in.',
+      hu: 'Az elrendezéstől a konyhán, világításon és burkolatokon át a bútorokig és a dekorációig tervezzük meg az otthonát. Választhat 2D alaprajzot és stíluskoncepciót, teljes lakberendezési terveket vagy beszerzéssel, szállítással és összeszereléssel kiegészített berendezést. Mindhárom csomaghoz választható 3D látványtervezés. Ha felújításra is szükség van, a generálkivitelezésre külön ajánlatot adunk.',
+      en: 'We plan your home from the layout, kitchen, lighting and finishes to furniture and decor. Choose a 2D layout and style concept, complete interior plans or furnishing with procurement, delivery and assembly. Optional 3D visualisations are available with all three packages. If renovation is needed too, we quote for construction separately.',
     },
     listTitle: { hu: 'Amiben segítünk', en: 'How we help' },
     list: {
-      hu: ['anyag- és termékválasztás', 'egyedi és beépített bútorok tervezése, beszerzése', 'világítás', 'berendezés', 'styling'],
-      en: ['material and product selection', 'coordination of custom and built-in furniture', 'lighting', 'furnishing', 'styling'],
+      hu: ['2D alaprajz és moodboard', 'konyha és egyedi bútorok tervezése a választott csomag szerint', 'anyag- és termékválasztás', 'világítási és kiállási tervek a teljes csomagban', 'választható 3D látványtervek és 360° panoráma', 'beszerzés, berendezés és styling a kulcsrakész csomagban'],
+      en: ['2D layout and moodboard', 'kitchen and custom furniture design according to the package', 'material and product selection', 'lighting and point layouts in the complete package', 'optional 3D renders and a 360° panorama', 'procurement, furnishing and styling in the turnkey package'],
     },
   },
   {
@@ -131,10 +134,11 @@ export const services = [
   },
 ];
 
-export const featuredServiceSlugs = ['felujitas', 'befektetoi-egyuttmukodes', 'tervezes', 'lakberendezes', 'home-staging', 'reszleges-felujitas'];
+export const featuredServiceSlugs = ['felujitas', 'lakberendezes', 'tervezes', 'home-staging', 'befektetoi-egyuttmukodes', 'reszleges-felujitas'];
 
 // Az űrlap szolgáltatás-választója
 export const formServices = {
-  hu: ['Teljes körű felújítás', 'Tervezés', 'Lakberendezés', 'Értéknövelés / home staging', 'Egyéb'],
-  en: ['Full renovation', 'Design', 'Interiors', 'Sale preparation / home staging', 'Other'],
+  hu: ['Teljes generálfelújítás', 'Részleges felújítás', 'Alaprajzi tervezés', 'Lakberendezés és styling', 'Felújítás és lakberendezés együtt', 'Eladásra felkészítés / home staging', 'Befektetői együttműködés', 'Egyéb'],
+  en: ['Full apartment renovation', 'Partial renovation', 'Layout design', 'Interior design and styling', 'Renovation and interior design together', 'Sale preparation / home staging', 'Investor partnership', 'Other'],
 };
+

@@ -10,7 +10,7 @@
     sending: 'Sending…',
     sent: 'Thank you, your message has arrived. We will be in touch soon.',
     failed: 'We could not send your message right now. Please email or call us — you will find our details below.',
-    labels: { nev: 'Name', email: 'Email', telefon: 'Phone', helyszin: 'Property location', szolgaltatas: 'Service / package', alapterulet: 'Area (m²)', latvanyterv: '3D visualisation option', kalkulalt_dij: 'Indicative gross service fee', kezdes: 'Planned start', keret: 'Estimated budget', leiras: 'Description' },
+    labels: { nev: 'Name', email: 'Email', telefon: 'Phone', helyszin: 'Property location', szolgaltatas: 'Service / package', alapterulet: 'Area (m²)', latvanyterv: '3D visualisation option', felujitas: 'Separate renovation quote', kalkulalt_dij: 'Indicative gross service fee', kezdes: 'Planned start', keret: 'Estimated budget', leiras: 'Description' },
     subject: 'Project enquiry — ',
     mailto: function (to) { return 'We opened your email app with a pre-filled message — press send to deliver it. If it did not open, write to us directly at ' + to + '.'; },
   } : {
@@ -20,7 +20,7 @@
     sending: 'Küldés…',
     sent: 'Köszönjük, az üzenet megérkezett. Hamarosan jelentkezünk.',
     failed: 'Az üzenetet most nem sikerült elküldeni. Kérjük, írjon e-mailt vagy hívjon minket — az elérhetőségeket lent találja.',
-    labels: { nev: 'Név', email: 'E-mail', telefon: 'Telefon', helyszin: 'Ingatlan helye', szolgaltatas: 'Szolgáltatás / csomag', alapterulet: 'Alapterület (m²)', latvanyterv: '3D látványtervezés', kalkulalt_dij: 'Tájékoztató bruttó szolgáltatási díj', kezdes: 'Tervezett kezdés', keret: 'Becsült keret', leiras: 'Leírás' },
+    labels: { nev: 'Név', email: 'E-mail', telefon: 'Telefon', helyszin: 'Ingatlan helye', szolgaltatas: 'Szolgáltatás / csomag', alapterulet: 'Alapterület (m²)', latvanyterv: '3D látványtervezés', felujitas: 'Külön felújítási ajánlat', kalkulalt_dij: 'Tájékoztató bruttó szolgáltatási díj', kezdes: 'Tervezett kezdés', keret: 'Becsült keret', leiras: 'Leírás' },
     subject: 'Projekt-megkeresés — ',
     mailto: function (to) { return 'Megnyitottuk a levelezőprogramját egy előre kitöltött üzenettel — a küldés gombbal juttathatja el hozzánk. Ha nem nyílt meg, írjon közvetlenül a ' + to + ' címre.'; },
   };

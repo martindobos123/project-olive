@@ -45,7 +45,7 @@ if (typeof document !== 'undefined') {
     if (validSize && size >= 10 && size <= 200 && index !== null) {
       const breakdown = priceBreakdown(size,index,with3d(index));
       fee.value = format(breakdown.total);
-      summary.textContent = (hu?'Tájékoztató bruttó szolgáltatási díj: ':'Indicative gross service fee: ')+fee.value;
+      summary.textContent = (hu?'Tájékoztató bruttó lakberendezési díj: ':'Indicative gross interior-design fee: ')+fee.value;
       summary.textContent += with3d(index)
         ? ' ('+(hu?'tervezés: ':'design: ')+format(breakdown.base)+' + 3D: '+format(breakdown.visualisation)+')'
         : (hu?' · 3D nélkül':' · without 3D');

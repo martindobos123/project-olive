@@ -3,7 +3,7 @@ import { legalPages } from './legal-pages.mjs';
 // Oldalsablonok. Minden oldal: { key, path, title, description, ogImage, jsonLd, overlayHeader, body }.
 // A build nyelvenként egyszer hívja az allPages()-t (src/i18n.mjs → setLang); a key-ből jön a
 // másik nyelvű megfelelő (hreflang + nyelvváltó).
-import { site, process, why } from './data/site.mjs';
+import { site, process, why, team } from './data/site.mjs';
 import { investorPage, investorProjectPage } from './investor-pages.mjs';
 import { valueEnhancementPage } from './value-enhancement-page.mjs';
 import { services, featuredServiceSlugs, formServices } from './data/services.mjs';
@@ -30,10 +30,7 @@ const orgLd = () => ({
   telephone: site.phone.replace(/\s/g, ''),
   email: site.email,
   image: abs(`/images/projects/${site.defaultOgImage}-og.jpg`),
-  description: t({
-    hu: 'Lakásfelújítás, enteriőrtervezés, lakberendezés, home staging és befektetői lakásprojektek teljes szervezése Budapesten.',
-    en: 'Apartment renovation, interior design, furnishing, home staging and management of investor-funded apartment projects in Budapest.',
-  }),
+  description: t(site.tagline),
   areaServed: { '@type': 'City', name: 'Budapest' },
   sameAs: [site.instagram],
   inLanguage: lang,
@@ -49,10 +46,10 @@ const crumb = (key, label) => ({ href: href(key), label: t(label) });
 const HOME = { hu: 'Kezdőlap', en: 'Home' };
 
 const closingCta = () => ContactCTA({
-  title: t({ hu: 'Felújítás vagy befektetés? Egyeztessünk a részletekről.', en: 'Renovating or investing? Let’s discuss the details.' }),
+  title: t({ hu: 'Beszéljünk az elképzeléseiről.', en: 'Let’s discuss your plans.' }),
   text: t({
-    hu: 'Keressen minket, ha felújítaná a lakását, vagy befektetőként csatlakozna egy lakásprojekthez. Átbeszéljük az elképzeléseit és az együttműködés menetét.',
-    en: 'Get in touch if you would like to renovate your apartment or join an apartment project as an investor. We will discuss your plans and how we can work together.',
+    hu: 'Írja meg, hogy felújításhoz, lakberendezéshez, eladásra felkészítéshez vagy befektetői együttműködéshez keres segítséget. Átbeszéljük a feladatot és a következő lépést.',
+    en: 'Tell us whether you need renovation, interior design, sale preparation or an investor partnership. We will discuss the scope and the next step.',
   }),
 });
 
@@ -69,8 +66,8 @@ function home() {
       en: 'Urban Flip Studio — Full-scope apartment renovation and interior design in Budapest',
     }),
     description: t({
-      hu: 'Lakásfelújítás, tervezés, lakberendezés és home staging Budapesten. Befektetőként a lakáskereséstől az eladásig ránk bízhatja a projektet.',
-      en: 'Apartment renovation, design, furnishing and home staging in Budapest. As an investor, you can leave the project to us from property search through to sale.',
+      hu: 'Generálfelújítás, önálló lakberendezés és styling, eladásra felkészítés Budapesten. Befektetőknek a lakáskereséstől az eladásig intézzük a projektet.',
+      en: 'Full apartment renovation, independent interior design and styling, and sale preparation in Budapest. Investor projects managed from property search through to sale.',
     }),
     ogImage: 'vamhaz-korut/gallery/nappali-galeria',
     overlayHeader: true,
@@ -82,8 +79,8 @@ ${Hero({
   eyebrow: t({ hu: 'Generálkivitelezés · Enteriőrtervezés · Lakberendezés', en: 'General contracting · Interior design · Furnishing' }),
   title: t({ hu: 'Lakásfelújítás A–Z-ig, a tervezéstől a lakberendezésig.', en: 'Apartment renovation from A to Z, from design to furnishing.' }),
   lead: t({
-    hu: 'Budapesti lakásokat újítunk fel a tervektől a berendezésig. Befektetőként a lakáskereséstől az eladásig ránk bízhatja a projektet.',
-    en: 'We renovate Budapest apartments from design through to furnishing. As an investor, you can leave the project to us from finding the property through to its sale.',
+    hu: 'Teljes generálfelújítást, önálló lakberendezést és eladásra felkészítést vállalunk Budapesten. Befektetőknek a lakáskereséstől az eladásig intézzük a projektet.',
+    en: 'We offer full apartment renovation, independent interior design and sale preparation in Budapest. For investors, we manage the project from finding the property through to sale.',
   }),
   ctas: [
     { label: t({ hu: 'Kérek konzultációt', en: 'Book a consultation' }), href: href('contact') },
@@ -93,10 +90,10 @@ ${Hero({
 <section class="section" aria-labelledby="intro-title"><div class="wrap split split--top">
   <div>
     <span class="eyebrow">Urban Flip Studio</span>
-    <h2 id="intro-title">${t({ hu: 'A felújítás minden lépését intézzük', en: 'We handle every stage of the renovation' })}</h2>
+    <h2 id="intro-title">${t({ hu: 'A tervezéstől az átadásig számíthat ránk', en: 'From the first plans to handover' })}</h2>
     <p class="lead">${t({
-      hu: 'Megtervezzük a lakást, megszervezzük a felújítást, és a berendezésben is segítünk. A szakemberek egyeztetését és a beszerzéseket mi intézzük. Ön velünk beszéli át a terveket, a költségeket és a felmerülő kérdéseket.',
-      en: 'We plan the apartment, organise the renovation and help furnish it. We handle contractors and purchases. You talk to us about the plans, costs and any questions along the way.',
+      hu: 'Vállalunk önálló lakberendezési tervezést, teljes generálfelújítást és kulcsrakész berendezést is. A szolgáltatásokat az igényeihez igazítjuk: lehet csak tervet kérni, vagy a kivitelezést és a berendezést is ránk bízni. Velünk beszéli át a terveket, a költségkeretet és a megvalósítás részleteit.',
+      en: 'We offer independent interior design, full apartment renovation and turnkey furnishing. Choose plans only, or ask us to handle construction and furnishing too. You discuss the plans, budget and practical details with us.',
     })}</p>
     <p class="mt-md"><a class="link-arrow" href="${href('contact')}">${t({ hu: 'Kérjen konzultációt', en: 'Request a consultation' })}</a></p>
   </div>
@@ -105,10 +102,10 @@ ${Hero({
 
 <section class="section section--alt" aria-labelledby="szolg-title"><div class="wrap">
   ${SectionHeading({
-    eyebrow: t({ hu: 'Szolgáltatások', en: 'Services' }), title: t({ hu: 'Felújítás, értéknövelés és befektetés', en: 'Renovation, sale preparation and investing' }), id: 'szolg-title', split: true,
+    eyebrow: t({ hu: 'Szolgáltatások', en: 'Services' }), title: t({ hu: 'Felújítás, lakberendezés és ingatlanprojektek', en: 'Renovation, interior design and property projects' }), id: 'szolg-title', split: true,
     intro: t({
-      hu: 'Felújítaná vagy eladná a lakását, esetleg befektetne egybe? Vállalunk teljes felújítást és eladásra felkészítést, befektetőknek pedig a lakáskereséstől az eladásig intézzük a projektet.',
-      en: 'Renovating, selling or investing in an apartment? We offer full renovations and sale preparation, and manage investor projects from property search through to sale.',
+      hu: 'Saját otthonhoz terveket, felújítást és berendezést adunk. Eladó lakását célzott felfrissítéssel és home staginggel készítjük fel a piacra. Befektetőként pedig a vásárlástól az eladásig ránk bízhatja a projektet.',
+      en: 'For your own home, we offer plans, renovation and furnishing. For a sale, we prepare the apartment with targeted improvements and home staging. Investor projects are managed from purchase through to sale.',
     }),
   })}
   <ul class="services">${featured.map(ServiceBlock).join('')}</ul>
@@ -166,10 +163,10 @@ function servicesPage() {
   const crumbs = [crumb('home', HOME), crumb('services', { hu: 'Szolgáltatások', en: 'Services' })];
   return {
     key: 'services',
-    title: t({ hu: 'Szolgáltatások — lakásfelújítás és befektetői együttműködés', en: 'Services — renovation and investor partnerships' }) + BRAND,
+    title: t({ hu: 'Szolgáltatások — generálfelújítás, lakberendezés és ingatlanprojektek', en: 'Services — renovation, interior design and property projects' }) + BRAND,
     description: t({
-      hu: 'Lakásfelújítás, műszaki tervezés, lakberendezés és home staging Budapesten. Befektetői együttműködés teljes projektszervezéssel, lakáskereséstől eladásig.',
-      en: 'Apartment renovation, technical planning, furnishing and home staging in Budapest. Investor partnerships with full project management from property search to sale.',
+      hu: 'Generálfelújítás, alaprajzi tervezés, lakberendezési csomagok és styling Budapesten. Eladásra felkészítés és befektetői együttműködés teljes projektszervezéssel.',
+      en: 'Full renovation, layout planning, interior design packages and styling in Budapest. Sale preparation and investor partnerships with complete project coordination.',
     }),
     ogImage: 'gozmozdony-utca/gallery/nappali',
     jsonLd: [orgLd(), breadcrumbLd(crumbs), ...services.map((s) => ({
@@ -182,8 +179,8 @@ ${PageHead({
   crumbs, eyebrow: t({ hu: 'Szolgáltatások', en: 'Services' }),
   title: t({ hu: 'Saját otthon vagy befektetés — a megvalósítást ránk bízhatja', en: 'Your home or an investment — we manage the project' }),
   intro: t({
-    hu: 'Saját lakásának felújításában, tervezésében és berendezésében is segítünk. Ha befektetne, de a lakáskeresést és a felújítást nem szeretné szervezni, a vásárlástól az eladásig végigvisszük a projektet.',
-    en: 'We help renovate, design and furnish your own apartment. If you want to invest without managing the property search or renovation, we handle the project from purchase through to sale.',
+    hu: 'Önálló tervezést, teljes generálfelújítást vagy berendezést is kérhet. Eladó lakásoknál külön eladásra felkészítési ajánlatunk van, befektetőknek pedig a lakáskereséstől az elszámolásig szervezzük a projektet. A vállalt feladatokat és a díjazást mindig az adott munkához rögzítjük.',
+    en: 'Commission standalone design, a full renovation or furnishing. We offer a separate sale-preparation service and manage investor projects from property search to settlement. Scope and fees are agreed for each service.',
   }),
 })}
 <section class="section section--flush" style="padding-top:0"><div class="wrap">
@@ -345,13 +342,12 @@ ${AccessibleLightbox()}
 /* ===================== RÓLUNK ===================== */
 function about() {
   const crumbs = [crumb('home', HOME), crumb('about', { hu: 'Rólunk', en: 'About' })];
-  // A házaspár-történet nyilvános kommunikációját a tulajdonos jóváhagyta (2026-10-05); neveket nem írunk ki.
   return {
     key: 'about',
     title: t({ hu: 'Rólunk — egy házaspár, aki A-tól Z-ig felújít', en: 'About us — a couple who renovate from A to Z' }) + BRAND,
     description: t({
-      hu: 'Sugi és Martin: saját lakásprojektjeink után ma már ügyfeleinknek is szervezünk teljes felújításokat és befektetői lakásprojekteket Budapesten.',
-      en: 'Sugi and Martin: building on our own apartment projects, we now manage full renovations and investor-funded apartment projects in Budapest.',
+      hu: 'Sugi és Martin: lakberendezés és styling, teljes generálfelújítás, eladásra felkészítés és befektetői lakásprojektek Budapesten.',
+      en: 'Sugi and Martin: interior design and styling, full renovations, sale preparation and investor-funded apartment projects in Budapest.',
     }),
     ogImage: 'vamhaz-korut/gallery/nappali-konyha',
     jsonLd: [orgLd(), breadcrumbLd(crumbs)],
@@ -368,8 +364,8 @@ ${PageHead({
       en: 'We renovated our first apartments with our own money, at our own risk. That is where we learned how much a good layout, well-planned light or a precisely finished joint matters.',
     })}</p>
     <p>${t({
-      hu: 'Ma már mások lakását is felújítjuk a felméréstől a berendezésig. Sugi a lakberendezéssel, az anyagokkal és a színekkel foglalkozik, Martin a műszaki tervezést és a kivitelezést szervezi. Minden munkán együtt dolgozunk.',
-      en: 'We now renovate clients’ homes too, from the first survey to furnishing. Sugi handles interiors, materials and colours; Martin organises technical planning and construction. We work together on every project.',
+      hu: 'Ma már ügyfeleinknek is tervezünk és újítunk fel otthonokat. Önálló lakberendezést és stylingot, teljes generálfelújítást vagy ezek együttes megvalósítását is vállaljuk. Sugi a tereket és a berendezést tervezi, Martin a műszaki egyeztetéseket és a kivitelezést szervezi.',
+      en: 'We now design and renovate clients’ homes too. We offer independent interior design and styling, full renovations or both together. Sugi plans the spaces and interiors; Martin coordinates technical decisions and construction.',
     })}</p>
     <p>${t({
       hu: 'A saját lakásprojektjeink tapasztalatára épül a befektetői együttműködésünk is. A befektető finanszírozza a vásárlást és a felújítást, mi intézzük a lakáskeresést, a kivitelezést és az eladást.',
@@ -390,24 +386,7 @@ ${PageHead({
 <section class="section section--alt" aria-labelledby="kik-title"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Kik vagyunk', en: 'Who we are' }), title: t({ hu: 'Ki mivel foglalkozik?', en: 'Who does what?' }), id: 'kik-title', split: true,
     intro: t({ hu: 'Sugi a lakás berendezését tervezi, Martin a műszaki munkákat szervezi. A fontos döntéseket együtt hozzuk meg.', en: 'Sugi plans the interiors and Martin organises the building work. We make the important decisions together.' }) })}
-  <ul class="profiles">
-    <li class="profile">
-      <span class="eyebrow">${t({ hu: 'Szerkezet és kivitelezés', en: 'Structure and construction' })}</span>
-      <h3>Martin</h3>
-      <p class="copy">${t({
-        hu: 'A felújítás műszaki oldala: felmérés, bontási és falazási tervek, gépészet, villamosság, statikailag kényes megoldások — mint a Vámház körúti acélszerkezetű galéria. Ő szervezi és vezeti a kivitelezést, és tartja a kapcsolatot a szakágakkal.',
-        en: 'The technical side of the renovation: surveys, demolition and wall plans, mechanical and electrical systems, structurally demanding solutions — such as the steel-framed gallery on Vámház körút. He organises and runs the build and keeps in touch with the trades.',
-      })}</p>
-    </li>
-    <li class="profile">
-      <span class="eyebrow">${t({ hu: 'Enteriőr és lakberendezés', en: 'Interior and furnishing' })}</span>
-      <h3>Sugi</h3>
-      <p class="copy">${t({
-        hu: 'Sugi tervezi a helyiségek elrendezését, és segít kiválasztani a burkolatokat, a színeket, a lámpákat, a bútorokat és a textileket. A beszerzésben és a berendezésben is részt vesz.',
-        en: 'The spaces, the light and the materials: layout, colour palette, finishes, lighting, furniture and textiles. She thinks through how the renovated apartment becomes a liveable, personal home — and follows the furnishing through to the last detail.',
-      })}</p>
-    </li>
-  </ul>
+  <ul class="profiles">${[team.sugi,team.martin].map(person=>`<li class="profile"><span class="eyebrow">${esc(t(person.role))}</span><h3>${person.name}</h3><p class="copy">${esc(t(person.bio))}</p></li>`).join('')}</ul>
 </div></section>
 
 <section class="section" aria-labelledby="helyszin-title"><div class="wrap split split--top">
@@ -453,10 +432,10 @@ function contact() {
   const crumbs = [crumb('home', HOME), crumb('contact', { hu: 'Kapcsolat', en: 'Contact' })];
   return {
     key: 'contact',
-    title: t({ hu: 'Kapcsolat — felújítás és befektetői együttműködés', en: 'Contact — renovation and investor partnerships' }) + BRAND,
+    title: t({ hu: 'Kapcsolat — felújítás, lakberendezés és ingatlanprojektek', en: 'Contact — renovation, interior design and property projects' }) + BRAND,
     description: t({
-      hu: 'Keressen minket lakásfelújítással, tervezéssel, lakberendezéssel vagy befektetői együttműködéssel kapcsolatban. Egyeztessünk a terveiről.',
-      en: 'Contact us about apartment renovation, design, furnishing or an investor partnership. Let’s discuss your plans.',
+      hu: 'Keressen minket generálfelújítással, lakberendezéssel, eladásra felkészítéssel vagy befektetői együttműködéssel kapcsolatban.',
+      en: 'Contact us about full renovation, interior design, sale preparation or an investor partnership.',
     }),
     ogImage: 'balazs-bela-utca/after/konyha',
     jsonLd: [orgLd(), breadcrumbLd(crumbs)],
@@ -465,23 +444,12 @@ ${PageHead({
   crumbs, eyebrow: t({ hu: 'Kapcsolat', en: 'Contact' }),
   title: t({ hu: 'Egyeztessünk a terveiről', en: 'Let’s discuss your plans' }),
   intro: t({
-    hu: 'Felújítaná a lakását, tervezésben kérne segítséget, vagy befektetőként csatlakozna? Válassza az Önnek megfelelő kapcsolatfelvételt, vagy keressen minket közvetlenül.',
-    en: 'Planning a renovation, looking for design help or interested in investing? Choose the relevant enquiry option below or contact us directly.',
+    hu: 'Írja meg röviden, hogy felújításhoz, lakberendezéshez, eladásra felkészítéshez vagy befektetői együttműködéshez keres segítséget. Az alábbi űrlapon, telefonon, e-mailben vagy WhatsAppon is elér minket.',
+    en: 'Tell us briefly whether you need renovation, interior design, sale preparation or an investor partnership. Use the form below, call, email or message us on WhatsApp.',
   }),
 })}
-<section class="section section--flush" style="padding-top:0"><div class="wrap">
-  <aside class="contact-investor mb-md" aria-labelledby="contact-value-title">
-    <div><h2 id="contact-value-title">${t({ hu: 'Eladná a lakását?', en: 'Selling your apartment?' })}</h2><p>${t({ hu: 'Saját költségen készítjük fel az eladásra. A jutalékot az eladás után fizeti.', en: 'We fund the agreed preparation. You pay commission after the sale.' })}</p></div>
-    <a class="btn btn--solid" href="${href('valueEnhancement')}#egyeztetes">${t({ hu: 'Értéknövelési egyeztetést kérek', en: 'Discuss sale preparation' })}</a>
-  </aside>
-  <aside class="contact-investor">
-    <div><h2 id="contact-investor-title">${t({ hu: 'Befektetőként csatlakozna?', en: 'Interested in investing?' })}</h2>
-    <p>${t({ hu: 'Nem szükséges saját lakással rendelkeznie. A befektetői űrlapon az induló tőkéről és a tervezett kezdésről kérdezünk.', en: 'You do not need to own an apartment. Our investor enquiry form asks about your available capital and when you would like to start.' })}</p></div>
-    <a class="btn btn--solid" href="${href('investors')}#erdeklodes">${t({ hu: 'Befektetői egyeztetést kérek', en: 'Enquire about investing' })}</a>
-  </aside>
-</div></section>
 <section class="section"><div class="wrap contact-grid">
-  <div><h2 class="mb-md">${t({ hu: 'Felújítással kapcsolatban keres minket?', en: 'Enquiring about a renovation?' })}</h2>${ContactForm({ services: formServices })}</div>
+  <div><h2 class="mb-md">${t({ hu: 'Miben segíthetünk?', en: 'How can we help?' })}</h2>${ContactForm({ services: formServices })}</div>
   <aside aria-labelledby="elerhetoseg">
     <h2 id="elerhetoseg" class="eyebrow">${t({ hu: 'Közvetlen elérhetőség', en: 'Direct contact' })}</h2>
     <ul class="contact-list">
@@ -525,3 +493,4 @@ export function allPages() {
   if (lang === 'hu') pages.push(notFound());
   return pages;
 }
+

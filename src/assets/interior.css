@@ -69,3 +69,5 @@
 .id-unit-rates{font-size:.95rem;margin:.5rem 0 0}.id-unit-rates>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem .75rem;padding:.3rem 0}.id-unit-rates dt{color:var(--ink-soft)}.id-unit-rates dd{margin:0;font-weight:500;white-space:nowrap}
 
 .id-unit-rates label{display:flex;align-items:center;gap:.45rem;cursor:pointer}.id-unit-rates input{width:18px;height:18px;flex-shrink:0;accent-color:var(--olive-deep);margin:0}.id-unit-rates small{display:block;font-size:.75rem;font-weight:400;color:var(--ink-soft);margin-top:.15rem;text-align:right}
+
+.id-renovation h2{margin-bottom:1.5rem}.id-renovation figure img{aspect-ratio:4/5;object-fit:cover}.id-renovation-note{font-size:.875rem;margin:0}
