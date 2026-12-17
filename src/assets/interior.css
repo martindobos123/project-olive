@@ -65,3 +65,5 @@
 .id-package-summary{font-size:1rem;color:var(--ink-soft);margin-bottom:1.5rem;min-height:5em}.id-feature>.eyebrow{color:var(--olive-deep)}
 
 .id-3d-option{padding:1rem;background:var(--bg-alt);border:var(--border-strong);margin-bottom:1rem}.id-3d-option label{display:flex;align-items:flex-start;gap:.7rem;cursor:pointer;font-size:1rem;font-weight:600}.id-3d-option input{width:22px;height:22px;flex-shrink:0;accent-color:var(--olive-deep);margin-top:.2rem}.id-3d-option strong{display:block;font-weight:500;margin-top:.25rem}.id-3d-option p{font-size:.875rem;line-height:1.5;margin:1rem 0 0}.id-breakdown{font-size:.9rem;margin:0 0 1rem}.id-breakdown>div{display:flex;justify-content:space-between;gap:.75rem;padding:.4rem 0;border-bottom:var(--border)}.id-breakdown dd{margin:0;white-space:nowrap}.id-quote-3d[hidden]{display:none}
+
+.id-unit-rates{font-size:.95rem;margin:.5rem 0 0}.id-unit-rates>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem .75rem;padding:.3rem 0}.id-unit-rates dt{color:var(--ink-soft)}.id-unit-rates dd{margin:0;font-weight:500;white-space:nowrap}

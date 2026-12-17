@@ -64,7 +64,7 @@ if (typeof document !== 'undefined') {
     rates.forEach((rate,index) => {
       const total = quotePrice(size,index,with3d(index));
       document.querySelector('[data-price="'+index+'"]').textContent = format(total);
-      document.querySelector('[data-unit="'+index+'"]').textContent = format(Math.round(total/size))+'/m²';
+      document.querySelector('[data-unit="'+index+'"]').textContent = format(Math.round(priceBreakdown(size,index).base/size))+'/m²';
     });
     rates.forEach((rate,index)=>{
       const base=document.querySelector('[data-design-price="'+index+'"]');
