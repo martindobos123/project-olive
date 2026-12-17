@@ -29,6 +29,7 @@ if (typeof document !== 'undefined') {
   const hu = document.documentElement.lang === 'hu';
   const format = n => new Intl.NumberFormat(hu?'hu-HU':'en-GB').format(n)+' Ft';
   const with3d = index => toggles.find(toggle=>Number(toggle.getAttribute('data-3d'))===index)?.checked ?? true;
+  const set3d = (index,checked) => toggles.forEach(toggle=>{if(Number(toggle.getAttribute('data-3d'))===index) toggle.checked=checked;});
   const selectedIndex = () => {const value=choice?.selectedOptions[0]?.getAttribute('data-package');return value==null?null:Number(value);};
 
   function updateQuote() {
@@ -71,6 +72,8 @@ if (typeof document !== 'undefined') {
     rates.forEach((rate,index)=>{
       const base=document.querySelector('[data-design-price="'+index+'"]');
       const addon=document.querySelector('[data-3d-price="'+index+'"]');
+      const status=document.querySelector('[data-3d-status="'+index+'"]');
+      if(status) status.textContent=with3d(index)?(hu?'Az ár tartalmazza':'Included in total'):(hu?'Kikapcsolva':'Not included');
       if(base) base.textContent=format(priceBreakdown(size,index,with3d(index)).base);
       if(addon) addon.textContent=with3d(index)?format(size*visualisationRate):(hu?'Nincs kiválasztva':'Not selected');
     });
@@ -92,10 +95,12 @@ if (typeof document !== 'undefined') {
     });
     update(number.value || 54);
   }
-  toggles.forEach(toggle=>toggle.addEventListener('change',()=>update(number.value,false)));
+  toggles.forEach(toggle=>toggle.addEventListener('change',()=>{
+    set3d(Number(toggle.getAttribute('data-3d')),toggle.checked);
+    update(number.value,false);
+  }));
   quoteToggle?.addEventListener('change',()=>{
-    const toggle=toggles.find(toggle=>Number(toggle.getAttribute('data-3d'))===selectedIndex());
-    if(toggle) toggle.checked=quoteToggle.checked;
+    set3d(selectedIndex(),quoteToggle.checked);
     update(number.value,false);
   });
   area?.addEventListener('input',updateQuote);
