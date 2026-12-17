@@ -1,4 +1,4 @@
-export const bands=[[260000,290000],[410000,450000]];
+export const bands=[[290000,330000],[490000,560000]];
 export function estimate(area,tier,extra,reserve){
  if(!Number.isInteger(area)||area<10||area>250||!bands[tier]||!Number.isFinite(extra)||extra<0||extra>500000000||!Number.isFinite(reserve)||reserve<0||reserve>30)return null;
  return bands[tier].map(rate=>{const works=rate*area,buffer=Math.round((works+extra)*reserve/100);return {works,buffer,total:works+extra+buffer}});
