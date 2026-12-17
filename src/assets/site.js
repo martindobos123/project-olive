@@ -9,7 +9,7 @@
     before: 'Before', after: 'after',
     sending: 'Sending…',
     sent: 'Thank you, your message was submitted. We will be in touch soon.',
-    failed: 'We could not send your message right now. Please email or call us — you will find our details below.',
+    failed: 'We could not confirm submission. Your details are still here. Open the message below and send it from your email app.',
     labels: { nev: 'Name', email: 'Email', telefon: 'Phone', helyszin: 'Property location', szolgaltatas: 'Service / package', alapterulet: 'Area (m²)', latvanyterv: '3D visualisation option', felujitas: 'Separate renovation quote', kalkulalt_dij: 'Indicative gross service fee', kezdes: 'Planned start', keret: 'Estimated budget', leiras: 'Description' },
     subject: 'Project enquiry — ',
     mailto: function (to) { return 'We opened your email app with a pre-filled message — press send to deliver it. If it did not open, write to us directly at ' + to + '.'; },
@@ -19,7 +19,7 @@
     before: 'Előtte', after: 'utána',
     sending: 'Küldés…',
     sent: 'Köszönjük, az üzenetet elküldtük. Hamarosan jelentkezünk.',
-    failed: 'Az üzenetet most nem sikerült elküldeni. Kérjük, írjon e-mailt vagy hívjon minket — az elérhetőségeket lent találja.',
+    failed: 'A küldést nem sikerült megerősíteni. Az adatok megmaradtak. Az alábbi gombbal megnyithatja az üzenetet, majd a levelezőjében küldheti el.',
     labels: { nev: 'Név', email: 'E-mail', telefon: 'Telefon', helyszin: 'Ingatlan helye', szolgaltatas: 'Szolgáltatás / csomag', alapterulet: 'Alapterület (m²)', latvanyterv: '3D látványtervezés', felujitas: 'Külön felújítási ajánlat', kalkulalt_dij: 'Tájékoztató bruttó szolgáltatási díj', kezdes: 'Tervezett kezdés', keret: 'Becsült keret', leiras: 'Leírás' },
     subject: 'Projekt-megkeresés — ',
     mailto: function (to) { return 'Megnyitottuk a levelezőprogramját egy előre kitöltött üzenettel — a küldés gombbal juttathatja el hozzánk. Ha nem nyílt meg, írjon közvetlenül a ' + to + ' címre.'; },
@@ -194,6 +194,24 @@
   var form = doc.getElementById('contact-form');
   if (form) {
     var status = form.querySelector('.form__status');
+    function draftUrl(data) {
+      var lines = [];
+      var labels = T.labels;
+      Object.keys(labels).forEach(function (k) {
+        var v = (data.get(k) || '').toString().trim();
+        if (v) lines.push(labels[k] + ': ' + v);
+      });
+      var to = form.getAttribute('data-mailto');
+      return  'mailto:' + to + '?subject=' + encodeURIComponent((form.getAttribute('data-subject') || T.subject) + (data.get('helyszin') || '')) + '&body=' + encodeURIComponent(lines.join('\n'));
+    }
+    var fallback = doc.createElement('a');
+    fallback.className = 'btn';
+    fallback.textContent = EN ? 'Open in my email app' : 'Megnyitás a saját levelezőmben';
+    fallback.href = 'mailto:' + form.getAttribute('data-mailto');
+    fallback.addEventListener('click', function () {
+      fallback.href = draftUrl(new FormData(form));
+      setTimeout(function () { fallback.href = 'mailto:' + form.getAttribute('data-mailto'); }, 0);
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (form.getAttribute('aria-busy') === 'true' || !form.reportValidity()) return;
@@ -204,7 +222,7 @@
       if (endpoint) {
         var button = form.querySelector('button[type="submit"]');
         var controller = new AbortController();
-        var timer = setTimeout(function () { controller.abort(); }, 20000);
+        var timer = setTimeout(function () { controller.abort(); }, 45000);
         form.setAttribute('aria-busy', 'true');
         button.disabled = true;
         status.textContent = T.sending;
@@ -223,7 +241,8 @@
             if (window.ufsMeasurement) window.ufsMeasurement.track('generate_lead', { form_id: 'contact' });
           })
           .catch(function () {
-            status.textContent = T.failed;
+            status.textContent = T.failed + ' ';
+            status.appendChild(fallback);
             if (window.ufsMeasurement) window.ufsMeasurement.track('form_error', { form_id: 'contact' });
           })
           .finally(function () {
@@ -233,14 +252,7 @@
           });
         return;
       }
-      var lines = [];
-      var labels = T.labels;
-      Object.keys(labels).forEach(function (k) {
-        var v = (data.get(k) || '').toString().trim();
-        if (v) lines.push(labels[k] + ': ' + v);
-      });
-      var to = form.getAttribute('data-mailto');
-      var href = 'mailto:' + to + '?subject=' + encodeURIComponent((form.getAttribute('data-subject') || T.subject) + (data.get('helyszin') || '')) + '&body=' + encodeURIComponent(lines.join('\n'));
+      var href = draftUrl(data);
       status.textContent = T.mailto(to);
       if (window.ufsMeasurement) window.ufsMeasurement.track('email_draft_open', { form_id: 'contact' });
       window.location.href = href;
