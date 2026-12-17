@@ -54,6 +54,17 @@
   function origin(value) {
     try { var u = new URL(value); return /^https?:$/.test(u.protocol) ? u.origin : ''; } catch (_) { return ''; }
   }
+  function chatgptChannel(query, current) {
+    var source = (current.utm_source || '').toLowerCase();
+    var medium = (current.utm_medium || '').toLowerCase();
+    var tagged = /^(chatgpt(\.com)?|openai(\.com)?)$/.test(source);
+    if (query.has('oppref') || (tagged && /^(cpc|ppc|paid|paid_social|paid_search|display|ads)$/.test(medium))) return 'paid';
+    if (source && !tagged) return '';
+    if (tagged || /^https:\/\/(www\.)?(chatgpt\.com|chat\.openai\.com)$/.test(current.referrer_origin)) {
+      return medium === 'organic' ? 'organic_tagged' : 'referral_unconfirmed';
+    }
+    return '';
+  }
   function captureAttribution() {
     if (!state.analytics) return;
     if (attribution && Date.now() - attributionAt >= 1800000) removeAttribution();
@@ -64,13 +75,16 @@
     });
     current.referrer_origin = origin(document.referrer);
     current.landing_path = path;
+    var channel = chatgptChannel(query,current);
+    if (channel) current.chatgpt_channel = channel;
     try {
       // Only restore an allowlisted, versioned session record; never trust arbitrary storage fields.
       var previous = JSON.parse(sessionStorage.getItem(ATTR));
-      if (previous && previous.revision === config.revision && Date.now() - previous.at < 1800000 && previous.at <= Date.now()) {
+      if (!channel && !current.utm_source && previous && previous.revision === config.revision && Date.now() - previous.at < 1800000 && previous.at <= Date.now()) {
         ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function (key) { if (safeToken(previous[key])) current[key] = previous[key]; });
         if (config.paths.includes(previous.landing_path)) current.landing_path = previous.landing_path;
         current.referrer_origin = origin(previous.referrer_origin);
+        if (['paid','organic_tagged','referral_unconfirmed'].includes(previous.chatgpt_channel)) current.chatgpt_channel = previous.chatgpt_channel;
       }
       attribution = current; attributionAt = Date.now();
       sessionStorage.setItem(ATTR, JSON.stringify(Object.assign({ revision: config.revision, at: Date.now() }, current)));

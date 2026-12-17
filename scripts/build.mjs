@@ -159,3 +159,13 @@ out('site.webmanifest', JSON.stringify({
 
 console.log(`${pages.length} oldal + átirányítás, sitemap, robots, manifest kész.`);
 
+
+import {bands} from '../src/assets/renovation.mjs';
+for(const l of LANGS){
+ const hu=l==='hu',sep=hu?';':',';
+ const columns=hu?['Alapterület (m²)','Alap minimum (Ft)','Alap maximum (Ft)','Komplett minimum (Ft)','Komplett maximum (Ft)','Forrás']:['Area (m2)','Standard low (HUF)','Standard high (HUF)','Complete low (HUF)','Complete high (HUF)','Source'];
+ const rows=[30,35,45,50,54,55,60,70,80,100].map(a=>[a,...bands.flat().map(n=>n*a),site.url+href('guide:0',l)]);
+ out(hu?'arak-budapest-2027.csv':'budapest-costs-2027.csv','\uFEFF'+[columns,...rows].map(r=>r.join(sep)).join('\r\n')+'\r\n');
+}
+out('llms.txt',['# '+site.name,'','> Budapest, Hungary. Apartment renovation, interior design and furnishing. English and Hungarian. Gross indicative prices in HUF.','',...LANGS.flatMap(l=>['## '+(l==='hu'?'Magyar':'English'),'',...pages.filter(p=>p.key && !p.noindex && p.path===href(p.key,l) && (['home','renovation','interior','about','contact','guides','projects','services','guide:0','guide:2','guide:9'].includes(p.key)||/^(profile|project|special):/.test(p.key))).map(p=>`- [${p.title.split(' | ')[0]}](${site.url}${p.path})`),''])].join('\n'));
+

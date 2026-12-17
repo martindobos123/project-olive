@@ -10,6 +10,8 @@ export const t = (v) => (v && typeof v === 'object' && !Array.isArray(v) && 'hu'
 import { guides } from './data/guides.mjs';
 import {specialties} from './data/specialties.mjs';
 const ROUTES = {
+  'profile:sugi':{hu:'/rolunk/sugi/',en:'/en/about/sugi/'},
+  'profile:martin':{hu:'/rolunk/martin/',en:'/en/about/martin/'},
   ...Object.fromEntries(specialties.map(([hu,en],i)=>['special:'+i,{hu:'/szolgaltatasok/'+hu+'/',en:'/en/services/'+en+'/'}])),
   guides:{hu:'/tudastar/',en:'/en/guides/'},
   renovation:{hu:'/lakasfelujitas-budapest/',en:'/en/apartment-renovation-budapest/'},

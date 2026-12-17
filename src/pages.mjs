@@ -396,7 +396,7 @@ ${PageHead({
 <section class="section section--alt" aria-labelledby="kik-title"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Kik vagyunk', en: 'Who we are' }), title: t({ hu: 'Ki mivel foglalkozik?', en: 'Who does what?' }), id: 'kik-title', split: true,
     intro: t({ hu: 'Sugi a lakás berendezését tervezi, Martin a műszaki munkákat szervezi. A fontos döntéseket együtt hozzuk meg.', en: 'Sugi plans the interiors and Martin organises the building work. We make the important decisions together.' }) })}
-  <ul class="profiles">${[team.sugi,team.martin].map(person=>`<li class="profile"><span class="eyebrow">${esc(t(person.role))}</span><h3>${person.name}</h3><p class="copy">${esc(t(person.bio))}</p></li>`).join('')}</ul>
+  <ul class="profiles">${[team.sugi,team.martin].map(person=>`<li class="profile"><span class="eyebrow">${esc(t(person.role))}</span><h3><a href="${href('profile:'+person.name.toLowerCase())}">${person.name} →</a></h3><p class="copy">${esc(t(person.bio))}</p></li>`).join('')}</ul>
 </div></section>
 
 <section class="section" aria-labelledby="helyszin-title"><div class="wrap split split--top">
