@@ -76,6 +76,7 @@ function layout(page, lang) {
 <html lang="${lang}" data-measure-path="${esc(page.path)}">
 <head>
 <meta charset="utf-8">
+${page.path==='/'?'<meta name="google-site-verification" content="9ss25vD4_WaONKxJPUVf9YxJbWGpRLuyCZ3ve2VpuaM" />':''}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${pageCsp}">
 <meta name="referrer" content="origin">
