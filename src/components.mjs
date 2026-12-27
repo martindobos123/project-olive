@@ -56,7 +56,15 @@ export function LangSwitch(alternates, cls = 'lang-switch') {
 }
 
 function primaryNavigation(path) {
-  const extra = lang === 'hu' ? `<li class="ufdrop"><details><summary>Lakásfelújítás</summary><div><a href="/lakasfelujitas-budapest/">Lakásfelújítás Budapesten</a><a href="/lakasfelujitas-budapest/kalkulator/">Kalkulátor</a></div></details></li><li><a href="/tudastar/">Tudástár</a></li>` : '';
+  const renovationCalculator = '/lakasfelujitas-budapest/kalkulator/';
+  const extra = lang === 'hu' ? [
+    navLink({key:'renovation',label:{hu:'Lakásfelújítás'}}, path),
+    `<li class="ufdrop"><details><summary>Kalkulátorok</summary><div>
+      <a href="${renovationCalculator}"${path === renovationCalculator ? ' aria-current="page"' : ''}>Felújítás</a>
+      <a href="${href('interior')}#kalkulator">Lakberendezés</a>
+    </div></details></li>`,
+    navLink({key:'guides',label:{hu:'Tudástár'}}, path)
+  ].join('') : '';
   return site.nav.map(n => navLink(n,path) + (n.key === 'interior' ? extra : '')).join('');
 }
 

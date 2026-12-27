@@ -139,7 +139,7 @@ for (const lang of LANGS) {
   }
 }
 setLang('hu');
-const calculator={path:'/lakasfelujitas-budapest/kalkulator/',title:'Lakásfelújítási kalkulátor | Urban Flip Studio',description:'Budapesti lakásfelújítás költségbecslése öt lépésben.',ogImage:site.defaultOgImage,jsonLd:[],body:`<main id="tartalom" tabindex="-1"><header class="page-head"><div class="wrap"><h1>Lakásfelújítási kalkulátor</h1><p class="lead">Öt rövid lépésben megtudhatod, mennyibe kerülhet a felújításod.</p></div></header><section id="ufquick" data-endpoint="https://script.google.com/macros/s/AKfycbxmcDnuzKoEGyiYmCoV6bJ_Rwmcbj2emNMmRIcvzF0UX4YXhJR2Ps6WFatNu65OQB0/exec"></section></main>`};
+const calculator={path:'/lakasfelujitas-budapest/kalkulator/',title:'Lakásfelújítási kalkulátor | Urban Flip Studio',description:'Budapesti lakásfelújítás költségbecslése öt lépésben.',ogImage:site.defaultOgImage,jsonLd:[],body:`<main id="tartalom" tabindex="-1"><header class="page-head"><div class="wrap"><h1>Lakásfelújítási kalkulátor</h1></div></header><section id="ufquick" data-endpoint="https://script.google.com/macros/s/AKfycbxmcDnuzKoEGyiYmCoV6bJ_Rwmcbj2emNMmRIcvzF0UX4YXhJR2Ps6WFatNu65OQB0/exec"></section></main>`};
 out('lakasfelujitas-budapest/kalkulator/index.html',layout(calculator,'hu'));
 
 // régi útvonal → új projektoldal (a GitHub Pages nem tud szerveroldali 301-et)
