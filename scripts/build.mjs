@@ -107,7 +107,7 @@ ${page.ogImagePath ? `<meta name="twitter:image" content="${ogUrl}">\n` : ''}<li
 ${PRELOAD_FONTS.map((f) => `<link rel="preload" href="/assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="${assets['site.css']}">
 ${page.body.includes('class="uf-')||page.body.includes('wrap uf-')?`<link rel="stylesheet" href="${assets['guides.css']}">`:''}
-${lang==='hu'?`<link rel="stylesheet" href="${assets['nav.css']}"><script defer src="${assets['nav.js']}"></script>\n`:''}${page.body.includes('id="ufquick"')?`<link rel="stylesheet" href="${assets['quick.css']}"><script defer src="${assets['quick.js']}"></script>\n`:''}${page.key==='renovation'&&lang!=='hu'?`<script type="module" src="${assets['renovation.js']}"></script>`:''}
+${lang==='hu'?`<link rel="stylesheet" href="${assets['nav.css']}"><script defer src="${assets['nav.js']}"></script>\n`:''}${page.body.includes('id="ufquick"')?`<link rel="stylesheet" href="${assets['quick.css']}"><script type="module" src="${assets['quick.js']}"></script>\n`:''}${page.key==='renovation'&&lang!=='hu'?`<script type="module" src="${assets['renovation.js']}"></script>`:''}
 <script src="${assets['measurement.js']}" defer></script>
 ${page.investorAssets ? `<link rel="stylesheet" href="${assets['investor.css']}"><script type="module" src="${assets['investor.js']}"></script>` : ''}
 ${page.interiorAssets ? `<link rel="stylesheet" href="${assets['interior.css']}"><script type="module" src="${assets['interior.js']}"></script>` : ''}

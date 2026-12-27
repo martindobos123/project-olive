@@ -87,3 +87,20 @@ main:has(#ufquick) .page-head .lead{font-size:14px}
 #ufquick button[aria-pressed]{transition:none}
 #ufquick button[aria-pressed=true]:hover{background:var(--olive-deep)}
 @media(max-width:500px){#ufquick .qtop{font-size:10px;letter-spacing:.07em}}
+#qdesign{border-top:1px solid var(--line);margin:28px 0 16px;padding-top:24px}
+#ufquick #qdesign label{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer}
+#qdesign input{accent-color:var(--olive-deep)}
+#qdesign input[type=checkbox]{width:20px;height:20px;flex-shrink:0}
+.qdsize{display:flex;align-items:center;gap:10px}
+.qdsize input[type=range]{flex:1;min-width:0;height:40px}
+.qdsize input[type=number]{font:inherit;padding:8px;width:80px;border:1px solid var(--line-strong);border-radius:8px}
+.qdgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#ufquick .qdgrid button{display:flex;flex-direction:column;gap:12px;font-size:14px}
+.qdgrid strong{font:22px var(--font-display)}
+.qdgrid .qdfee{margin-top:auto;font-size:13px}
+.qdgrid b{font-size:19px}
+.qdmark{text-decoration:underline}
+#qtotal{background:var(--bg-alt);padding:16px;border-radius:12px;font-weight:600;white-space:pre-line}
+@media(max-width:740px){.qdgrid{grid-template-columns:1fr}#ufquick .qdgrid button{gap:6px}.qdgrid strong{font-size:20px}}
+#qdesign{scroll-margin-top:100px}#qdesign:empty{display:none}
+#qdesign{scroll-margin-top:185px}.qsum{top:var(--header-h,76px)}

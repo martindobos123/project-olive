@@ -1,3 +1,4 @@
+import {priceBreakdown,packageNames,visualisationRate} from './interior.js';
 (()=>{
 const root=document.querySelector('#ufquick');
 if(!root)return;
@@ -15,6 +16,62 @@ const titles=['Milyen felújítást tervezel?','Milyen típusú a lakás?','Mi a
 let step=0,area=60,type,home,goal,design,id,email='',states={},extras={},pending=false;
 const $=s=>root.querySelector(s);
 const button=(id,label)=>'<button type="button" class="qsubmit" id="'+id+'">'+label+' →</button>';
+const money=n=>new Intl.NumberFormat('hu-HU').format(n)+' Ft';
+const needsDesign=()=>design===1||design===2;
+let furnishing=null;
+function designSummary(){
+ if(!furnishing || furnishing.pack===null)return [];
+ const {size,pack,render}=furnishing;
+ const fee=priceBreakdown(size,pack,render);
+ return [packageNames(true)[pack]+' · '+size+' m²','Alapdíj: '+money(fee.base),'3D látványtervezés: '+(render?money(fee.visualisation):'nem kérek'),'Lakberendezés összesen: '+money(fee.total),'Felújítás és lakberendezés együtt: '+types[type].slice(3).map(n=>money(area*n*1000+fee.total)).join(' – ')];
+}
+function updateTotal(){
+ const amount=$('.qsum strong'),label=$('.qsum span');
+ if(!amount||!label)return;
+ if(furnishing && furnishing.pack!==null){
+ const {size,pack,render}=furnishing;
+ const fee=priceBreakdown(size,pack,render).total;
+ amount.textContent=types[type].slice(3).map(n=>((n*area*1000+fee)/1000000).toLocaleString('hu-HU',{minimumFractionDigits:2,maximumFractionDigits:2})).join('–')+' M Ft';
+ label.textContent='Felújítás + lakberendezés';
+ }else{
+ amount.textContent=band();label.textContent=types[type].slice(3).join('–')+' ezer Ft/m²';
+ }
+}
+function designPanel(){
+ if(!needsDesign())return;
+ furnishing??={size:area,pack:null,render:true};
+ const f=furnishing;
+ const descriptions=['Méretezett 2D alaprajz, színek, anyagok és stílusjavaslatok.','Felmérés, alaprajzváltozatok, konyhatervezés és részletes beszerzési lista.','A teljes tervezés mellett a beszerzést, szállítást és berendezést is megszervezzük.'];
+ const panel=$('#qdesign');
+ panel.innerHTML=`<h3>Lakberendezési kalkulátor</h3>
+ <p>Mekkora területet szeretnél berendezni?</p>
+ <div class="qdsize"><input aria-label="Berendezendő terület" type="range" min="10" max="200" value="${f.size}"><input type="number" aria-label="Terület négyzetméterben" min="10" max="200" required value="${f.size}"> m²</div>
+ <label><input type="checkbox" ${f.render?'checked':''}> 3D látványtervek és 360°-os nappalipanoráma (+${money(visualisationRate)}/m²)</label>
+ <p>Válassz csomagot a közös becsléshez.</p><div class="qdgrid">${packageNames(true).map((name,i)=>`<button data-plan="${i}" aria-pressed="${f.pack===i}"><strong>${name}</strong><span>${descriptions[i]}</span><span class="qdfee"></span><b></b><span class="qdmark"></span></button>`).join('')}</div>
+ <button class="qback" id="qnone">Most csomag nélkül kérem</button>
+ <div aria-live="polite" id="qtotal"></div><small>A bruttó szolgáltatási díj a bútorok, gépek és anyagok vételárát nem tartalmazza. <a href="/lakberendezes/#kalkulator" target="_blank" rel="noopener">Részletes csomagtartalom ↗</a></small>`;
+ const range=$('#qdesign input[type=range]'),number=$('#qdesign input[type=number]'),toggle=$('#qdesign input[type=checkbox]');
+ const refresh=()=>{
+ const valid=number.validity.valid;updateTotal();
+ $('#qsend').disabled=!valid;
+ panel.querySelectorAll('[data-plan]').forEach((btn,i)=>{
+ const fee=priceBreakdown(f.size,i,f.render);
+ btn.disabled=!valid;
+ btn.setAttribute('aria-pressed',String(i===f.pack));
+ btn.querySelector('.qdfee').textContent=valid?'Alapdíj '+money(fee.base)+(f.render?' + 3D '+money(fee.visualisation):''):'';
+ btn.querySelector('b').textContent=valid?money(fee.total):'';
+ btn.querySelector('.qdmark').textContent=i===f.pack?'✓ Kiválasztva':'Ezt választom';
+ });
+ $('#qtotal').textContent=!valid?'Adj meg 10 és 200 közötti egész számot.':f.pack===null?'A felújítási becsléshez még nem adtunk lakberendezési díjat.':designSummary().slice(-2).join('\n');
+ };
+ range.oninput=()=>{number.value=range.value;f.size=+range.value;refresh()};
+ number.oninput=()=>{if(number.validity.valid){range.value=number.value;f.size=+number.value}refresh()};
+ toggle.onchange=()=>{f.render=toggle.checked;refresh()};
+ panel.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{f.pack=+b.dataset.plan;refresh()});
+ $('#qnone').onclick=()=>{number.value=f.size;f.pack=null;refresh()};
+ refresh();
+}
+
 function band(){
  return types[type].slice(3).map(n=>(n*area/1000).toLocaleString('hu-HU',{maximumFractionDigits:2})).join('–')+' millió Ft';
 }
@@ -27,7 +84,7 @@ function move(n){
 function draw(){
  const stage=step<5?step+1:5;
  root.innerHTML='<div class="qtop"><span>'+(step<5?'Budapest · 2027':'Bruttó irányár')+'</span><span>'+(step<5?stage+' / 5':step===7?'Kész':'Opcionális · '+(step-4)+' / 2')+'</span></div>'+
- (step<5?'<progress max="5" value="'+stage+'"></progress>':'<div class="qsum"><div><strong>'+band()+'</strong><br>'+area+' m² · '+types[type][0]+'</div><span>'+types[type].slice(3).join('–')+' ezer Ft/m²</span></div><small>A teljes alapterületre számolt irányár, lakberendezés, bútorok és gépek nélkül. A további válaszok segítenek megismerni a terveidet. Az itt látható összeg nem változik.</small>')+
+ (step<5?'<progress max="5" value="'+stage+'"></progress>':'<div class="qsum"><div><strong>'+band()+'</strong><br>'+area+' m² · '+types[type][0]+'</div><span>'+types[type].slice(3).join('–')+' ezer Ft/m²</span></div><small>A felújítást a teljes lakásra számoljuk. A kiválasztott lakberendezési csomag díját hozzáadjuk a becsléshez. A bútorok és gépek vételára külön tétel.</small>')+
  ([1,2,3,4,6].includes(step)?'<button class="qback" id="qback">← Vissza</button>':'')+
  '<h2 tabindex="-1" id="qtitle">'+titles[step]+'</h2><div id="qbody"></div>';
  const body=$('#qbody');
@@ -52,12 +109,15 @@ function draw(){
  if(i==='3'){delete extras['Fürdőszoba kialakítása'];delete extras['Vizes kiállások']}if(states[i]===b.textContent)delete states[i];else states[i]=b.textContent;
  b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(states[i]===x.textContent)));
  });
- $('#qskip').onclick=()=>details().length?follow():move(7);
+ if(needsDesign()){
+ $('#qskip').textContent='Ugrás a lakberendezéshez';
+ $('#qskip').onclick=()=>{move(6);$('#qdesign').scrollIntoView({block:'start'})};
+ }else $('#qskip').onclick=()=>details().length?follow():move(7);
  $('#qnext').onclick=()=>move(6);
  }else if(step===6){
  const groups=[['Milyen kivitelben?', 'Praktikus','Igényes','Prémium'],['Mikor kezdenél?', '3 hónapon belül','Később','Még nem tudom']];
  groups.push(['Hol található?', 'Buda','Pest','Agglomeráció','Egyéb'],['Milyen állapotban van?', 'Jó állapotú','Elavult','Erősen felújítandó'],['Lakott lesz a munkák alatt?', 'Igen','Nem','Még nem tudom'],['Mekkora a teljes keret?', '5 M Ft alatt','5–10 M Ft','10–20 M Ft','20–40 M Ft','40 M Ft felett','Még nincs keret']);
- if(design!==0)groups.push(['Milyen berendezés érdekel?','Meglévő bútorokkal','Kész bútorok','Egyedi bútorok','Vegyesen'],['Kérsz 3D látványtervet?', 'Igen','Nem','Még kérdéses']);
+ if(design!==0)groups.push(['Milyen berendezés érdekel?','Meglévő bútorokkal','Kész bútorok','Egyedi bútorok','Vegyesen']);
  if(type!==0){
  for(const name of ['Villanyhálózat','Vízvezetékek','Fűtés','Ablakok','Beltéri ajtók','Padlóburkolat'])groups.push([name,'Marad','Részleges csere','Teljes csere','Felmérés kell']);
  groups.push(['Alaprajz','Marad','Falbontás','Új elrendezés'],['Klíma','Nem kell','1 egység','2 vagy több'],['Bontás','Nincs','Részleges','Teljes','Felmérés kell']);
@@ -67,16 +127,18 @@ function draw(){
  if(type!==0&&states[2]==='Megújul')groups.push(['Kell új konyhabútor?', 'Igen','Nem','Még kérdéses']);
  if(type!==0)groups.push(['Szükség van szellőztetésre?', 'Igen','Nem','Szakemberre bízom']);
  else groups.push(['Mi frissüljön?', 'Festés','Padló','Mindkettő']);
- body.innerHTML='<p>Csak arra válaszolj, amit már tudsz. A lap alján küldheted el a részleteket.</p>'+groups.map(([q,...opts])=>'<div class="qextra"><p>'+q+'</p>'+opts.map(x=>'<button aria-pressed="'+(extras[q]===x)+'">'+x+'</button>').join('')+'</div>').join('')+button('qsend','Pontosítás elküldése');
+ body.innerHTML='<p>Csak arra válaszolj, amit már tudsz. A lap alján kérheted a részletes összesítőt.</p>'+groups.map(([q,...opts])=>'<div class="qextra"><p>'+q+'</p>'+opts.map(x=>'<button aria-pressed="'+(extras[q]===x)+'">'+x+'</button>').join('')+'</div>').join('')+'<div id="qdesign"></div>'+button('qsend','Kérem a részletes összesítőt e-mailben');
  root.querySelectorAll('.qextra button').forEach(b=>b.onclick=()=>{
  const q=b.parentElement.firstChild.textContent;
  if(extras[q]===b.textContent)delete extras[q];else extras[q]=b.textContent;
  b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(extras[q]===x.textContent)));
  });
+ designPanel();
  $('#qsend').onclick=follow;
  }else{
- body.innerHTML='<p>'+(demo?'Az előnézetben nem küldtünk el adatokat.':'Megkaptuk a kérésed. A kalkulációt e-mailben küldjük el.')+'</p><p>'+summary()+'</p><p>'+details().join('<br>')+'</p>'+button('qnew','Új számítás');
- $('#qnew').onclick=()=>{states={};extras={};email='';area=60;move(0)};
+ body.innerHTML='<p>'+(demo?'Az előnézetben nem küldtünk el adatokat.':'Az összesítőt elküldtük az e-mail-címedre.')+'</p><p>'+summary()+'</p><p>'+[...details(),...designSummary()].join('<br>')+'</p>'+button('qnew','Új számítás');
+ updateTotal();
+ $('#qnew').onclick=()=>{states={};extras={};furnishing=null;email='';area=60;move(0)};
  }
  root.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
  const i=+b.dataset.pick;
@@ -89,14 +151,13 @@ function details(){
  return [...Object.entries(states).map(([i,v])=>rooms[i]+' – '+v),...Object.entries(extras).map(([q,v])=>q+' '+v)];
 }
 function follow(){
- if(!details().length)return move(7);
  const data=new FormData();data.set('email',email);send(data,7);
 }
 async function send(data,next){
  if(pending)return;
  pending=true;
  const status=$('[role=status]');
- const payload={id,area,type,home,goal,design,email,trap:data.get('_gotcha')||'',phase:next===5?'estimate':'details',details:details().join('\n')};
+ const payload={id,area,type,home,goal,design,email,trap:data.get('_gotcha')||'',phase:next===5?'estimate':'details',details:details().join('\n'),furnishing:next===7?furnishing:null,version:2};
  const controls=root.querySelectorAll('button,input');
  controls.forEach(b=>b.disabled=true);
  status.textContent='Küldés…';
