@@ -11,7 +11,7 @@ test('both languages put pricing after plans and the quote form directly after p
     assert.ok(html.indexOf('id="kalkulator"') < html.indexOf('id="ajanlatkeres"'));
     assert.match(html,/<\/section><section[^>]*id="ajanlatkeres"/);
     const nav = html.match(/<nav class="nav"[^>]*>(.*?)<\/nav>/s)[1];
-    assert.equal([...nav.matchAll(/href="([^"]+)"/g)][3][1],route);
+    assert.ok([...nav.matchAll(/href="([^"]+)" aria-current="page"/g)].some(([,url])=>url===route));
     assert.equal((html.match(/id="contact-form"/g)||[]).length,1);
     assert.equal((html.match(/href="#ajanlatkeres" data-quote=/g)||[]).length,3);
     for (const name of ['nev','email','helyszin','alapterulet','szolgaltatas','leiras','hozzajarulas']) {

@@ -56,16 +56,26 @@ export function LangSwitch(alternates, cls = 'lang-switch') {
 }
 
 function primaryNavigation(path) {
-  const renovationCalculator = '/lakasfelujitas-budapest/kalkulator/';
-  const extra = lang === 'hu' ? [
-    navLink({key:'renovation',label:{hu:'Lakásfelújítás'}}, path),
-    `<li class="ufdrop"><details><summary>Kalkulátorok</summary><div>
-      <a href="${renovationCalculator}"${path === renovationCalculator ? ' aria-current="page"' : ''}>Felújítás</a>
-      <a href="${href('interior')}#kalkulator">Lakberendezés</a>
-    </div></details></li>`,
-    navLink({key:'guides',label:{hu:'Tudástár'}}, path)
-  ].join('') : '';
-  return site.nav.map(n => navLink(n,path) + (n.key === 'interior' ? extra : '')).join('');
+  if (lang !== 'hu') return site.nav.map(item => navLink(item, path)).join('');
+
+  const dropdown = (title, items) => `<li class="ufdrop"><details><summary>${title}</summary><div>
+    ${items.map(([label, url]) => `<a href="${url}"${path === url ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
+  </div></details></li>`;
+  const services = dropdown('Szolgáltatások', [
+    ['Felújítás', href('renovation')],
+    ['Lakberendezés', href('interior')],
+    ['Értéknövelés', href('valueEnhancement')],
+    ['Befektetőknek', href('investors')]
+  ]);
+  const calculators = dropdown('Kalkulátorok', [
+    ['Felújítás', '/lakasfelujitas-budapest/kalkulator/'],
+    ['Lakberendezés', href('interior')+'#kalkulator']
+  ]);
+  const mainLinks = ['projects','about','contact'].map(key =>
+    navLink(site.nav.find(item => item.key === key), path)
+  );
+  return [services, mainLinks[0], calculators,
+    navLink({key:'guides',label:{hu:'Tudástár'}}, path), ...mainLinks.slice(1)].join('');
 }
 
 export function Header({ path, overlay = false, alternates }) {
