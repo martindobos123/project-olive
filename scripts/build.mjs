@@ -28,9 +28,10 @@ const measurementPaths = LANGS.flatMap(l => { setLang(l); return allPages().map(
 setLang('hu');
 const assetSrc = {
   'guides.css': readFileSync(join(ROOT,'src/assets/guides.css'),'utf8'),
-  'renovation.js': readFileSync(join(ROOT,'src/assets/renovation.mjs'),'utf8'),
+  'renovation.js': readFileSync(join(ROOT,'src/assets/renovation.mjs'),'utf8').replace('./renovation-prices.mjs','./renovation-prices.js'),
   'site.css': readFileSync(join(ROOT, 'src', 'assets', 'fonts.css'), 'utf8') + readFileSync(join(ROOT, 'src', 'assets', 'site.css'), 'utf8'),
   'measurement.js': 'window.__ufsMeasurementConfig = ' + JSON.stringify({ ...measurement, paths: measurementPaths }) + ';\n' + readFileSync(join(ROOT, 'src/assets/measurement.js'), 'utf8'),
+  'renovation-prices.js': readFileSync(join(ROOT,'src/assets/renovation-prices.mjs'),'utf8'),
   'quick.js': readFileSync(join(ROOT,'src/assets/quick.js'),'utf8'),
   'quick.css': readFileSync(join(ROOT,'src/assets/quick.css'),'utf8'),
   'nav.js': readFileSync(join(ROOT,'src/assets/nav.js'),'utf8'),
@@ -171,7 +172,7 @@ console.log(`${pages.length} oldal + átirányítás, sitemap, robots, manifest 
 import {bands} from '../src/assets/renovation.mjs';
 for(const l of LANGS){
  const hu=l==='hu',sep=hu?';':',';
- const columns=hu?['Alapterület (m²)','Alap minimum (Ft)','Alap maximum (Ft)','Komplett minimum (Ft)','Komplett maximum (Ft)','Forrás']:['Area (m2)','Standard low (HUF)','Standard high (HUF)','Complete low (HUF)','Complete high (HUF)','Source'];
+ const columns=hu?['Alapterület (m²)','Alap minimum (Ft)','Alap maximum (Ft)','Prémium minimum (Ft)','Prémium maximum (Ft)','Forrás']:['Area (m2)','Standard low (HUF)','Standard high (HUF)','Premium low (HUF)','Premium high (HUF)','Source'];
  const rows=[30,35,45,50,54,55,60,70,80,100].map(a=>[a,...bands.flat().map(n=>n*a),site.url+href('guide:0',l)]);
  out(hu?'arak-budapest-2027.csv':'budapest-costs-2027.csv','\uFEFF'+[columns,...rows].map(r=>r.join(sep)).join('\r\n')+'\r\n');
 }

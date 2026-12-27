@@ -3,8 +3,8 @@ export const guides = [
 ['felujitas-arak-2027','renovation-costs-2027','vamhaz-korut/gallery/konyha','Vámház körút',[
 'Mennyibe kerül egy budapesti lakásfelújítás 2027-ben?',
 'How much should you budget for a Budapest renovation in 2027?',
-'Egy 60 m²-es lakás teljes felújítására a lenti példában 17,4–19,8 millió Ft jut alap kivitelben. A konyhabútort, a nyílászárócserét és a tartalékot ehhez külön kell hozzáadni.',
-'For a 60 m² flat, our standard example puts the works at HUF 17.4–19.8 million. Add kitchen cabinetry, window replacement and a contingency separately.',
+'Egy 60 m²-es lakás teljes felújítására 17,4–19,8 millió Ft-tal számolunk alap kivitelben és 30–39 millió Ft-tal prémiumban. A konyhabútort, a nyílászárócserét és a tartalékot ehhez külön kell hozzáadni.',
+'For a 60 m² flat, allow HUF 17.4–19.8 million for standard work or HUF 30–39 million for premium work. Add kitchen cabinetry, window replacement and a contingency separately.',
 'Két azonos méretű lakás, eltérő költségek',
 'Two flats of equal size can have very different costs',
 'Az egyikben a fürdő a helyén marad, a másikban a lakás távoli végébe kerül. Az utóbbinál a vezetékek útja, a padló helyreállítása és az érintett falak javítása is külön tétel lehet. Az első ajánlatkéréshez rajzolja be a meglévő és a tervezett vizes helyiségeket ugyanarra az alaprajzra.',
@@ -15,8 +15,8 @@ export const guides = [
 'With HUF 22 million available, setting aside 2 million for surprises and 3 million for the kitchen leaves 17 million for works. That leaves a shortfall of HUF 400,000 to 2.8 million for standard work. Decide which fitted items can wait before committing to the work.',
 'Hogyan készüljön 2027-re?',
 'Planning for 2027',
-'A számítás az Urban Flip Studio 2026. decemberi bruttó irányárain alapul. Kérjen új ajánlatot a tervezett kezdésre, érvényességi idővel és a még be nem árazott munkák listájával. A bontás után frissítse a tartalékot az akkor látható állapot alapján.',
-'The figures use Urban Flip Studio’s December 2026 gross rates. Ask for a dated quote for your intended start, including its validity and any unpriced work. Revisit your contingency once the existing finishes come off.'
+'A számítás az Urban Flip Studio 2027-re megadott bruttó irányárain alapul. Kérjen új ajánlatot a tervezett kezdésre, érvényességi idővel és a még be nem árazott munkák listájával. A bontás után frissítse a tartalékot az akkor látható állapot alapján.',
+'The figures use Urban Flip Studio’s indicative gross rates for 2027. Ask for a dated quote for your intended start, including its validity and any unpriced work. Revisit your contingency once the existing finishes come off.'
 ]],
 ['50-m2-koltsegvetes','50-sqm-budget','balazs-bela-utca/gallery/etkezo-konyha','Balázs Béla utca',[
 '50 m²-es lakás felújítása tételes költségvetéssel',
