@@ -54,11 +54,16 @@ export function LangSwitch(alternates, cls = 'lang-switch') {
   return `<a class="${cls}" href="${alternates[other]}" hreflang="${other}" lang="${other}"><span aria-hidden="true">${other.toUpperCase()}</span><span class="visually-hidden">${name}</span></a>`;
 }
 
+function primaryNavigation(path) {
+  const extra = lang === 'hu' ? `<li class="ufdrop"><details><summary>Lakásfelújítás</summary><div><a href="/lakasfelujitas-budapest/">Lakásfelújítás Budapesten</a><a href="/lakasfelujitas-budapest/kalkulator/">Kalkulátor</a></div></details></li><li><a href="/tudastar/">Tudástár</a></li>` : '';
+  return site.nav.map(n => navLink(n,path) + (n.key === 'interior' ? extra : '')).join('');
+}
+
 export function Header({ path, overlay = false, alternates }) {
   return `<header class="header${overlay ? ' header--overlay' : ''}">
   <div class="header__inner">
     <a class="brand" href="${href('home')}" aria-label="${esc(site.name)} – ${t({ hu: 'kezdőlap', en: 'home' })}">${esc(site.name)}</a>
-    <nav class="nav" aria-label="${t({ hu: 'Fő navigáció', en: 'Main navigation' })}"><ul>${site.nav.map((n) => navLink(n, path)).join('')}</ul></nav>
+    <nav class="nav" aria-label="${t({ hu: 'Fő navigáció', en: 'Main navigation' })}"><ul>${primaryNavigation(path)}</ul></nav>
     <div class="header__end">
       ${LangSwitch(alternates)}
       <a class="btn btn--solid header__cta" href="${href(site.headerCta.key)}">${esc(t(site.headerCta.label))}</a>
@@ -76,7 +81,7 @@ export function MobileNavigation({ path, alternates }) {
     <div class="mnav__top"><a class="brand" href="${home}">${esc(site.name)}</a><button class="mnav__close" type="button">${t(L.close)}<span class="visually-hidden"> – ${t(L.menu).toLowerCase()}</span></button></div>
     <nav aria-label="${t({ hu: 'Mobil navigáció', en: 'Mobile navigation' })}"><ul>
       <li><a href="${home}"${path === home ? ' aria-current="page"' : ''}>${t({ hu: 'Kezdőlap', en: 'Home' })}</a></li>
-      ${site.nav.map((n) => navLink(n, path)).join('')}
+      ${primaryNavigation(path)}
     </ul></nav>
     <div class="mnav__foot">
       <a class="btn btn--solid" href="${href(site.headerCta.key)}">${esc(t(site.headerCta.label))}</a>

@@ -1,0 +1,11 @@
+.ufdrop{position:relative}
+.ufdrop summary{cursor:pointer;list-style:none;display:flex;align-items:center;min-height:44px;white-space:nowrap;gap:8px;font-size:.96rem}
+.ufdrop summary::-webkit-details-marker{display:none}
+.ufdrop summary:after{content:'';border:solid currentColor;border-width:0 1.5px 1.5px 0;padding:3px;transform:rotate(45deg);margin-bottom:4px}
+.ufdrop details[open] summary:after{transform:rotate(225deg);margin:4px 0 0}
+.nav .ufdrop div{position:absolute;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 25px #20200f15;padding:8px 18px;border-radius:12px;z-index:10}
+.ufdrop div a{display:flex}
+.mnav .ufdrop summary{min-height:56px;font:1.6rem var(--font-display)}
+.mnav .ufdrop div a{padding-left:16px;font:1rem var(--font-body);min-height:44px}
+@media(min-width:1280px){.header:has(.ufdrop) .nav ul{gap:14px}.header:has(.ufdrop) .nav :is(a,summary){font-size:.87rem}.header:has(.ufdrop) .header__cta{display:none}}
+@media(min-width:1530px){.header:has(.ufdrop) .header__cta{display:inline-flex}}

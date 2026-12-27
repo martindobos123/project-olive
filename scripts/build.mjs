@@ -31,6 +31,10 @@ const assetSrc = {
   'renovation.js': readFileSync(join(ROOT,'src/assets/renovation.mjs'),'utf8'),
   'site.css': readFileSync(join(ROOT, 'src', 'assets', 'fonts.css'), 'utf8') + readFileSync(join(ROOT, 'src', 'assets', 'site.css'), 'utf8'),
   'measurement.js': 'window.__ufsMeasurementConfig = ' + JSON.stringify({ ...measurement, paths: measurementPaths }) + ';\n' + readFileSync(join(ROOT, 'src/assets/measurement.js'), 'utf8'),
+  'quick.js': readFileSync(join(ROOT,'src/assets/quick.js'),'utf8'),
+  'quick.css': readFileSync(join(ROOT,'src/assets/quick.css'),'utf8'),
+  'nav.js': readFileSync(join(ROOT,'src/assets/nav.js'),'utf8'),
+  'nav.css': readFileSync(join(ROOT,'src/assets/nav.css'),'utf8'),
   'site.js': readFileSync(join(ROOT, 'src', 'assets', 'site.js'), 'utf8'),
   'investor.css': readFileSync(join(ROOT, 'src', 'assets', 'investor.css'), 'utf8'),
   'investor.js': readFileSync(join(ROOT, 'src', 'assets', 'investor.mjs'), 'utf8'),
@@ -69,6 +73,7 @@ function layout(page, lang) {
   let pageCsp = page.interiorAssets ? CSP.replace(`frame-src ${sources.frame}`, `frame-src ${sources.frame === "'none'" ? "" : sources.frame + " "}https://www.coohom.com`) : CSP;
   if (page.body.includes('class="uf-bar"')) pageCsp=pageCsp.replace("img-src 'self'", "img-src 'self' https://www.lakaskultura.hu");
   if (page.body.includes('id="contact-form"')) pageCsp = pageCsp.replace("connect-src 'self'", "connect-src 'self' https://formspree.io");
+  if (page.body.includes('id="ufquick"')) pageCsp=pageCsp.replace("connect-src 'self'", "connect-src 'self' https://script.google.com https://script.googleusercontent.com");
   const og = page.ogImagePath ? null : img(page.ogImage);
   if (!page.ogImagePath && !og.og) throw new Error(`${page.path}: az OG-képnek (${page.ogImage}) nincs -og.jpg változata (image-sources.json: "og": true)`);
   const ogUrl = site.url + (page.ogImagePath || `/images/projects/${page.ogImage}-og.jpg`);
@@ -102,7 +107,7 @@ ${page.ogImagePath ? `<meta name="twitter:image" content="${ogUrl}">\n` : ''}<li
 ${PRELOAD_FONTS.map((f) => `<link rel="preload" href="/assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="${assets['site.css']}">
 ${page.body.includes('class="uf-')||page.body.includes('wrap uf-')?`<link rel="stylesheet" href="${assets['guides.css']}">`:''}
-${page.key==='renovation'?`<script type="module" src="${assets['renovation.js']}"></script>`:''}
+${lang==='hu'?`<link rel="stylesheet" href="${assets['nav.css']}"><script defer src="${assets['nav.js']}"></script>\n`:''}${page.body.includes('id="ufquick"')?`<link rel="stylesheet" href="${assets['quick.css']}"><script defer src="${assets['quick.js']}"></script>\n`:''}${page.key==='renovation'&&lang!=='hu'?`<script type="module" src="${assets['renovation.js']}"></script>`:''}
 <script src="${assets['measurement.js']}" defer></script>
 ${page.investorAssets ? `<link rel="stylesheet" href="${assets['investor.css']}"><script type="module" src="${assets['investor.js']}"></script>` : ''}
 ${page.interiorAssets ? `<link rel="stylesheet" href="${assets['interior.css']}"><script type="module" src="${assets['interior.js']}"></script>` : ''}
@@ -131,6 +136,8 @@ for (const lang of LANGS) {
   }
 }
 setLang('hu');
+const calculator={path:'/lakasfelujitas-budapest/kalkulator/',title:'Lakásfelújítási kalkulátor | Urban Flip Studio',description:'Budapesti lakásfelújítás költségbecslése öt lépésben.',ogImage:site.defaultOgImage,jsonLd:[],body:`<main id="tartalom" tabindex="-1"><header class="page-head"><div class="wrap"><h1>Lakásfelújítási kalkulátor</h1><p class="lead">Öt rövid lépésben megtudhatod, mennyibe kerülhet a felújításod.</p></div></header><section id="ufquick" data-endpoint="https://script.google.com/macros/s/AKfycbxmcDnuzKoEGyiYmCoV6bJ_Rwmcbj2emNMmRIcvzF0UX4YXhJR2Ps6WFatNu65OQB0/exec"></section></main>`};
+out('lakasfelujitas-budapest/kalkulator/index.html',layout(calculator,'hu'));
 
 // régi útvonal → új projektoldal (a GitHub Pages nem tud szerveroldali 301-et)
 const target = '/projektek/vamhaz-korut/';
@@ -148,6 +155,7 @@ const today = new Date().toISOString().slice(0, 10);
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${site.url}${p.path}</loc>${LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${site.url}${href(p.key, l)}"/>`).join('')}<lastmod>${today}</lastmod>${p.key.startsWith('project:')?[...new Set(Array.from(p.body.matchAll(/src="(\/images\/projects\/[^"]+\.jpg)"/g),m=>m[1]))].map(src=>`<image:image><image:loc>${site.url}${src}</image:loc></image:image>`).join(''):''}</url>`).join('\n')}
+<url><loc>${site.url}${calculator.path}</loc><lastmod>${today}</lastmod></url>
 </urlset>
 `);
 out('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
