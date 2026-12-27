@@ -67,8 +67,10 @@ const CSP = [
 
 function layout(page, lang) {
   const url = site.url + (page.path === '/404.html' ? '/' : page.path);
-  const alternates = page.key ? Object.fromEntries(LANGS.map((l) => [l, href(page.key, l)])) : null;
-  const hreflang = alternates
+  const alternates = page.key
+    ? Object.fromEntries(LANGS.map((l) => [l, href(page.key, l)]))
+    : page.path === '/lakasfelujitas-budapest/kalkulator/' ? {en: href('renovation','en')+'#kalkulator'} : null;
+  const hreflang = alternates?.hu
     ? [...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.url}${alternates[l]}">`), `<link rel="alternate" hreflang="x-default" href="${site.url}${alternates.hu}">`].join('\n')
     : '';
   let pageCsp = page.interiorAssets ? CSP.replace(`frame-src ${sources.frame}`, `frame-src ${sources.frame === "'none'" ? "" : sources.frame + " "}https://www.coohom.com`) : CSP;

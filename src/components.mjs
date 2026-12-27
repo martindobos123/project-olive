@@ -47,11 +47,12 @@ export const navHref = (n) => href(n.key) + (n.hash ? `#${t(anchors[n.hash])}` :
 const navLink = (n, path) => `<li><a href="${navHref(n)}"${path === navHref(n) ? ' aria-current="page"' : ''}>${esc(t(n.label))}</a></li>`;
 
 // Nyelvváltó: a másik nyelv megfelelő oldalára mutat. alternates: { hu: '/…', en: '/en/…' }
+const ukFlag = `<svg class="lang-flag" viewBox="0 0 60 36" width="17" height="11" aria-hidden="true" focusable="false"><rect width="60" height="36" fill="#18375c"/><path d="M0 0l60 36M60 0L0 36" stroke="#fff" stroke-width="8"/><path d="M0 0l60 36M60 0L0 36" stroke="#b32538" stroke-width="3"/><path d="M30 0v36M0 18h60" stroke="#fff" stroke-width="12"/><path d="M30 0v36M0 18h60" stroke="#b32538" stroke-width="7"/></svg>`;
 export function LangSwitch(alternates, cls = 'lang-switch') {
   const other = LANGS.find((l) => l !== lang);
   if (!alternates?.[other]) return '';
   const name = { hu: 'Magyar', en: 'English' }[other];
-  return `<a class="${cls}" href="${alternates[other]}" hreflang="${other}" lang="${other}"><span aria-hidden="true">${other.toUpperCase()}</span><span class="visually-hidden">${name}</span></a>`;
+  return `<a class="${cls}" href="${alternates[other]}" hreflang="${other}" lang="${other}">${other === 'en' ? ukFlag : ''}<span aria-hidden="true">${other.toUpperCase()}</span><span class="visually-hidden">${name}</span></a>`;
 }
 
 function primaryNavigation(path) {
@@ -60,13 +61,12 @@ function primaryNavigation(path) {
 }
 
 export function Header({ path, overlay = false, alternates }) {
-  return `<header class="header${overlay ? ' header--overlay' : ''}">
+  return `<header class="header header--studio${overlay ? ' header--overlay' : ''}">
   <div class="header__inner">
     <a class="brand" href="${href('home')}" aria-label="${esc(site.name)} – ${t({ hu: 'kezdőlap', en: 'home' })}">${esc(site.name)}</a>
     <nav class="nav" aria-label="${t({ hu: 'Fő navigáció', en: 'Main navigation' })}"><ul>${primaryNavigation(path)}</ul></nav>
     <div class="header__end">
       ${LangSwitch(alternates)}
-      <a class="btn btn--solid header__cta" href="${href(site.headerCta.key)}">${esc(t(site.headerCta.label))}</a>
       <button class="menu-btn" id="menu-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mnav"><span class="menu-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span>${t(L.menu)}</button>
     </div>
   </div>
