@@ -11,3 +11,16 @@
 .ufdrop div a{display:flex}
 .mnav .ufdrop summary{min-height:56px;font:1.6rem var(--font-display)}
 .mnav .ufdrop div a{padding-left:16px;font:1rem var(--font-body);min-height:44px}
+
+@media (min-width:1100px){
+  .header--studio:not(.header--overlay),
+  .header--studio.header--overlay.is-solid{
+    box-shadow:0 3px 12px rgba(35,39,31,.055);
+  }
+  .header--studio .nav li>a,
+  .header--studio .nav summary{
+    font-size:.97rem;
+    font-weight:500;
+  }
+  .header--studio .nav a[aria-current="page"]{font-weight:600}
+}
