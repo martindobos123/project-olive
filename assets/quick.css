@@ -104,3 +104,15 @@ main:has(#ufquick) .page-head .lead{font-size:14px}
 @media(max-width:740px){.qdgrid{grid-template-columns:1fr}#ufquick .qdgrid button{gap:6px}.qdgrid strong{font-size:20px}}
 #qdesign{scroll-margin-top:100px}#qdesign:empty{display:none}
 #qdesign{scroll-margin-top:185px}.qsum{top:var(--header-h,76px)}
+
+#ufquick .qproject{margin:26px 0 20px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+#ufquick .qproject h3{margin:0 0 8px}
+.qproject__pictures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.qproject__pictures figure{position:relative;margin:0}
+.qproject__pictures img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.qproject__pictures figcaption{position:absolute;left:8px;bottom:8px;padding:4px 8px;border-radius:5px;background:var(--bg);color:var(--ink);font-size:12px}
+#ufquick .qquote{display:inline-flex;align-items:center;text-align:center;background:var(--olive-deep);color:#fff;padding:12px 16px;border-radius:9px;text-decoration:none}
+#ufquick .qquote:hover{background:var(--olive)}
+#ufquick .qreference{display:inline-flex;align-items:center;min-height:44px}
+#ufquick .qfinal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+#ufquick .qanswers{margin:16px 0}

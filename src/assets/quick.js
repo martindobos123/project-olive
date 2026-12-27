@@ -1,3 +1,4 @@
+import {projectMatch} from './project-match.js';
 import {renovationOptions} from './renovation-prices.js';
 import {priceBreakdown,packageNames,visualisationRate} from './interior.js';
 (()=>{
@@ -123,7 +124,7 @@ function draw(){
  if(needsDesign()){
  $('#qskip').textContent='Ugrás a lakberendezéshez';
  $('#qskip').onclick=()=>{move(6);$('#qdesign').scrollIntoView({block:'start'})};
- }else $('#qskip').onclick=()=>details().length?follow():move(7);
+ }else $('#qskip').onclick=follow;
  $('#qnext').onclick=()=>move(6);
  }else if(step===6){
  const groups=[['Milyen kivitelben?', 'Praktikus','Igényes','Prémium'],['Mikor kezdenél?', '3 hónapon belül','Később','Még nem tudom']];
@@ -147,7 +148,26 @@ function draw(){
  designPanel();
  $('#qsend').onclick=follow;
  }else{
- body.innerHTML='<p>'+(demo?'Az előnézetben nem küldtünk el adatokat.':'Az összesítőt elküldtük az e-mail-címedre.')+'</p><p>'+summary()+'</p><p>'+[...details(),...designSummary()].join('<br>')+'</p>'+button('qnew','Új számítás');
+ const project=projectMatch(home,states[2]==='Megújul',states[3]==='Megújul');
+ const photo=(url,label)=>`<figure><img src="${url}" loading="lazy" alt="${project.title} – ${label.toLowerCase()}"><figcaption>${label}</figcaption></figure>`;
+ body.innerHTML=`<p>${demo?'Az előnézetben nem küldtünk el adatokat.':'Az összesítőt elküldtük az e-mail-címedre.'}</p>
+ <section class="qproject" aria-labelledby="qproject-title">
+   <h3 id="qproject-title">Hasonló projektünk · ${project.title}</h3>
+   <div class="qproject__pictures">${photo(project.beforeImage,'Előtte')}${photo(project.afterImage,'Utána')}</div>
+   <p>${project.description}</p>
+   <a class="qreference" href="${project.path}">Megnézem a projektet →</a>
+ </section>
+ <div class="qfinal-actions"><a class="qquote" href="/kapcsolat/#kalkulacio-${id}">Árajánlatot kérek →</a>${button('qnew','Új számítás')}</div>
+ <details class="qanswers"><summary>A kalkulációd és a válaszaid</summary><p>${summary()}</p><p>${[...details(),...designSummary()].join('<br>')}</p></details>`;
+ $('.qquote').addEventListener('click',()=>{
+   if(demo)return;
+   try {
+     sessionStorage.setItem('uf:quote',JSON.stringify({id,email,time:Date.now(),
+       answers:[summary(),...details(),...designSummary()].join('\n'),
+       start:extras['Mikor kezdenél?'],budget:extras['Mekkora a teljes keret?'],location:extras['Hol található?']}));
+   } catch {}
+ });
+
  updateTotal();
  $('#qnew').onclick=()=>{states={};extras={};furnishing=null;email='';area=60;move(0)};
  }

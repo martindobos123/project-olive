@@ -1,0 +1,2 @@
+.quote-context{margin-bottom:1.15rem;padding:.9rem 1rem;border-radius:.65rem;background:var(--bg-alt);color:var(--ink);font-size:.95rem}
+#contact-form:has(.quote-context){scroll-margin-top:calc(var(--header-h) + 1rem)}
