@@ -81,8 +81,8 @@ ${Hero({
   eyebrow: t({ hu: 'Generálkivitelezés · Enteriőrtervezés · Lakberendezés', en: 'General contracting · Interior design · Furnishing' }),
   title: t({ hu: 'Lakásfelújítás A–Z-ig, a tervezéstől a lakberendezésig.', en: 'Apartment renovation from A to Z, from design to furnishing.' }),
   lead: t({
-    hu: 'Egyszerre csak néhány munkát vállalunk, hogy az Ön otthonára is jusson időnk, figyelmünk és a legjobb ötleteink.',
-    en: 'We take on only a few projects at a time, so your home gets our time, attention and best ideas.',
+    hu: 'Nekünk a felújítás hivatás, ezért a részletekben is mindig keressük a jobb megoldást.',
+    en: 'Renovation is our calling, and we keep looking for a better solution down to the smallest details.',
   }),
   ctas: [
     { label: t({ hu: 'Kérek konzultációt', en: 'Book a consultation' }), href: href('contact') },
@@ -381,11 +381,24 @@ ${PageHead({
       hu: 'A saját lakásprojektjeink tapasztalatára épül a befektetői együttműködésünk is. A befektető finanszírozza a vásárlást és a felújítást, mi intézzük a lakáskeresést, a kivitelezést és az eladást.',
       en: 'Our investor partnership builds on our own apartment projects. The investor funds the purchase and renovation; we handle the property search, construction and sale.',
     })} <a href="${href('investors')}">${t({ hu: 'A befektetői együttműködés részletei', en: 'How the investor partnership works' })}</a></p>
-    <h2>${t({ hu: 'Lakberendezés és felújítás, valódi elhivatottsággal', en: 'The care behind our design and renovation work' })}</h2>
+    <h2>${t({ hu: 'Mitől lesz jó egy szolgáltatás?', en: 'What makes a service good?' })}</h2>
     <p>${t({
-      hu: 'Egyszerre csak néhány munkát vállalunk. Így van időnk rendszeresen a helyszínen lenni, személyesen egyeztetni és tovább keresni, ha az első ötletnél van jobb megoldás. Azért szeretjük ezt a munkát, mert jó látni, amikor az alaprajz, a fények és az anyagok végül otthonná állnak össze.',
-      en: 'We take on only a few projects at a time. That gives us time to visit regularly, speak directly with clients and keep looking when there is a better solution. We enjoy seeing a layout, the lighting and the materials come together to make a home.',
+      hu: 'Attól, hogy minőségi? Hogy gyors? Hogy jó áron van?',
+      en: 'Is it the quality? How quickly it is delivered? The price?',
     })}</p>
+    <p>${t({
+      hu: 'Az árat, a határidőt és a referenciákat könnyű összehasonlítani. A piacon talál nálunk régebb óta dolgozó, olcsóbb vagy gyorsabb csapatot is. Azt már nehezebb előre látni, ki mennyire lelkiismeretesen áll majd a munkához. Ki szán időt arra is, hogy megnézze, van-e jobb megoldás az első jónál.',
+      en: 'Prices, timelines and past work are easy to compare. You can find teams that have been around longer, charge less or work faster. What is harder to judge in advance is the care someone will bring to the work. Who will take the time to see whether there is a better solution after finding the first good one?',
+    })}</p>
+    <p><strong>${t({ hu: 'Mi erre is időt szánunk.', en: 'We make time for that.' })}</strong> ${t({
+      hu: 'Egyszerre kevés projektet vállalunk, és azokba minden energiánkat, ötletünket és lelkesedésünket beletesszük.',
+      en: 'We take on a few projects at a time and put all our energy, ideas and enthusiasm into them.',
+    })}</p>
+    <p>${t({
+      hu: 'Odafigyelünk. Kommunikálunk. Gondolkodunk. Ha kell, még egyszer kimegyünk a helyszínre, csinálunk még egy 3D látványtervet, és hétvégén is egyeztetünk.',
+      en: 'We pay attention. We stay in touch. We think things through. When needed, we go back to the site, make another 3D visualisation and discuss decisions over the weekend.',
+    })}</p>
+    <p>${t({ hu: 'Mert mi tényleg szeretjük ezt csinálni.', en: 'We genuinely love doing this.' })} <strong>${t({ hu: 'Nekünk ez hivatás.', en: 'For us, it is a calling.' })}</strong></p>
     <p>${t({ hu: 'Az eddigi legnagyobb közös munkánk a Vámház körúti lakás, a', en: 'Our biggest project together so far is the Vámház körút apartment,' })} <a href="${href('project:vamhaz-korut')}">Project Olive</a>${t({
       hu: ' volt. Hónapokig kerestük a burkolatokat, a lámpákat, a kilincseket és a színeket — ugyanezzel a figyelemmel dolgozunk az ügyfeleink lakásain is.',
       en: '. We spent months searching for the tiles, the lamps, the door handles and the colours — and we bring the same attention to our clients’ homes.',
