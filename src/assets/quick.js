@@ -20,8 +20,12 @@ let step=0,area=60,type,home,goal,design,id,email='',states={},extras={},pending
 const $=s=>root.querySelector(s);
 const button=(id,label)=>'<button type="button" class="qsubmit" id="'+id+'">'+label+' →</button>';
 const option=()=>renovationOptions[type][scope];
-const estimate=()=>option().price.map(price=>price*(option().unit==='area'?area:1));
-const scopeUnit=()=>option().unit==='area'?option().price.map(n=>n/1000).join('–')+' ezer Ft/m²':'Helyiségenkénti becslés';
+const panelAdjustment=()=>home===0?.75:1;
+const adjustedRates=()=>option().price.map(price=>price*panelAdjustment());
+const estimate=()=>adjustedRates().map(price=>price*(option().unit==='area'?area:1));
+const scopeUnit=()=>option().unit==='area'
+  ? adjustedRates().map(n=>n.toLocaleString('hu-HU')).join('–')+' Ft/m²'
+  : 'Helyiségenkénti becslés';
 const money=n=>new Intl.NumberFormat('hu-HU').format(n)+' Ft';
 const needsDesign=()=>design===1||design===2;
 let furnishing=null;
@@ -79,7 +83,7 @@ function designPanel(){
 }
 
 function band(){
- return estimate().map(n=>(n/1000000).toLocaleString('hu-HU',{maximumFractionDigits:2})).join('–')+' millió Ft';
+ return estimate().map(n=>(n/1000000).toLocaleString('hu-HU',{maximumFractionDigits:5})).join('–')+' millió Ft';
 }
 function summary(){
  return [area+' m²',option().label,homes[home],goals[goal],'Lakberendezés: '+designs[design],band()].join(' · ');
@@ -90,7 +94,7 @@ function move(n){
 function draw(){
  const stage=step<5?step+1:5;
  root.innerHTML='<div class="qtop"><span>'+(step<5?'Budapest · 2027':'Bruttó irányár')+'</span><span>'+(step<5?stage+' / 5':step===7?'Kész':'Opcionális · '+(step-4)+' / 2')+'</span></div>'+
- (step<5?'<progress max="5" value="'+stage+'"></progress>':'<div class="qsum"><div><strong>'+band()+'</strong><br>'+area+' m² · '+option().label+'</div><span>'+scopeUnit()+'</span></div><small>'+(option().unit==='area'?'A kivitelezés díja a lakás alapterületén alapul.':'A becslés a kiválasztott helyiségekre vonatkozik.')+' A kiválasztott lakberendezési csomag díját hozzáadjuk a becsléshez. A bútorok és gépek vételára külön tétel.</small>')+
+ (step<5?'<progress max="5" value="'+stage+'"></progress>':'<div class="qsum"><div><strong>'+band()+'</strong><br>'+area+' m² · '+option().label+'</div><span>'+scopeUnit()+'</span></div><small>'+(option().unit==='area'?'A kivitelezés díja a lakás alapterületén alapul.':'A becslés a kiválasztott helyiségekre vonatkozik.')+' A kiválasztott lakberendezési csomag díját hozzáadjuk a becsléshez. A bútorok és gépek vételára külön tétel.'+(home===0?' A panel felújítási díja 25%-kal alacsonyabb az alapul vett irányárnál.':'')+'</small>')+
  ((choosingScope||[1,2,3,4,6].includes(step))?'<button class="qback" id="qback">← Vissza</button>':'')+
  '<h2 tabindex="-1" id="qtitle">'+(choosingScope?['Mekkora frissítést tervezel?','Melyik helyiség újul meg?','Milyen kivitelben újítanál fel?'][type]:titles[step])+'</h2><div id="qbody"></div>';
  const body=$('#qbody');
@@ -196,7 +200,7 @@ async function send(data,next){
  if(pending)return;
  pending=true;
  const status=$('[role=status]');
- const payload={id,area,type,scope,home,goal,design,email,trap:data.get('_gotcha')||'',phase:next===5?'estimate':'details',details:details().join('\n'),furnishing:next===7?furnishing:null,version:3};
+ const payload={id,area,type,scope,home,goal,design,email,trap:data.get('_gotcha')||'',phase:next===5?'estimate':'details',details:details().join('\n'),furnishing:next===7?furnishing:null,version:4};
  const controls=root.querySelectorAll('button,input');
  controls.forEach(b=>b.disabled=true);
  status.textContent='Küldés…';
