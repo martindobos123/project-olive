@@ -89,20 +89,7 @@ ${Hero({
     { label: t({ hu: 'Befektetőként csatlakoznék', en: 'Explore investing' }), href: href('investors') },
   ],
 })}
-<section class="section section--alt studio-calling" aria-labelledby="studio-calling"><div class="wrap studio-calling__grid">
-  <header class="studio-calling__head"><h2 id="studio-calling">${t({ hu: 'Nekünk ez hivatás', en: 'This is our calling' })}</h2></header>
-  <figure class="studio-calling__photo">
-    ${Picture('site/rolunk', { alt: { hu: 'Sugi és Martin, az Urban Flip Studio alapítói', en: 'Sugi and Martin, founders of Urban Flip Studio' }, sizes: '(min-width: 760px) 40vw, calc(100vw - 32px)' })}
-    <figcaption>${t({ hu: 'Sugi és Martin', en: 'Sugi and Martin' })}</figcaption>
-  </figure>
-  <div class="studio-calling__copy">
-    <p class="studio-calling__lead">${t({ hu: 'A piacon talál nálunk régebb óta dolgozó, olcsóbb vagy gyorsabb csapatot is.', en: 'You can find teams that have been around longer, charge less or work faster.' })} <strong>${t({ hu: 'Mi abban vagyunk igazán jók, hogy meglátjuk, mi lehet egy lakásból, és az ötlettől az utolsó részletig lelkiismeretesen végigvisszük a munkát.', en: 'Our strength is seeing what an apartment can become and carrying the work through with care, from the first idea to the last detail.' })}</strong></p>
-    <p>${t({ hu: 'Egyszerre kevés projektet vállalunk, hogy mindegyikbe beletehessük minden energiánkat és ötletünket. Ha kell, visszamegyünk a helyszínre, készítünk még egy 3D látványtervet, és hétvégén is egyeztetünk. Mert szeretjük, amit csinálunk.', en: 'We take on a few projects at a time so each receives all our energy and ideas. When needed, we go back to the site, make another 3D visualisation and discuss decisions over the weekend. We love what we do.' })}</p>
-    <p class="studio-calling__link"><a class="link-arrow" href="${href('about')}">${t({ hu: 'Bővebben rólunk', en: 'More about us' })}</a></p>
-  </div>
-</div></section>
-${press()}
-<section class="section" aria-labelledby="intro-title"><div class="wrap split split--top">
+<section class="section" aria-labelledby="intro-title"><div class="wrap split split--top home-intro__grid">
   <div>
     <span class="eyebrow">Urban Flip Studio</span>
     <h2 id="intro-title">${t({ hu: 'A tervezéstől az átadásig számíthat ránk', en: 'From the first plans to handover' })}</h2>
@@ -114,6 +101,23 @@ ${press()}
   </div>
   <div class="ba-list ba-list--single">${BeforeAfterSlider({ ...projectBySlug['vamhaz-korut'].beforeAfter[0], room: { hu: 'Vámház körút — bontás közben és készen', en: 'Vámház körút — mid-demolition and finished' } })}</div>
 </div></section>
+<section class="section section--alt studio-calling" aria-labelledby="studio-calling"><div class="wrap studio-calling__grid">
+  <header class="studio-calling__head"><h2 id="studio-calling">${t({ hu: 'Nekünk ez hivatás', en: 'This is our calling' })}</h2></header>
+  <figure class="studio-calling__photo">
+    ${Picture('site/rolunk', { alt: { hu: 'Sugi és Martin, az Urban Flip Studio alapítói', en: 'Sugi and Martin, founders of Urban Flip Studio' }, sizes: '(min-width: 760px) 40vw, calc(100vw - 32px)' })}
+    <figcaption>${t({ hu: 'Sugi és Martin', en: 'Sugi and Martin' })}</figcaption>
+  </figure>
+  <div class="studio-calling__copy">
+    <p class="studio-calling__origin">${t({
+      hu: 'Házaspárként indítottuk az Urban Flip Studiót. Először a saját lakásainkat újítottuk fel, később mások is ránk bízták az otthonukat.',
+      en: 'We started Urban Flip Studio as a married couple, renovating our own apartments. Later, clients began trusting us with their homes too.',
+    })}</p>
+    <p class="studio-calling__lead">${t({ hu: 'A piacon talál nálunk régebb óta dolgozó, olcsóbb vagy gyorsabb csapatot is.', en: 'You can find teams that have been around longer, charge less or work faster.' })} <strong>${t({ hu: 'Mi abban vagyunk igazán jók, hogy meglátjuk, mi lehet egy lakásból, és az ötlettől az utolsó részletig lelkiismeretesen végigvisszük a munkát.', en: 'Our strength is seeing what an apartment can become and carrying the work through with care, from the first idea to the last detail.' })}</strong></p>
+    <p>${t({ hu: 'Egyszerre kevés projektet vállalunk, hogy mindegyikbe beletehessük minden energiánkat és ötletünket. Ha kell, visszamegyünk a helyszínre, készítünk még egy 3D látványtervet, és hétvégén is egyeztetünk. Mert szeretjük, amit csinálunk.', en: 'We take on a few projects at a time so each receives all our energy and ideas. When needed, we go back to the site, make another 3D visualisation and discuss decisions over the weekend. We love what we do.' })}</p>
+    <p class="studio-calling__link"><a class="link-arrow" href="${href('about')}">${t({ hu: 'Bővebben rólunk', en: 'More about us' })}</a></p>
+  </div>
+</div></section>
+${press()}
 
 <section class="section section--alt" aria-labelledby="szolg-title"><div class="wrap">
   ${SectionHeading({
@@ -153,19 +157,6 @@ ${press()}
 <section class="section" aria-labelledby="miert-title"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Miért velünk?', en: 'Why us?' }), title: t({ hu: 'Amit tőlünk várhat', en: 'What you can expect from us' }), id: 'miert-title' })}
   ${whyList()}
-</div></section>
-
-<section class="section section--alt" aria-labelledby="rolunk-title"><div class="wrap split split--flip">
-  <div>
-    <span class="eyebrow">${t({ hu: 'Rólunk', en: 'About us' })}</span>
-    <h2 id="rolunk-title">${t({ hu: 'Ketten visszük a projektjét.', en: 'The two of us manage your project.' })}</h2>
-    <p class="copy">${t({
-      hu: 'Házaspárként indítottuk az Urban Flip Studiót. Először a saját lakásainkat újítottuk fel, később mások is ránk bízták az otthonukat. Egyszerre csak néhány munkát vállalunk, hogy mindegyikre jusson időnk.',
-      en: 'We started Urban Flip Studio as a married couple, renovating our own apartments. Later, clients began trusting us with their homes too. We take on only a few jobs at a time so we have time for each one.',
-    })}</p>
-    <p class="mt-md"><a class="link-arrow" href="${href('about')}">${t({ hu: 'Ismerjen meg minket', en: 'Get to know us' })}</a></p>
-  </div>
-  <figure class="media media--45" style="max-width:30rem">${Picture('site/rolunk', { alt: { hu: 'Az Urban Flip Studio két alapítója, házaspárként', en: 'The two founders of Urban Flip Studio, a married couple' }, sizes: '(min-width: 900px) 30rem, 100vw' })}</figure>
 </div></section>
 
 ${guideLinks()}
