@@ -89,6 +89,7 @@ ${Hero({
     { label: t({ hu: 'Befektetőként csatlakoznék', en: 'Explore investing' }), href: href('investors') },
   ],
 })}
+${press()}
 <section class="section" aria-labelledby="intro-title"><div class="wrap split split--top home-intro__grid">
   <div>
     <span class="eyebrow">Urban Flip Studio</span>
@@ -117,7 +118,6 @@ ${Hero({
     <p class="studio-calling__link"><a class="link-arrow" href="${href('about')}">${t({ hu: 'Bővebben rólunk', en: 'More about us' })}</a></p>
   </div>
 </div></section>
-${press()}
 
 <section class="section section--alt" aria-labelledby="szolg-title"><div class="wrap">
   ${SectionHeading({
