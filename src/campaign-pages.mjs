@@ -52,6 +52,67 @@ const configs = [
   }
 ];
 
+const followupCampaigns = [
+  {
+    path:'/panel-teljes-felujitas/', campaign:'Panel · teljes felújítás',
+    title:'Teljes panelfelújítás Budapesten',
+    description:'Új fürdő, konyha és vezetékek egy budapesti panelben. Nézze meg, mekkora kerettel érdemes elindulni.',
+    heroImage:'gozmozdony-utca/gallery/nappali', heroAlt:'A felújított Gőzmozdony utcai panellakás nappalija', caption:'Gőzmozdony utca · megvalósult panelfelújítás',
+    heroLink:'/lakasfelujitas-budapest/kalkulator/', heroCta:'Kiszámolom a saját panelomra',
+    method:'Három döntés a bontás előtt',
+    points:[
+      ['Vezetékek és kiállások','Felmérjük a villany- és vízhálózatot, valamint a konyhai gépek és a mosógép helyét.'],
+      ['Fürdő és konyha','Megnézzük, mit érdemes a helyén hagyni, és milyen munkával járna az áthelyezés.'],
+      ['Tervezési keret','Egy 60 m²-es panel teljes felújítására alap kivitelben 13,05–14,85 millió Ft a bruttó irányár. A konyhabútor, gépek és tervezés külön tétel.']
+    ],
+    evidenceTitle:'Egy 55 m²-es panel a Gőzmozdony utcában',
+    evidenceText:'A lakásban a konyhát, a fürdőt és a külön WC-t újítottuk meg. A szobák egységes padlót és új berendezést kaptak.',
+    evidenceLink:'/projektek/gozmozdony-utca/', evidenceImage:'gozmozdony-utca/after/konyha',
+    formTitle:'Egyeztessünk a panellakásról', cta:'Egyeztetést kérek',
+    formNote:'Írja meg a kerületet, az alapterületet és hogy melyik helyiséggel kezdene.'
+  },
+  {
+    path:'/kiadas-elotti-lakasfrissites/', campaign:'Kiadás előtti frissítés',
+    title:'Megüresedett a kiadó lakása?',
+    description:'A következő bérlő előtt nézzük meg, mi igényel javítást, és mi az, ami már most is jól működik.',
+    heroImage:'balazs-bela-utca/gallery/etkezo-konyha', heroAlt:'Az Urban Flip Studio megvalósult lakásprojektjének étkezője és konyhája', caption:'Balázs Béla utca · felújítási referencia',
+    method:'A következő bérlő előtt',
+    points:[
+      ['Javítás és festés','A falak, a padló és a működő szerelvények állapota alapján rangsoroljuk a munkákat.'],
+      ['Tartós, javítható megoldások','Burkolatot, világítást és berendezést úgy választunk, hogy a következő javítás vagy csere is kezelhető legyen.'],
+      ['Hirdetésre kész lakás','Az átrendezés, a világítás és az egységes berendezés segít, hogy a helyiségek használata a fotókon is érthető legyen.']
+    ],
+    evidenceTitle:'Milyen egy átgondolt étkező?',
+    evidenceText:'A Balázs Béla utcai teljes felújításnál a konyha és az étkező kialakítását egyben kezeltük. Az étkezőasztal helye és a munkafelületek használata együtt dőlt el.',
+    evidenceLink:'/projektek/balazs-bela-utca/', evidenceImage:'balazs-bela-utca/gallery/etkezo',
+    formTitle:'Mutassa meg, mi vár frissítésre', cta:'Elküldöm a lakás adatait',
+    formNote:'Írja meg a kerületet, és röviden azt, mi maradt a korábbi bérlő után. Ha van hirdetése, belinkelheti.'
+  },
+  {
+    path:'/budapesti-felujitas-kulfoldrol/', campaign:'Budapesti felújítás külföldről',
+    title:'Budapesti lakásfelújítás, ha külföldön él',
+    description:'Helyben koordináljuk a tervezést és a kivitelezést. A munkákról, az anyagválasztásról és a változtatásokról távolról egyeztetünk.',
+    heroImage:'vamhaz-korut/gallery/nappali-galeria', heroAlt:'Felújított budapesti nagypolgári lakás a Vámház körúton', caption:'Vámház körút · megvalósult felújítás',
+    method:'Hogyan zajlik a távoli egyeztetés?',
+    points:[
+      ['Kulcsátadás','Induláskor egyeztetjük a helyszíni hozzáférést és a tulajdonos vagy a helyi kapcsolattartó szerepét.'],
+      ['Jóváhagyás','Előre tisztázzuk, milyen döntéshez kell jóváhagyás. Anyagválasztásnál fotókkal és cikkszámokkal egyeztetünk.'],
+      ['Kivitelezés','Mi szervezzük a szakembereket. A mérföldkövekről és az esetleges változásokról egyeztetünk.']
+    ],
+    evidenceTitle:'Vámház körút',
+    evidenceText:'A galéria, a lépcső és a konyha egy közös alaprajzi döntésből indult. A projekt megmutatja, hogyan hangoljuk össze a kivitelezést és a berendezést.',
+    evidenceLink:'/projektek/vamhaz-korut/', evidenceImage:'vamhaz-korut/gallery/nappali-konyha',
+    formTitle:'Kezdjük egy online egyeztetéssel', cta:'Online egyeztetést kérek',
+    formNote:'Az induláshoz elég a kerület, az alapterület és a tervezett átadás ideje.'
+  }
+].map(config => ({
+  ...config,
+  hero:Picture(config.heroImage,{alt:config.heroAlt,eager:true,sizes:'(min-width: 860px) 48vw, 100vw'}),
+  ogImagePath:'/images/projects/'+config.heroImage+'-960.jpg',
+  evidence:`<section class="campaign-evidence" aria-labelledby="campaign-ref"><div><h2 id="campaign-ref">${config.evidenceTitle}</h2><p>${config.evidenceText}</p><a href="${config.evidenceLink}">Megnézem a projektet →</a></div><figure>${Picture(config.evidenceImage,{alt:config.evidenceTitle,sizes:'(min-width: 860px) 48vw, 100vw'})}</figure></section>`,
+  fields:`<div class="field"><label for="campaign-location">Kerület vagy városrész</label><input id="campaign-location" name="helyszin" type="text" required maxlength="100"></div><div class="field"><label for="campaign-detail">Miben segíthetünk?</label><textarea id="campaign-detail" name="leiras" rows="3" maxlength="1200" required></textarea></div>`
+}));
+
 function renderCampaign(config) {
   return {
     path:config.path, landing:true, campaignAssets:true, noindex:true, jsonLd:[],
@@ -60,7 +121,7 @@ function renderCampaign(config) {
     body:`<main class="campaign wrap" id="tartalom" tabindex="-1">
       <section class="campaign-hero"><div>
         <h1>${config.title}</h1><p class="campaign-lead">${config.description}</p>
-        <a class="btn btn--solid" href="#erdeklodes">${config.cta} →</a>
+        <a class="btn btn--solid" href="${config.heroLink||'#erdeklodes'}">${config.heroCta||config.cta} →</a>
       </div><figure>${config.hero}<figcaption>${config.caption}</figcaption></figure></section>
       <section class="campaign-method"><h2>${config.method}</h2><div class="campaign-points">${config.points.map(point=>section(...point)).join('')}</div></section>
       ${config.evidence}
@@ -81,4 +142,4 @@ function renderCampaign(config) {
     </main>`
   };
 }
-export const campaignPages = () => configs.map(renderCampaign);
+export const campaignPages = () => [...configs,...followupCampaigns].map(renderCampaign);
