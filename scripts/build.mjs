@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site } from '../src/data/site.mjs';
 import { measurement, measurementCsp } from '../src/measurement-config.mjs';
+import { campaignPages } from '../src/campaign-pages.mjs';
 import { allPages } from '../src/pages.mjs';
 import { Header, Footer, ConsentBanner, LangSwitch, esc, img } from '../src/components.mjs';
 import { LANGS, setLang, href, t } from '../src/i18n.mjs';
@@ -27,6 +28,7 @@ if (process.env.OAI_PIXEL_ID || site.oaiPixelId || site.goatcounter || !/^https:
 const measurementPaths = LANGS.flatMap(l => { setLang(l); return allPages().map(p => p.path); });
 setLang('hu');
 const assetSrc = {
+  'campaign.css': readFileSync(join(ROOT,'src/assets/campaign.css'),'utf8'),
   'guides.css': readFileSync(join(ROOT,'src/assets/guides.css'),'utf8'),
   'renovation.js': readFileSync(join(ROOT,'src/assets/renovation.mjs'),'utf8').replace('./renovation-prices.mjs','./renovation-prices.js'),
   'site.css': readFileSync(join(ROOT, 'src', 'assets', 'fonts.css'), 'utf8') + readFileSync(join(ROOT, 'src', 'assets', 'site.css'), 'utf8'),
@@ -118,7 +120,7 @@ ${lang==='hu'?`<link rel="stylesheet" href="${assets['nav.css']}"><script defer 
 ${page.investorAssets ? `<link rel="stylesheet" href="${assets['investor.css']}"><script type="module" src="${assets['investor.js']}"></script>` : ''}
 ${page.interiorAssets ? `<link rel="stylesheet" href="${assets['interior.css']}"><script type="module" src="${assets['interior.js']}"></script>` : ''}
 ${page.valueAssets ? `<link rel="stylesheet" href="${assets['value.css']}"><script type="module" src="${assets['value.js']}"></script><script type="module" src="${assets['investor.js']}"></script>` : ''}
-${page.key==='contact'&&lang==='hu'?`<link rel="stylesheet" href="${assets['quote-context.css']}"><script src="${assets['quote-context.js']}" defer></script>\n`:''}<script src="${assets['site.js']}" defer></script>
+${page.key==='contact'&&lang==='hu'?`<link rel="stylesheet" href="${assets['quote-context.css']}"><script src="${assets['quote-context.js']}" defer></script>\n`:''}${page.campaignAssets?`<link rel="stylesheet" href="${assets['campaign.css']}">\n`:''}<script src="${assets['site.js']}" defer></script>
 ${page.jsonLd.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
@@ -142,6 +144,7 @@ for (const lang of LANGS) {
   }
 }
 setLang('hu');
+for (const page of campaignPages()) out(join(page.path,'index.html'),layout(page,'hu'));
 const calculator={path:'/lakasfelujitas-budapest/kalkulator/',title:'Lakásfelújítási kalkulátor | Urban Flip Studio',description:'Budapesti lakásfelújítás költségbecslése öt lépésben.',ogImage:site.defaultOgImage,jsonLd:[],body:`<main id="tartalom" tabindex="-1"><header class="page-head"><div class="wrap"><h1>Lakásfelújítási kalkulátor</h1></div></header><section id="ufquick" data-endpoint="https://script.google.com/macros/s/AKfycbxmcDnuzKoEGyiYmCoV6bJ_Rwmcbj2emNMmRIcvzF0UX4YXhJR2Ps6WFatNu65OQB0/exec"></section></main>`};
 out('lakasfelujitas-budapest/kalkulator/index.html',layout(calculator,'hu'));
 
