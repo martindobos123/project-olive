@@ -238,7 +238,8 @@ ${PageHead({
   title: t({ hu: 'Ezeket a lakásokat újítottuk fel', en: 'Apartments we have renovated' }),
   intro: t({ hu: 'Nézze meg, milyenek voltak a lakások a felújítás előtt, és mi készült belőlük.', en: 'See what the apartments looked like before the renovation and how they turned out.' }),
 })}
-<section class="section" style="padding-top:0"><div class="wrap">
+${press()}
+<section class="section" style="padding-top:clamp(1.75rem,4vw,3rem)"><div class="wrap">
   <ul class="projects">${projects.map((p) => ProjectCard(p, { headingLevel: 2 })).join('')}</ul>
 </div></section>
 ${roomGallery()}
