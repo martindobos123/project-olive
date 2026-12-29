@@ -27,10 +27,10 @@ if (renovation) service.value = renovation.value;
 const notice = document.createElement('p');
 notice.id = 'quote-context';
 notice.className = 'quote-context';
-notice.innerHTML = '<strong>Ajánlatkérés a kalkulációd alapján</strong><br>';
+notice.innerHTML = '<strong>Ajánlatkérés a kalkuláció alapján</strong><br>';
 notice.append(saved
-  ? 'Átvettük a korábbi válaszaidat. Egészítsd ki őket, ha szeretnéd.'
-  : 'A kalkuláció azonosítója alapján látjuk a már elküldött válaszaidat. Itt megadhatod, amit még fontosnak tartasz.');
+  ? 'Átvettük a korábbi válaszait. Ha szeretné, itt kiegészítheti őket.'
+  : 'A kalkuláció azonosítója alapján látjuk a már elküldött válaszait. Itt megadhatja, amit még fontosnak tart.');
 form.prepend(notice);
 const idInput = document.createElement('input');
 idInput.type = 'hidden';

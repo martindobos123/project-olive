@@ -454,7 +454,7 @@ ul,ol{margin:0;padding:0}
 .uf-foot ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:.8rem 2rem;padding-top:1rem}
 .uf-foot a:hover{text-decoration:underline}
 
-/* Studio header with a dedicated row for navigation. */
+/* Studio navigation with the wordmark and contact action on either side. */
 .lang-flag{display:block;flex:none;border-radius:2px;box-shadow:0 0 0 1px #23271f25}
 .lang-switch{gap:.42rem}
 .header--studio .brand{font-size:clamp(1.15rem,4.6vw,1.35rem)}
@@ -463,23 +463,15 @@ ul,ol{margin:0;padding:0}
 .mnav__foot{padding-top:var(--sp-lg)}
 
 @media(min-width:1100px){
-  html:has(.header--studio){--header-h:114px}
-  .header--studio .header__inner{
-    display:grid;
-    grid-template-columns:1fr auto 1fr;
-    grid-template-areas:". brand controls" "menu menu menu";
-    grid-template-rows:66px 47px;
-    gap:0;
-  }
-  .header--studio .brand{grid-area:brand;font-size:1.75rem}
-  .header--studio .header__end{grid-area:controls;justify-self:end}
-  .header--studio .menu-btn{display:none}
-  .header--studio .nav{
-    grid-area:menu;
-    display:block;
-    border-top:1px solid color-mix(in srgb,currentColor 14%,transparent);
-  }
-  .header--studio .nav ul{justify-content:center;align-items:center;gap:clamp(20px,2.1vw,38px)}
-  .header--studio .nav li>a,.header--studio .nav summary{font-size:.92rem;min-height:46px}
-  .header--studio .nav a[aria-current="page"]{font-weight:600}
+  html:lang(hu) .header--studio .brand{font-size:1.45rem}
+  html:lang(hu) .header--studio .nav{display:block}
+  html:lang(hu) .header--studio .menu-btn{display:none}
+  html:lang(hu) .header--studio .header__cta{display:inline-flex}
 }
+@media(min-width:1280px){
+  .header--studio .brand{font-size:1.45rem}
+  .header--studio .header__cta{display:inline-flex}
+}
+.header--studio .nav ul{justify-content:center;align-items:center;gap:clamp(16px,1.7vw,32px)}
+.header--studio .nav li>a,.header--studio .nav summary{font-size:.92rem;min-height:46px}
+.header--studio .nav a[aria-current="page"]{font-weight:600}

@@ -81,8 +81,8 @@ ${Hero({
   eyebrow: t({ hu: 'Generálkivitelezés · Enteriőrtervezés · Lakberendezés', en: 'General contracting · Interior design · Furnishing' }),
   title: t({ hu: 'Lakásfelújítás A–Z-ig, a tervezéstől a lakberendezésig.', en: 'Apartment renovation from A to Z, from design to furnishing.' }),
   lead: t({
-    hu: 'Teljes generálfelújítást, önálló lakberendezést és eladásra felkészítést vállalunk Budapesten. Befektetőknek a lakáskereséstől az eladásig intézzük a projektet.',
-    en: 'We offer full apartment renovation, independent interior design and sale preparation in Budapest. For investors, we manage the project from finding the property through to sale.',
+    hu: 'Egyszerre csak néhány munkát vállalunk, hogy az Ön otthonára is jusson időnk, figyelmünk és a legjobb ötleteink.',
+    en: 'We take on only a few projects at a time, so your home gets our time, attention and best ideas.',
   }),
   ctas: [
     { label: t({ hu: 'Kérek konzultációt', en: 'Book a consultation' }), href: href('contact') },
@@ -95,8 +95,8 @@ ${press()}
     <span class="eyebrow">Urban Flip Studio</span>
     <h2 id="intro-title">${t({ hu: 'A tervezéstől az átadásig számíthat ránk', en: 'From the first plans to handover' })}</h2>
     <p class="lead">${t({
-      hu: 'Vállalunk önálló lakberendezési tervezést, teljes generálfelújítást és kulcsrakész berendezést is. A szolgáltatásokat az igényeihez igazítjuk: lehet csak tervet kérni, vagy a kivitelezést és a berendezést is ránk bízni. Velünk beszéli át a terveket, a költségkeretet és a megvalósítás részleteit.',
-      en: 'We offer independent interior design, full apartment renovation and turnkey furnishing. Choose plans only, or ask us to handle construction and furnishing too. You discuss the plans, budget and practical details with us.',
+      hu: 'Budapesten önálló lakberendezési tervezést, teljes generálfelújítást és kulcsrakész berendezést is vállalunk. Kérhet csak tervet, vagy a kivitelezést és a berendezést is ránk bízhatja. Velünk beszéli át a költségkeretet, az anyagokat és az ütemezést, és a munka során is velünk egyeztet. Ha a helyszínen új kérdés merül fel, elmondjuk, milyen lehetőségei vannak, és közösen döntünk.',
+      en: 'In Budapest, we offer standalone interior design, full renovation and turnkey furnishing. You can ask us for plans or entrust us with the construction and furnishing as well. You discuss the budget, materials and schedule directly with us, and we stay in touch throughout the work. If something unexpected comes up on site, we explain the options and decide together.',
     })}</p>
     <p class="mt-md"><a class="link-arrow" href="${href('contact')}">${t({ hu: 'Kérjen konzultációt', en: 'Request a consultation' })}</a></p>
   </div>
@@ -183,8 +183,8 @@ ${PageHead({
   crumbs, eyebrow: t({ hu: 'Szolgáltatások', en: 'Services' }),
   title: t({ hu: 'Saját otthon vagy befektetés — a megvalósítást ránk bízhatja', en: 'Your home or an investment — we manage the project' }),
   intro: t({
-    hu: 'Önálló tervezést, teljes generálfelújítást vagy berendezést is kérhet. Eladó lakásoknál külön eladásra felkészítési ajánlatunk van, befektetőknek pedig a lakáskereséstől az elszámolásig szervezzük a projektet. A vállalt feladatokat és a díjazást mindig az adott munkához rögzítjük.',
-    en: 'Commission standalone design, a full renovation or furnishing. We offer a separate sale-preparation service and manage investor projects from property search to settlement. Scope and fees are agreed for each service.',
+    hu: 'Önálló tervezést, teljes generálfelújítást vagy berendezést is kérhet. Eladó lakásoknál külön eladásra felkészítési ajánlatunk van, befektetőknek pedig a lakáskereséstől az elszámolásig szervezzük a projektet. A vállalt feladatokat és a díjazást az adott munkához rögzítjük. Úgy ütemezzük a projektjeinket, hogy legyen időnk személyesen egyeztetni és átgondolni a kivitelezés során felmerülő döntéseket.',
+    en: 'Commission standalone design, a full renovation or furnishing. We offer a separate sale-preparation service and manage investor projects from property search to settlement. We agree the scope and fees for each project. We schedule our work to make time for personal discussions and for decisions that come up during construction.',
   }),
 })}
 ${directory()}
@@ -381,9 +381,10 @@ ${PageHead({
       hu: 'A saját lakásprojektjeink tapasztalatára épül a befektetői együttműködésünk is. A befektető finanszírozza a vásárlást és a felújítást, mi intézzük a lakáskeresést, a kivitelezést és az eladást.',
       en: 'Our investor partnership builds on our own apartment projects. The investor funds the purchase and renovation; we handle the property search, construction and sale.',
     })} <a href="${href('investors')}">${t({ hu: 'A befektetői együttműködés részletei', en: 'How the investor partnership works' })}</a></p>
+    <h2>${t({ hu: 'Lakberendezés és felújítás, valódi elhivatottsággal', en: 'The care behind our design and renovation work' })}</h2>
     <p>${t({
-      hu: 'Egyszerre csak néhány felújítást vállalunk. Így van időnk rendszeresen a helyszínen lenni és személyesen egyeztetni az ügyfeleinkkel.',
-      en: 'We take on only a few renovations at a time. This lets us visit sites regularly and speak with our clients in person.',
+      hu: 'Egyszerre csak néhány munkát vállalunk. Így van időnk rendszeresen a helyszínen lenni, személyesen egyeztetni és tovább keresni, ha az első ötletnél van jobb megoldás. Azért szeretjük ezt a munkát, mert jó látni, amikor az alaprajz, a fények és az anyagok végül otthonná állnak össze.',
+      en: 'We take on only a few projects at a time. That gives us time to visit regularly, speak directly with clients and keep looking when there is a better solution. We enjoy seeing a layout, the lighting and the materials come together to make a home.',
     })}</p>
     <p>${t({ hu: 'Az eddigi legnagyobb közös munkánk a Vámház körúti lakás, a', en: 'Our biggest project together so far is the Vámház körút apartment,' })} <a href="${href('project:vamhaz-korut')}">Project Olive</a>${t({
       hu: ' volt. Hónapokig kerestük a burkolatokat, a lámpákat, a kilincseket és a színeket — ugyanezzel a figyelemmel dolgozunk az ügyfeleink lakásain is.',

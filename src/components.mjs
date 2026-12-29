@@ -85,6 +85,7 @@ export function Header({ path, overlay = false, alternates }) {
     <nav class="nav" aria-label="${t({ hu: 'Fő navigáció', en: 'Main navigation' })}"><ul>${primaryNavigation(path)}</ul></nav>
     <div class="header__end">
       ${LangSwitch(alternates)}
+      <a class="btn btn--solid header__cta" href="${href(site.headerCta.key)}">${esc(t(site.headerCta.label))}</a>
       <button class="menu-btn" id="menu-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mnav"><span class="menu-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span>${t(L.menu)}</button>
     </div>
   </div>
