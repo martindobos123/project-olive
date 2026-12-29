@@ -28,6 +28,7 @@ if (process.env.OAI_PIXEL_ID || site.oaiPixelId || site.goatcounter || !/^https:
 const measurementPaths = LANGS.flatMap(l => { setLang(l); return allPages().map(p => p.path); });
 setLang('hu');
 const assetSrc = {
+  'home.css': readFileSync(join(ROOT,'src/assets/home.css'),'utf8'),
   'campaign.css': readFileSync(join(ROOT,'src/assets/campaign.css'),'utf8'),
   'guides.css': readFileSync(join(ROOT,'src/assets/guides.css'),'utf8'),
   'renovation.js': readFileSync(join(ROOT,'src/assets/renovation.mjs'),'utf8').replace('./renovation-prices.mjs','./renovation-prices.js'),
@@ -114,7 +115,7 @@ ${page.ogImagePath ? `<meta name="twitter:image" content="${ogUrl}">\n` : ''}<li
 <link rel="manifest" href="/site.webmanifest">
 ${PRELOAD_FONTS.map((f) => `<link rel="preload" href="/assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="${assets['site.css']}">
-${page.body.includes('class="uf-')||page.body.includes('wrap uf-')?`<link rel="stylesheet" href="${assets['guides.css']}">`:''}
+${page.key==='home'?`<link rel="stylesheet" href="${assets['home.css']}">\n`:''}${page.body.includes('class="uf-')||page.body.includes('wrap uf-')?`<link rel="stylesheet" href="${assets['guides.css']}">`:''}
 ${lang==='hu'?`<link rel="stylesheet" href="${assets['nav.css']}"><script defer src="${assets['nav.js']}"></script>\n`:''}${page.body.includes('id="ufquick"')?`<link rel="stylesheet" href="${assets['quick.css']}"><script type="module" src="${assets['quick.js']}"></script>\n`:''}${page.key==='renovation'&&lang!=='hu'?`<script type="module" src="${assets['renovation.js']}"></script>`:''}
 <script src="${assets['measurement.js']}" defer></script>
 ${page.investorAssets ? `<link rel="stylesheet" href="${assets['investor.css']}"><script type="module" src="${assets['investor.js']}"></script>` : ''}

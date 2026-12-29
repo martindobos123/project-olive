@@ -89,12 +89,16 @@ ${Hero({
     { label: t({ hu: 'Befektetőként csatlakoznék', en: 'Explore investing' }), href: href('investors') },
   ],
 })}
-<section class="section section--alt" aria-labelledby="studio-calling"><div class="wrap split split--top">
-  <h2 id="studio-calling">${t({ hu: 'Nekünk ez hivatás', en: 'This is our calling' })}</h2>
-  <div class="copy">
-    <p>${t({ hu: 'A piacon talál nálunk régebb óta dolgozó, olcsóbb vagy gyorsabb csapatot is.', en: 'You can find teams that have been around longer, charge less or work faster.' })} <strong>${t({ hu: 'Mi abban vagyunk igazán jók, hogy meglátjuk, mi lehet egy lakásból, és az ötlettől az utolsó részletig lelkiismeretesen végigvisszük a munkát.', en: 'Our strength is seeing what an apartment can become and carrying the work through with care, from the first idea to the last detail.' })}</strong></p>
+<section class="section section--alt studio-calling" aria-labelledby="studio-calling"><div class="wrap studio-calling__grid">
+  <header class="studio-calling__head"><h2 id="studio-calling">${t({ hu: 'Nekünk ez hivatás', en: 'This is our calling' })}</h2></header>
+  <figure class="studio-calling__photo">
+    ${Picture('site/rolunk', { alt: { hu: 'Sugi és Martin, az Urban Flip Studio alapítói', en: 'Sugi and Martin, founders of Urban Flip Studio' }, sizes: '(min-width: 760px) 40vw, calc(100vw - 32px)' })}
+    <figcaption>${t({ hu: 'Sugi és Martin', en: 'Sugi and Martin' })}</figcaption>
+  </figure>
+  <div class="studio-calling__copy">
+    <p class="studio-calling__lead">${t({ hu: 'A piacon talál nálunk régebb óta dolgozó, olcsóbb vagy gyorsabb csapatot is.', en: 'You can find teams that have been around longer, charge less or work faster.' })} <strong>${t({ hu: 'Mi abban vagyunk igazán jók, hogy meglátjuk, mi lehet egy lakásból, és az ötlettől az utolsó részletig lelkiismeretesen végigvisszük a munkát.', en: 'Our strength is seeing what an apartment can become and carrying the work through with care, from the first idea to the last detail.' })}</strong></p>
     <p>${t({ hu: 'Egyszerre kevés projektet vállalunk, hogy mindegyikbe beletehessük minden energiánkat és ötletünket. Ha kell, visszamegyünk a helyszínre, készítünk még egy 3D látványtervet, és hétvégén is egyeztetünk. Mert szeretjük, amit csinálunk.', en: 'We take on a few projects at a time so each receives all our energy and ideas. When needed, we go back to the site, make another 3D visualisation and discuss decisions over the weekend. We love what we do.' })}</p>
-    <p class="mt-md"><a class="link-arrow" href="${href('about')}">${t({ hu: 'Bővebben rólunk', en: 'More about us' })}</a></p>
+    <p class="studio-calling__link"><a class="link-arrow" href="${href('about')}">${t({ hu: 'Bővebben rólunk', en: 'More about us' })}</a></p>
   </div>
 </div></section>
 ${press()}
