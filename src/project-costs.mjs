@@ -73,7 +73,7 @@ function costCard(project, linked) {
   </article>`;
 }
 
-export function ProjectCosts(key) {
+export function ProjectCosts(key, { showCalculator = true } = {}) {
   const selected = key ? projects.find(project => project.key === key) : null;
   if (key && !selected) return '';
   const intro = t({
@@ -97,7 +97,7 @@ export function ProjectCosts(key) {
     : t({ hu: 'Kiszámolom a saját lakásomra', en: 'Calculate for my apartment' });
   return `<section class="section section--alt project-costs" id="projekt-koltseg" aria-labelledby="projekt-koltseg-title"><div class="wrap">
     ${SectionHeading({ title: selected ? selectedTitle : t(title), id: 'projekt-koltseg-title', intro: selected ? selectedIntro : intro, split: true })}
-    <div class="project-costs__grid${selected ? ' project-costs__grid--single' : ''}">${(selected ? [selected] : projects).map(project => costCard(project, !selected)).join('')}</div>
-    <p class="mt-lg"><a class="link-arrow" href="${calculator}">${calculatorLabel}</a></p>
+    <div class="project-costs__grid${selected ? ' project-costs__grid--single' : ''}">${(selected ? [selected] : projects).map(project => costCard(project, !selected)).join('')}</div>${showCalculator ? `
+    <p class="mt-lg"><a class="link-arrow" href="${calculator}">${calculatorLabel}</a></p>` : ''}
   </div></section>`;
 }

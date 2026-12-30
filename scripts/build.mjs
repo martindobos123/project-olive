@@ -37,6 +37,7 @@ const assetSrc = {
   'projects.css': readFileSync(join(ROOT,'src/assets/projects.css'),'utf8'),
   'home.css': readFileSync(join(ROOT,'src/assets/home.css'),'utf8'),
   'campaign.css': readFileSync(join(ROOT,'src/assets/campaign.css'),'utf8'),
+  'campaign.js': readFileSync(join(ROOT,'src/assets/campaign.js'),'utf8'),
   'guide-actions.css': readFileSync(join(ROOT,'src/assets/guide-actions.css'),'utf8'),
   'guide-payback.css': readFileSync(join(ROOT,'src/assets/guide-payback.css'),'utf8'),
   'guide-payback.js': readFileSync(join(ROOT,'src/assets/guide-payback.js'),'utf8'),
@@ -137,7 +138,7 @@ ${lang==='hu'?`<link rel="stylesheet" href="${assets['nav.css']}"><script defer 
 ${page.investorAssets ? `<link rel="stylesheet" href="${assets['investor.css']}"><script type="module" src="${assets['investor.js']}"></script>` : ''}
 ${page.interiorAssets ? `<link rel="stylesheet" href="${assets['interior.css']}"><script type="module" src="${assets['interior.js']}"></script>` : ''}
 ${page.valueAssets ? `<link rel="stylesheet" href="${assets['value.css']}"><script type="module" src="${assets['value.js']}"></script><script type="module" src="${assets['investor.js']}"></script>` : ''}
-${page.key==='contact'&&lang==='hu'?`<link rel="stylesheet" href="${assets['quote-context.css']}"><script src="${assets['quote-context.js']}" defer></script>\n`:''}${page.campaignAssets?`<link rel="stylesheet" href="${assets['campaign.css']}">\n`:''}<script src="${assets['site.js']}" defer></script>
+${page.key==='contact'&&lang==='hu'?`<link rel="stylesheet" href="${assets['quote-context.css']}"><script src="${assets['quote-context.js']}" defer></script>\n`:''}${page.campaignAssets?`<link rel="stylesheet" href="${assets['campaign.css']}"><script src="${assets['campaign.js']}" defer></script>\n`:''}<script src="${assets['site.js']}" defer></script>
 ${page.jsonLd.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>

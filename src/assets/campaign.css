@@ -50,3 +50,22 @@
   .campaign-team{grid-template-columns:1fr}
   .campaign-team figure img{aspect-ratio:3/2}
 }
+
+.campaign-hero > *, .campaign-evidence > *, .campaign-team > *{min-width:0}
+.campaign h1,.campaign h2{overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}
+.campaign .campaign-board{object-fit:contain;background:var(--bg-alt)}
+.campaign-step{margin:0;padding:0;border:0;min-width:0}
+.campaign-step legend{font:inherit;font-weight:600;margin:0 0 1rem}
+.campaign-options,.campaign-contact{display:grid;gap:.8rem}
+.campaign-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+.campaign-choice{display:flex;align-items:center;gap:.65rem;min-height:58px;background:var(--bg);border:1px solid var(--line);padding:.8rem;border-radius:8px;cursor:pointer}
+.campaign-choice:has(:checked){background:var(--olive-deep);color:var(--bg)}
+.campaign-choice:focus-within{outline:2px solid var(--olive-deep);outline-offset:3px}
+.campaign .campaign-choice input{width:18px;height:18px;flex-shrink:0;accent-color:var(--olive-deep);margin:0}
+.campaign-navigation{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.campaign-navigation button:last-child{margin-left:auto}
+.campaign-enquiry [hidden]{display:none}
+.campaign-enquiry .campaign-progress{font-size:.875rem;letter-spacing:.04em;margin:0}
+.campaign-enquiry .form{scroll-margin-block:24px}
+.campaign-enquiry .btn{max-width:100%;white-space:normal;text-align:center}
+@media(max-width:520px){.campaign-options{grid-template-columns:1fr}.campaign-choice{min-height:48px}}

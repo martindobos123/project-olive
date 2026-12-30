@@ -1,13 +1,14 @@
 import { ProjectCosts } from './project-costs.mjs';
 import {Picture, esc} from './components.mjs';
 import {site} from './data/site.mjs';
+import { additionalCampaigns } from './ad-landings.mjs';
 
 const boards = '/ajanlat/otthon-7k4m2q9/assets/moodboards/';
 const panorama = 'https://www.coohom.com/pub/tool/panorama/viewer?obsPicId=3FOHYWKBDFT5&amp;utm_source=pano_share&amp;uri=%2Fpub%2Ftool%2Fbim%2Fcloud%3Fdesignid%3D3FO36WJ0IEP3%26redirecturl%3D%2Fpub%2Fsaas%2Fworkbench%26em%3D0%26locale%3Den_US&amp;utm_content=3FOHYWKBDFT5&amp;utm_medium=linkcopy';
 const section = (heading, text) => `<section class="campaign-point"><h3>${heading}</h3><p>${text}</p></section>`;
 const configs = [
   {
-    path:'/elado-lakas-atnezes/',
+    id:'F08', path:'/elado-lakas-atnezes/',
     campaign:'Eladó lakás · eladás előtti áttekintés',
     title:'Felújítandó lakást árul?',
     description:'Nézzük meg, mit érdemes rendbe tenni eladás előtt, és milyen munkákat célszerű a következő tulajdonosra hagyni.',
@@ -29,7 +30,7 @@ const configs = [
     ogImagePath:'/images/projects/balazs-bela-utca/gallery/nappali-960.jpg'
   },
   {
-    path:'/lakasfrissites-2000-2015/',
+    id:'F01', path:'/lakasfrissites-2000-2015/',
     campaign:'Lakásfrissítés · 2000–2015',
     title:'Frissítsük fel a 2000 és 2015 között épült lakását',
     description:'Ha az alaprajz bevált, de a világítás, a színek vagy a berendezés már idejétmúltnak hat, először nézzük meg, mit érdemes megtartani.',
@@ -56,7 +57,7 @@ const configs = [
 
 const followupCampaigns = [
   {
-    path:'/panel-teljes-felujitas/', campaign:'Panel · teljes felújítás',
+    id:'G01', path:'/panel-teljes-felujitas/', campaign:'Panel · teljes felújítás',
     title:'Teljes panelfelújítás Budapesten',
     description:'Új fürdő, konyha és vezetékek egy budapesti panelben. Nézze meg, mekkora kerettel érdemes elindulni.',
     heroImage:'gozmozdony-utca/gallery/nappali', heroAlt:'A felújított Gőzmozdony utcai panellakás nappalija', caption:'Gőzmozdony utca · megvalósult panelfelújítás',
@@ -70,11 +71,12 @@ const followupCampaigns = [
     evidenceTitle:'Egy 55 m²-es panel a Gőzmozdony utcában',
     evidenceText:'A lakásban a konyhát, a fürdőt és a külön WC-t újítottuk meg. A szobák egységes padlót és új berendezést kaptak.',
     evidenceLink:'/projektek/gozmozdony-utca/', evidenceImage:'gozmozdony-utca/after/konyha',
+    projectCosts:'gozmozdony-utca',
     formTitle:'Egyeztessünk a panellakásról', cta:'Egyeztetést kérek',
     formNote:'Írja meg a kerületet, az alapterületet és hogy melyik helyiséggel kezdene.'
   },
   {
-    path:'/kiadas-elotti-lakasfrissites/', campaign:'Kiadás előtti frissítés',
+    id:'G05', path:'/kiadas-elotti-lakasfrissites/', campaign:'Kiadás előtti frissítés',
     title:'Megüresedett a kiadó lakása?',
     description:'A következő bérlő előtt nézzük meg, mi igényel javítást, és mi az, ami már most is jól működik.',
     heroImage:'balazs-bela-utca/gallery/etkezo-konyha', heroAlt:'Az Urban Flip Studio megvalósult lakásprojektjének étkezője és konyhája', caption:'Balázs Béla utca · felújítási referencia',
@@ -91,7 +93,7 @@ const followupCampaigns = [
     formNote:'Írja meg a kerületet, és röviden azt, mi maradt a korábbi bérlő után. Ha van hirdetése, belinkelheti.'
   },
   {
-    path:'/budapesti-felujitas-kulfoldrol/', campaign:'Budapesti felújítás külföldről',
+    id:'G09', path:'/budapesti-felujitas-kulfoldrol/', campaign:'Budapesti felújítás külföldről',
     title:'Budapesti lakásfelújítás, ha külföldön él',
     description:'Helyben koordináljuk a tervezést és a kivitelezést. A munkákról, az anyagválasztásról és a változtatásokról távolról egyeztetünk.',
     heroImage:'vamhaz-korut/gallery/nappali-galeria', heroAlt:'Felújított budapesti nagypolgári lakás a Vámház körúton', caption:'Vámház körút · megvalósult felújítás',
@@ -131,7 +133,7 @@ function campaignTeam(cta) {
 
 function renderCampaign(config) {
   return {
-    path:config.path, landing:true, campaignAssets:true, noindex:true, jsonLd:[],
+    path:config.path, campaignId:config.id, landing:true, campaignAssets:true, noindex:true, jsonLd:[],
     title:config.title+' | Urban Flip Studio', description:config.description,
     ogImagePath:config.ogImagePath,
     body:`<main class="campaign wrap" id="tartalom" tabindex="-1">
@@ -140,14 +142,14 @@ function renderCampaign(config) {
         <a class="btn btn--solid" href="${config.heroLink||'#erdeklodes'}">${config.heroCta||config.cta} →</a>
       </div><figure>${config.hero}<figcaption>${config.caption}</figcaption></figure></section>
       <section class="campaign-method"><h2>${config.method}</h2><div class="campaign-points">${config.points.map(point=>section(...point)).join('')}</div></section>
-      ${config.evidence}${config.projectCosts ? `\n      ${ProjectCosts(config.projectCosts)}` : ''}
+      ${config.evidence}${config.projectCosts ? `\n      ${ProjectCosts(config.projectCosts, {showCalculator: ['G12','F09'].includes(config.id)})}` : ''}
       ${campaignTeam(config.cta)}
       <section class="campaign-enquiry" id="erdeklodes"><div>
         <h2>${config.formTitle}</h2><p>${config.formNote}</p>
         <a href="${site.phoneHref}">${esc(site.phone)}</a>
       </div>
       <form class="form" id="contact-form" method="post" novalidate data-endpoint="${esc(site.formEndpoint)}" data-mailto="${esc(site.email)}">
-        <input type="hidden" name="kampany" value="${esc(config.campaign)}">
+        <input type="hidden" name="kampany" value="${esc(config.campaign)}" data-campaign-id="${config.id}">
         ${config.fields}
         <div class="field"><label for="campaign-email">E-mail</label><input id="campaign-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field field--check"><input id="campaign-consent" name="hozzajarulas" type="checkbox" required><label for="campaign-consent">Az Urban Flip Studio felveheti velem a kapcsolatot a megkeresés kapcsán. Megismertem az <a href="/adatkezeles/" target="_blank" rel="noopener">adatkezelési tájékoztatót</a>.</label></div>
@@ -159,4 +161,4 @@ function renderCampaign(config) {
     </main>`
   };
 }
-export const campaignPages = () => [...configs,...followupCampaigns].map(renderCampaign);
+export const campaignPages = () => [...configs,...followupCampaigns,...additionalCampaigns()].map(renderCampaign);

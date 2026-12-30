@@ -206,6 +206,9 @@ async function send(data,next){
  if(!demo){
  const r=await fetch(root.dataset.endpoint,{method:'POST',body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(40000)});
  if(!r.ok||!(await r.json()).ok)throw Error();
+ window.ufsMeasurement?.track('calculator_interaction',{
+   calculator_id: next===5 ? 'renovation_estimate_sent' : 'renovation_details_sent'
+ });
  }
  move(next);
  }catch{
