@@ -99,19 +99,58 @@ function articleComparison(slug, pairId) {
 function paybackForm(furnishing) {
  const budget = furnishing ? 1200000 : 2400000;
  const before = furnishing ? 240000 : 230000;
- const after = 270000;
- const note = tx('Egyszerű példa teljes kihasználtsággal, adó és egyéb kiadások előtt. A számítás feltételezi, hogy a havi többlet végig azonos.','Simple illustration assuming full occupancy, before tax and other expenses. The monthly increase is assumed to stay constant.');
- const message = tx('Kb. {months} hónap, havi {increase} Ft többletbérrel.','About {months} months at HUF {increase} additional rent per month.');
- const value = message.replace('{months}',furnishing?'40':'60').replace('{increase}',(after-before).toLocaleString(lang==='hu'?'hu-HU':'en-GB'));
- return `<form class="guide-payback" data-guide-payback data-result="${esc(message)}" data-incomplete="${tx('Adjon meg három érvényes összeget.','Enter three valid amounts.')}" data-no-increase="${tx('A megadott díjak mellett nincs havi többletbevétel.','There is no monthly increase at the rents entered.')}">
-   <h3>${tx('Mikor jöhet vissza a ráfordítás?','How long might payback take?')}</h3>
-   <div class="guide-payback__inputs">
-     <label>${tx('Ráfordítás (Ft)','Amount spent (HUF)')}<input id="guide-investment" name="investment" type="number" min="1" step="1" value="${budget}" required></label>
-     <label>${tx('Jelenlegi havi bérleti díj (Ft)','Current monthly rent (HUF)')}<input id="guide-rent-before" name="rentBefore" type="number" min="0" step="1" value="${before}" required></label>
-     <label>${tx('Várható új havi bérleti díj (Ft)','Expected new monthly rent (HUF)')}<input id="guide-rent-after" name="rentAfter" type="number" min="0" step="1" value="${after}" required></label>
+ const messages = {
+   incomplete: tx('Adjon meg minden mezőben érvényes értéket.','Enter a valid value in every field.'),
+   earlier: tx('{days} nappal hamarabb','{days} days earlier'),
+   later: tx('{days} nappal később','{days} days later'),
+   same: tx('Ugyanannyi idő','Same amount of time'),
+   months: tx('Kb. {months} hónap a döntéstől','About {months} months from the decision'),
+   noPayback: tx('A megadott díjak mellett nincs megtérülés','No payback at the rents entered'),
+   rentYear: tx('Első évi bérleti bevétel különbsége¹','Difference in first-year rental income¹'),
+   rentResult: tx('Becsült megtérülés¹','Estimated payback¹'),
+   saleHolding: tx('Fenntartási költségen megtakarított összeg¹','Holding costs saved¹'),
+   saleResult: tx('Eladásból maradó becsült többlet¹','Estimated additional proceeds¹'),
+ };
+ const field = (name,label,value,minimum=0) => `<label for="guide-${name}">${label}<input id="guide-${name}" name="${name}" type="number" min="${minimum}" step="1" value="${value}" required></label>`;
+ return `<form class="guide-payback" data-guide-payback data-messages="${esc(JSON.stringify(messages))}">
+   <h3>${tx('Mikor térülhet meg a ráfordítás?','When might the investment pay back?')}</h3>
+   <div class="guide-payback__inputs guide-payback__inputs--setup">
+     <label for="guide-mode">${tx('Mi a célja a lakással?','What are you planning to do?')}
+       <select id="guide-mode" name="mode"><option value="rent">${tx('Kiadás','Let')}</option><option value="sale">${tx('Eladás','Sell')}</option></select>
+     </label>
+     ${field('investment',tx('Felújítás vagy berendezés költsége (Ft)','Renovation or furnishing budget (HUF)'),budget,1)}
    </div>
-   <output for="guide-investment guide-rent-before guide-rent-after" aria-live="polite">${value}</output>
-   <p class="guide-payback__note">${note}</p>
+   <fieldset class="guide-payback__fields guide-payback__inputs" data-for-mode="rent">
+     <legend>${tx('Havi bérleti díj','Monthly rent')}</legend>
+     ${field('rentBefore',tx('Jelenlegi állapotban (Ft)','In its current condition (HUF)'),before)}
+     ${field('rentAfter',tx('Felkészítve (Ft)','After preparation (HUF)'),270000)}
+   </fieldset>
+   <fieldset class="guide-payback__fields guide-payback__inputs" data-for-mode="sale" hidden disabled>
+     <legend>${tx('Eladási ár és fenntartás','Sale price and holding costs')}</legend>
+     ${field('saleBefore',tx('Jelenlegi állapotban (Ft)','In its current condition (HUF)'),62000000)}
+     ${field('saleAfter',tx('Felkészítve (Ft)','After preparation (HUF)'),furnishing?64000000:67000000)}
+     ${field('holding',tx('Havi fenntartási költség (Ft)','Monthly holding costs (HUF)'),50000)}
+   </fieldset>
+   <fieldset class="guide-payback__fields guide-payback__timing">
+     <legend>${tx('Mennyi idővel számol?','How long do you expect it to take?')}</legend>
+     <div class="guide-payback__inputs">
+       ${field('daysAfter',tx('Hirdetéstől, felkészítve (nap)','From listing, after preparation (days)'),30)}
+       ${field('daysBefore',tx('Hirdetéstől, jelenlegi állapotban (nap)','From listing, in current condition (days)'),75)}
+       ${field('workDays',tx('A lakás felkészítéséhez (nap)','Preparing the apartment (days)'),furnishing?7:14)}
+     </div>
+     <div class="guide-payback__presets" role="group" aria-label="${tx('Példák a régi állapotban várható hirdetési időre','Example listing times in current condition')}">
+       <span>${tx('Régi állapotban a hirdetés ideje','Listing time in current condition')}</span>
+       ${[2,2.5,3].map(factor=>`<button type="button" data-days-factor="${factor}" aria-pressed="${factor===2.5}">${new Intl.NumberFormat(lang).format(factor)}×</button>`).join('')}
+     </div>
+   </fieldset>
+   <dl class="guide-payback__results" aria-live="polite">
+     <div><dt>${tx('Különbség a hirdetési időben','Difference in listing time')}</dt><dd><output name="listingTime"></output></dd></div>
+     <div><dt>${tx('Különbség a felkészítéssel együtt','Difference including preparation')}</dt><dd><output name="totalTime"></output></dd></div>
+     <div><dt data-financial-label="secondary"></dt><dd><output name="secondary"></output></dd></div>
+     <div><dt data-financial-label="primary"></dt><dd><output name="primary"></output></dd></div>
+   </dl>
+   <p class="guide-payback__note">${tx('A 2–3× hosszabb hirdetési idő választható forgatókönyv. Az alapértékek szemléltető példák.', 'A 2–3× longer listing time is an optional scenario. Default values are illustrative.')}</p>
+   <p class="guide-payback__note">${tx('¹ Adó és közvetítői díj nélkül. Kiadásnál az első bérlőtől folyamatos bérléssel számolunk. Eladásnál a havi fenntartási költséget arányosítjuk a teljes várakozásra.','¹ Before tax and agent fees. Letting assumes continuous occupancy from the first tenant. Sale holding costs are prorated over the whole waiting period.')}</p>
  </form>`;
 }
 

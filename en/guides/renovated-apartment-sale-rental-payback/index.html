@@ -32,7 +32,8 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=9540e38d">
 <link rel="stylesheet" href="/assets/guide-actions.css?v=0fcb6549">
-<script src="/assets/guide-payback.js?v=627fa795" defer></script>
+<link rel="stylesheet" href="/assets/guide-payback.css?v=684dc5f6">
+<script src="/assets/guide-payback.js?v=62f45d61" defer></script>
 <link rel="stylesheet" href="/assets/guides.css?v=409ba3a1">
 
 <script src="/assets/guide-measurement.js?v=938537e8" defer></script>
@@ -84,15 +85,45 @@
   <p class="ba__hint" hidden>Drag the slider, or focus it and use the arrow keys.</p>
 </figure>
   <p><a href="/en/projects/gozmozdony-utca/">Project photos and details →</a></p></div><h2>When does the work pay back on a sale?</h2><p>Estimate what the flat might actually sell for in its present condition and after the planned work. Subtract the renovation budget, contingency and extra holding costs from the difference. If the floor plan and services already work, fresh paint, floor repairs and better lighting can be lower-risk than a full strip-out. Investigate underlying defects and describe the condition accurately to buyers.</p><div class="guide-example"><h3>Work with the difference</h3>
-    <p>Illustrative example. A sale at HUF 62 million as-is or HUF 70 million renovated gives an HUF 8 million difference. At HUF 6 million of total costs, the projected gain is HUF 2 million. If costs reach HUF 8.2 million, there is a HUF 200,000 shortfall.</p></div><h2>For letting, count the months</h2><p>Prioritise work that improves tenants’ daily use or makes the flat easier to maintain, such as a functional kitchen, effective ventilation and easy-clean flooring. Alongside the potential rent increase, estimate how many months the flat will actually be let. Time out for refurbishment, vacancy, maintenance and replacement all affect payback.</p><form class="guide-payback" data-guide-payback data-result="About {months} months at HUF {increase} additional rent per month." data-incomplete="Enter three valid amounts." data-no-increase="There is no monthly increase at the rents entered.">
-   <h3>How long might payback take?</h3>
-   <div class="guide-payback__inputs">
-     <label>Amount spent (HUF)<input id="guide-investment" name="investment" type="number" min="1" step="1" value="2400000" required></label>
-     <label>Current monthly rent (HUF)<input id="guide-rent-before" name="rentBefore" type="number" min="0" step="1" value="230000" required></label>
-     <label>Expected new monthly rent (HUF)<input id="guide-rent-after" name="rentAfter" type="number" min="0" step="1" value="270000" required></label>
+    <p>Illustrative example. A sale at HUF 62 million as-is or HUF 70 million renovated gives an HUF 8 million difference. At HUF 6 million of total costs, the projected gain is HUF 2 million. If costs reach HUF 8.2 million, there is a HUF 200,000 shortfall.</p></div><h2>For letting, count the months</h2><p>Prioritise work that improves tenants’ daily use or makes the flat easier to maintain, such as a functional kitchen, effective ventilation and easy-clean flooring. Alongside the potential rent increase, estimate how many months the flat will actually be let. Time out for refurbishment, vacancy, maintenance and replacement all affect payback.</p><form class="guide-payback" data-guide-payback data-messages="{&quot;incomplete&quot;:&quot;Enter a valid value in every field.&quot;,&quot;earlier&quot;:&quot;{days} days earlier&quot;,&quot;later&quot;:&quot;{days} days later&quot;,&quot;same&quot;:&quot;Same amount of time&quot;,&quot;months&quot;:&quot;About {months} months from the decision&quot;,&quot;noPayback&quot;:&quot;No payback at the rents entered&quot;,&quot;rentYear&quot;:&quot;Difference in first-year rental income¹&quot;,&quot;rentResult&quot;:&quot;Estimated payback¹&quot;,&quot;saleHolding&quot;:&quot;Holding costs saved¹&quot;,&quot;saleResult&quot;:&quot;Estimated additional proceeds¹&quot;}">
+   <h3>When might the investment pay back?</h3>
+   <div class="guide-payback__inputs guide-payback__inputs--setup">
+     <label for="guide-mode">What are you planning to do?
+       <select id="guide-mode" name="mode"><option value="rent">Let</option><option value="sale">Sell</option></select>
+     </label>
+     <label for="guide-investment">Renovation or furnishing budget (HUF)<input id="guide-investment" name="investment" type="number" min="1" step="1" value="2400000" required></label>
    </div>
-   <output for="guide-investment guide-rent-before guide-rent-after" aria-live="polite">About 60 months at HUF 40,000 additional rent per month.</output>
-   <p class="guide-payback__note">Simple illustration assuming full occupancy, before tax and other expenses. The monthly increase is assumed to stay constant.</p>
+   <fieldset class="guide-payback__fields guide-payback__inputs" data-for-mode="rent">
+     <legend>Monthly rent</legend>
+     <label for="guide-rentBefore">In its current condition (HUF)<input id="guide-rentBefore" name="rentBefore" type="number" min="0" step="1" value="230000" required></label>
+     <label for="guide-rentAfter">After preparation (HUF)<input id="guide-rentAfter" name="rentAfter" type="number" min="0" step="1" value="270000" required></label>
+   </fieldset>
+   <fieldset class="guide-payback__fields guide-payback__inputs" data-for-mode="sale" hidden disabled>
+     <legend>Sale price and holding costs</legend>
+     <label for="guide-saleBefore">In its current condition (HUF)<input id="guide-saleBefore" name="saleBefore" type="number" min="0" step="1" value="62000000" required></label>
+     <label for="guide-saleAfter">After preparation (HUF)<input id="guide-saleAfter" name="saleAfter" type="number" min="0" step="1" value="67000000" required></label>
+     <label for="guide-holding">Monthly holding costs (HUF)<input id="guide-holding" name="holding" type="number" min="0" step="1" value="50000" required></label>
+   </fieldset>
+   <fieldset class="guide-payback__fields guide-payback__timing">
+     <legend>How long do you expect it to take?</legend>
+     <div class="guide-payback__inputs">
+       <label for="guide-daysAfter">From listing, after preparation (days)<input id="guide-daysAfter" name="daysAfter" type="number" min="0" step="1" value="30" required></label>
+       <label for="guide-daysBefore">From listing, in current condition (days)<input id="guide-daysBefore" name="daysBefore" type="number" min="0" step="1" value="75" required></label>
+       <label for="guide-workDays">Preparing the apartment (days)<input id="guide-workDays" name="workDays" type="number" min="0" step="1" value="14" required></label>
+     </div>
+     <div class="guide-payback__presets" role="group" aria-label="Example listing times in current condition">
+       <span>Listing time in current condition</span>
+       <button type="button" data-days-factor="2" aria-pressed="false">2×</button><button type="button" data-days-factor="2.5" aria-pressed="true">2.5×</button><button type="button" data-days-factor="3" aria-pressed="false">3×</button>
+     </div>
+   </fieldset>
+   <dl class="guide-payback__results" aria-live="polite">
+     <div><dt>Difference in listing time</dt><dd><output name="listingTime"></output></dd></div>
+     <div><dt>Difference including preparation</dt><dd><output name="totalTime"></output></dd></div>
+     <div><dt data-financial-label="secondary"></dt><dd><output name="secondary"></output></dd></div>
+     <div><dt data-financial-label="primary"></dt><dd><output name="primary"></output></dd></div>
+   </dl>
+   <p class="guide-payback__note">A 2–3× longer listing time is an optional scenario. Default values are illustrative.</p>
+   <p class="guide-payback__note">¹ Before tax and agent fees. Letting assumes continuous occupancy from the first tenant. Sale holding costs are prorated over the whole waiting period.</p>
  </form><p class="guide-source"><a href="https://www.ksh.hu/s/kiserleti-statisztika/kiadvanyok/kshingatlancom-lakberindex-2026-november/">KSH–ingatlan.com · Asking-rent index →</a></p><section class="guide-actions" aria-label="What might it cost for your flat?"><h2>What might it cost for your flat?</h2><p>Get an indicative gross budget based on floor area and scope. We agree the details after a site survey.</p>
    <div class="guide-actions__links"><a class="btn btn--solid" href="/en/apartment-renovation-budapest/#kalkulator">Renovation calculator</a><a href="/en/sale-preparation/">Ask about preparing your flat for sale →</a><a href="/en/contact/">Prepare a flat for letting →</a></div></section>
  <div class="uf-links"><a href="/en/about/martin/">Construction · Martin →</a><a href="/en/guides/furnished-or-empty-apartment/">Furnished or empty? How to present a flat for sale or rent →</a><a href="/en/services/investment-property-renovation/">Investment property renovation in Budapest →</a><a href="/en/guides/">Guides →</a></div></div>

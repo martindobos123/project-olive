@@ -32,7 +32,8 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=9540e38d">
 <link rel="stylesheet" href="/assets/guide-actions.css?v=0fcb6549">
-<script src="/assets/guide-payback.js?v=627fa795" defer></script>
+<link rel="stylesheet" href="/assets/guide-payback.css?v=684dc5f6">
+<script src="/assets/guide-payback.js?v=62f45d61" defer></script>
 <link rel="stylesheet" href="/assets/guides.css?v=409ba3a1">
 <link rel="stylesheet" href="/assets/nav.css?v=b9d48130"><script defer src="/assets/nav.js?v=6eab471a"></script>
 
@@ -93,15 +94,45 @@
   <p class="ba__hint" hidden>Húzza a csúszkát, vagy fókuszálva használja a nyílbillentyűket.</p>
 </figure>
   <p><a href="/projektek/gozmozdony-utca/">A projekt képei és részletei →</a></p></div><h2>Mikor térül meg eladásnál?</h2><p>Induljon ki abból, hogy mennyiért kelhet el a lakás a jelenlegi állapotában, és mennyiért a tervezett munkák után. A várható különbözetből vonja le a felújítást, a tartalékot és a plusz hónapok fenntartási költségét. Ha jó az alaprajz, működik a gépészet és csak fáradtak a felületek, a festés, a padló rendbetétele és a világítás sokszor kisebb kockázat, mint a teljes bontás. A műszaki hibák okát viszont érdemes feltárni, és az állapotról pontosan tájékoztatni a vevőt.</p><div class="guide-example"><h3>Számoljon a különbözettel</h3>
-    <p>Szemléltető példa. Ha egy lakás jelenlegi állapotában 62 millió Ft-ért, felújítva 70 millióért kelhet el, 8 millió Ft az árkülönbség. Ha a teljes ráfordítás 6 millió, a számítás 2 millió Ft többletet mutat. Ha ugyanez a munka a járulékos költségekkel együtt 8,2 millió, már 200 ezer Ft a hiány.</p></div><h2>Kiadásnál a hónapok számítanak</h2><p>Olyan munkára érdemes költeni, ami a bérlő mindennapjait vagy a lakás fenntarthatóságát javítja. Ilyen a használható konyha, a működő szellőzés és a könnyen tisztítható padló. A havi többletbér mellett számolja ki azt is, hány hónapot lehet ténylegesen kiadva a lakás. A felújítás alatti kiesés, az üresen állás, a karbantartás és a cserék mind befolyásolják, mikor jön vissza a ráfordítás.</p><form class="guide-payback" data-guide-payback data-result="Kb. {months} hónap, havi {increase} Ft többletbérrel." data-incomplete="Adjon meg három érvényes összeget." data-no-increase="A megadott díjak mellett nincs havi többletbevétel.">
-   <h3>Mikor jöhet vissza a ráfordítás?</h3>
-   <div class="guide-payback__inputs">
-     <label>Ráfordítás (Ft)<input id="guide-investment" name="investment" type="number" min="1" step="1" value="2400000" required></label>
-     <label>Jelenlegi havi bérleti díj (Ft)<input id="guide-rent-before" name="rentBefore" type="number" min="0" step="1" value="230000" required></label>
-     <label>Várható új havi bérleti díj (Ft)<input id="guide-rent-after" name="rentAfter" type="number" min="0" step="1" value="270000" required></label>
+    <p>Szemléltető példa. Ha egy lakás jelenlegi állapotában 62 millió Ft-ért, felújítva 70 millióért kelhet el, 8 millió Ft az árkülönbség. Ha a teljes ráfordítás 6 millió, a számítás 2 millió Ft többletet mutat. Ha ugyanez a munka a járulékos költségekkel együtt 8,2 millió, már 200 ezer Ft a hiány.</p></div><h2>Kiadásnál a hónapok számítanak</h2><p>Olyan munkára érdemes költeni, ami a bérlő mindennapjait vagy a lakás fenntarthatóságát javítja. Ilyen a használható konyha, a működő szellőzés és a könnyen tisztítható padló. A havi többletbér mellett számolja ki azt is, hány hónapot lehet ténylegesen kiadva a lakás. A felújítás alatti kiesés, az üresen állás, a karbantartás és a cserék mind befolyásolják, mikor jön vissza a ráfordítás.</p><form class="guide-payback" data-guide-payback data-messages="{&quot;incomplete&quot;:&quot;Adjon meg minden mezőben érvényes értéket.&quot;,&quot;earlier&quot;:&quot;{days} nappal hamarabb&quot;,&quot;later&quot;:&quot;{days} nappal később&quot;,&quot;same&quot;:&quot;Ugyanannyi idő&quot;,&quot;months&quot;:&quot;Kb. {months} hónap a döntéstől&quot;,&quot;noPayback&quot;:&quot;A megadott díjak mellett nincs megtérülés&quot;,&quot;rentYear&quot;:&quot;Első évi bérleti bevétel különbsége¹&quot;,&quot;rentResult&quot;:&quot;Becsült megtérülés¹&quot;,&quot;saleHolding&quot;:&quot;Fenntartási költségen megtakarított összeg¹&quot;,&quot;saleResult&quot;:&quot;Eladásból maradó becsült többlet¹&quot;}">
+   <h3>Mikor térülhet meg a ráfordítás?</h3>
+   <div class="guide-payback__inputs guide-payback__inputs--setup">
+     <label for="guide-mode">Mi a célja a lakással?
+       <select id="guide-mode" name="mode"><option value="rent">Kiadás</option><option value="sale">Eladás</option></select>
+     </label>
+     <label for="guide-investment">Felújítás vagy berendezés költsége (Ft)<input id="guide-investment" name="investment" type="number" min="1" step="1" value="2400000" required></label>
    </div>
-   <output for="guide-investment guide-rent-before guide-rent-after" aria-live="polite">Kb. 60 hónap, havi 40 000 Ft többletbérrel.</output>
-   <p class="guide-payback__note">Egyszerű példa teljes kihasználtsággal, adó és egyéb kiadások előtt. A számítás feltételezi, hogy a havi többlet végig azonos.</p>
+   <fieldset class="guide-payback__fields guide-payback__inputs" data-for-mode="rent">
+     <legend>Havi bérleti díj</legend>
+     <label for="guide-rentBefore">Jelenlegi állapotban (Ft)<input id="guide-rentBefore" name="rentBefore" type="number" min="0" step="1" value="230000" required></label>
+     <label for="guide-rentAfter">Felkészítve (Ft)<input id="guide-rentAfter" name="rentAfter" type="number" min="0" step="1" value="270000" required></label>
+   </fieldset>
+   <fieldset class="guide-payback__fields guide-payback__inputs" data-for-mode="sale" hidden disabled>
+     <legend>Eladási ár és fenntartás</legend>
+     <label for="guide-saleBefore">Jelenlegi állapotban (Ft)<input id="guide-saleBefore" name="saleBefore" type="number" min="0" step="1" value="62000000" required></label>
+     <label for="guide-saleAfter">Felkészítve (Ft)<input id="guide-saleAfter" name="saleAfter" type="number" min="0" step="1" value="67000000" required></label>
+     <label for="guide-holding">Havi fenntartási költség (Ft)<input id="guide-holding" name="holding" type="number" min="0" step="1" value="50000" required></label>
+   </fieldset>
+   <fieldset class="guide-payback__fields guide-payback__timing">
+     <legend>Mennyi idővel számol?</legend>
+     <div class="guide-payback__inputs">
+       <label for="guide-daysAfter">Hirdetéstől, felkészítve (nap)<input id="guide-daysAfter" name="daysAfter" type="number" min="0" step="1" value="30" required></label>
+       <label for="guide-daysBefore">Hirdetéstől, jelenlegi állapotban (nap)<input id="guide-daysBefore" name="daysBefore" type="number" min="0" step="1" value="75" required></label>
+       <label for="guide-workDays">A lakás felkészítéséhez (nap)<input id="guide-workDays" name="workDays" type="number" min="0" step="1" value="14" required></label>
+     </div>
+     <div class="guide-payback__presets" role="group" aria-label="Példák a régi állapotban várható hirdetési időre">
+       <span>Régi állapotban a hirdetés ideje</span>
+       <button type="button" data-days-factor="2" aria-pressed="false">2×</button><button type="button" data-days-factor="2.5" aria-pressed="true">2,5×</button><button type="button" data-days-factor="3" aria-pressed="false">3×</button>
+     </div>
+   </fieldset>
+   <dl class="guide-payback__results" aria-live="polite">
+     <div><dt>Különbség a hirdetési időben</dt><dd><output name="listingTime"></output></dd></div>
+     <div><dt>Különbség a felkészítéssel együtt</dt><dd><output name="totalTime"></output></dd></div>
+     <div><dt data-financial-label="secondary"></dt><dd><output name="secondary"></output></dd></div>
+     <div><dt data-financial-label="primary"></dt><dd><output name="primary"></output></dd></div>
+   </dl>
+   <p class="guide-payback__note">A 2–3× hosszabb hirdetési idő választható forgatókönyv. Az alapértékek szemléltető példák.</p>
+   <p class="guide-payback__note">¹ Adó és közvetítői díj nélkül. Kiadásnál az első bérlőtől folyamatos bérléssel számolunk. Eladásnál a havi fenntartási költséget arányosítjuk a teljes várakozásra.</p>
  </form><p class="guide-source"><a href="https://www.ksh.hu/s/kiserleti-statisztika/kiadvanyok/kshingatlancom-lakberindex-2026-november/">KSH–ingatlan.com · Kínálati lakbérindex →</a></p><section class="guide-actions" aria-label="Mennyibe kerülhet az Ön lakásában?"><h2>Mennyibe kerülhet az Ön lakásában?</h2><p>Az alapterület és a munkák alapján bruttó irányárat kap. A konkrét műszaki tartalmat helyszíni felmérés után egyeztetjük.</p>
    <div class="guide-actions__links"><a class="btn btn--solid" href="/lakasfelujitas-budapest/kalkulator/">Felújítási kalkulátor</a><a href="/elado-lakas-atnezes/">Küldje el az eladó lakás hirdetését →</a><a href="/kiadas-elotti-lakasfrissites/">Kiadásra készítem fel a lakást →</a></div></section>
  <div class="uf-links"><a href="/rolunk/martin/">Kivitelezés · Martin →</a><a href="/tudastar/berendezett-vagy-ures-lakas/">Berendezve vagy üresen? Így érdemes eladni vagy kiadni a lakást →</a><a href="/szolgaltatasok/befektetesi-lakas-felujitas/">Befektetési célú lakásfelújítás Budapesten →</a><a href="/tudastar/">Tudástár →</a></div></div>
