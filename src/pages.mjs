@@ -110,10 +110,10 @@ ${press()}
   </div>
   <div class="ba-list ba-list--single">${BeforeAfterSlider({ ...projectBySlug['vamhaz-korut'].beforeAfter[0], room: { hu: 'Vámház körút — bontás közben és készen', en: 'Vámház körút — mid-demolition and finished' } })}</div>
 </div></section>
-<section class="section section--alt studio-calling" aria-labelledby="studio-calling"><div class="wrap studio-calling__grid">
+<section class="section studio-calling" aria-labelledby="studio-calling"><div class="wrap studio-calling__grid">
   <header class="studio-calling__head"><h2 id="studio-calling">${t({ hu: 'Nekünk ez hivatás', en: 'This is our calling' })}</h2></header>
   <figure class="studio-calling__photo">
-    ${Picture('site/rolunk', { alt: { hu: 'Sugi és Martin, az Urban Flip Studio alapítói', en: 'Sugi and Martin, founders of Urban Flip Studio' }, sizes: '(min-width: 760px) 40vw, calc(100vw - 32px)' })}
+    ${Picture('site/rolunk', { alt: { hu: 'Sugi és Martin, az Urban Flip Studio alapítói', en: 'Sugi and Martin, founders of Urban Flip Studio' }, sizes: '(min-width: 1216px) 360px, (min-width: 760px) 30vw, calc(100vw - 32px)' })}
     <figcaption>${t({ hu: 'Sugi és Martin', en: 'Sugi and Martin' })}</figcaption>
   </figure>
   <div class="studio-calling__copy">
