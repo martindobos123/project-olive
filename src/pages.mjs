@@ -233,6 +233,8 @@ ${closingCta()}
 }
 
 /* ===================== PROJEKTEK ===================== */
+const furnitureTitle = { hu: 'Egyedi bútorok', en: 'Bespoke furniture' };
+
 function furnitureSection() {
   const size = '(min-width: 760px) 25vw, 50vw';
   const zoom = t({ hu: 'Nagyítás', en: 'Enlarge' });
@@ -246,19 +248,15 @@ function furnitureSection() {
     const caption = t(alt);
     return tile(`<img src="${src}" width="${width}" height="${height}" alt="${esc(caption)}" loading="lazy" decoding="async">`, src, caption);
   };
-  return `<section class="section section--alt furniture" aria-labelledby="egyedi-butorok"><div class="wrap">
-  ${SectionHeading({
-    title: t({ hu: 'Egyedi bútorok', en: 'Bespoke furniture' }),
-    id: 'egyedi-butorok',
-    split: true,
-    intro: t({
-      hu: 'Konyhát, gardróbot és más beépített bútort is tervezünk méretre. Kivitelező partnereinkkel a gyártást és a beépítést is megszervezzük.',
-      en: 'We design made-to-measure kitchens, wardrobes and other fitted furniture. We also coordinate fabrication and installation with our specialist partners.',
-    }),
-  })}
+  return `<section class="furniture" id="egyedi-butorok" aria-labelledby="furniture-title">
+  <h3 id="furniture-title">${t(furnitureTitle)}</h3>
+  <p class="furniture__intro">${t({
+    hu: 'Konyhát, gardróbot és más beépített bútort is tervezünk méretre. Kivitelező partnereinkkel a gyártást és a beépítést is megszervezzük.',
+    en: 'We design made-to-measure kitchens, wardrobes and other fitted furniture. We also coordinate fabrication and installation with our specialist partners.',
+  })}</p>
   <div class="furniture__projects">
     <article>
-      <h3>Vámház körút</h3>
+      <h4>Vámház körút</h4>
       <p>${t({ hu: 'Fehér, beépített konyhabútor és fa mosdószekrény a kész lakásban.', en: 'White fitted kitchen cabinets and a wooden vanity in the finished apartment.' })}</p>
       <div class="furniture__pair" data-gallery>
         ${photo('vamhaz-korut/gallery/konyha', { hu: 'Beépített konyhabútor', en: 'Fitted kitchen cabinets' })}
@@ -267,7 +265,7 @@ function furnitureSection() {
       <a class="link-arrow" href="${href('project:vamhaz-korut')}">${t({ hu: 'A Vámház körúti lakás', en: 'The Vámház körút apartment' })}</a>
     </article>
     <article>
-      <h3>Pecz Samu utca</h3>
+      <h4>Pecz Samu utca</h4>
       <p>${t({ hu: 'A hálószobai tükrös gardrób előnézete és belső kiosztása a tervezési szakaszból.', en: 'The mirrored bedroom wardrobe and its internal layout during the design stage.' })}</p>
       <div class="furniture__pair furniture__pair--plans" data-gallery>
         ${plan('gardrob-vazlat', 1400, 626, { hu: 'A gardrób vázlata és belső kiosztása', en: 'Wardrobe sketch and internal layout' })}
@@ -276,7 +274,7 @@ function furnitureSection() {
     </article>
   </div>
   <p class="mt-lg"><a class="link-arrow" href="${href('contact')}">${t({ hu: 'Egyeztessünk egyedi bútoráról', en: 'Discuss your bespoke furniture' })}</a></p>
-</div></section>`;
+</section>`;
 }
 
 function projectsIndex() {
@@ -300,7 +298,6 @@ ${press()}
 <section class="section" style="padding-top:clamp(1.75rem,4vw,3rem)"><div class="wrap">
   <ul class="projects">${projects.map((p) => ProjectCard(p, { headingLevel: 2 })).join('')}</ul>
 </div></section>
-${furnitureSection()}
 ${roomGallery()}
 <section class="section section--alt" aria-labelledby="reszprojektek"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Részprojektek', en: 'Partial projects' }), title: t({ hu: 'Kisebb munkáink', en: 'Smaller jobs' }), id: 'reszprojektek', split: true, intro: t(subprojectsIntro) })}
@@ -562,11 +559,12 @@ export function allPages() {
 const rooms=[['konyha','Konyhák','Kitchens'],['furdo','Fürdőszobák','Bathrooms'],['nappali','Nappalik','Living rooms'],['haloszoba','Hálószobák','Bedrooms']];
 function roomGallery(){
  return `<section class="wrap uf-rooms" id="inspiracio"><h2>${t({hu:'Helyiségek három budapesti otthonból',en:'Rooms from three Budapest homes'})}</h2>
- <div class="uf-links">${rooms.map(([id,hu,en])=>`<a href="#${id}">${t({hu,en})}</a>`).join('')}</div>
+ <div class="uf-links">${rooms.map(([id,hu,en])=>`<a href="#${id}">${t({hu,en})}</a>`).join('')}<a href="#egyedi-butorok">${t(furnitureTitle)}</a></div>
  ${rooms.map(([id,hu,en])=>`<section id="${id}"><h3>${t({hu,en})}</h3><div class="uf-cards">${projects.map(p=>{
  const pic=p.gallery.find(g=>g.image.split('/').pop().startsWith(id));
  return `<a href="${href('project:'+p.slug)}#galeria">${Picture(pic.image,{alt:t(pic.alt),sizes:'(max-width:720px) 90vw, 33vw'})}<strong>${t(p.title)} ↗</strong><p>${esc(t(pic.alt))}</p></a>`;
  }).join('')}</div></section>`).join('')}
+ ${furnitureSection()}
  <div class="uf-links"><a href="${href('interior')}">${t({hu:'Lakberendezési tervek és árak',en:'Interior design plans and fees'})} →</a></div></section>`;
 }
 function district(p){
