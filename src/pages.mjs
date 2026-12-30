@@ -385,24 +385,18 @@ ${PageHead({
       hu: 'A saját lakásprojektjeink tapasztalatára épül a befektetői együttműködésünk is. A befektető finanszírozza a vásárlást és a felújítást, mi intézzük a lakáskeresést, a kivitelezést és az eladást.',
       en: 'Our investor partnership builds on our own apartment projects. The investor funds the purchase and renovation; we handle the property search, construction and sale.',
     })} <a href="${href('investors')}">${t({ hu: 'A befektetői együttműködés részletei', en: 'How the investor partnership works' })}</a></p>
-    <h2>${t({ hu: 'Mitől lesz jó egy szolgáltatás?', en: 'What makes a service good?' })}</h2>
-    <p>${t({
-      hu: 'Attól, hogy minőségi? Hogy gyors? Hogy jó áron van?',
-      en: 'Is it the quality? How quickly it is delivered? The price?',
-    })}</p>
-    <p>${t({
-      hu: 'Az árat, a határidőt és a referenciákat könnyű összehasonlítani. A piacon talál nálunk régebb óta dolgozó, olcsóbb vagy gyorsabb csapatot is. Azt már nehezebb előre látni, ki mennyire lelkiismeretesen áll majd a munkához. Ki szán időt arra is, hogy megnézze, van-e jobb megoldás az első jónál.',
-      en: 'Prices, timelines and past work are easy to compare. You can find teams that have been around longer, charge less or work faster. What is harder to judge in advance is the care someone will bring to the work. Who will take the time to see whether there is a better solution after finding the first good one?',
-    })}</p>
-    <p><strong>${t({ hu: 'Mi erre is időt szánunk.', en: 'We make time for that.' })}</strong> ${t({
-      hu: 'Egyszerre kevés projektet vállalunk, és azokba minden energiánkat, ötletünket és lelkesedésünket beletesszük.',
-      en: 'We take on a few projects at a time and put all our energy, ideas and enthusiasm into them.',
-    })}</p>
-    <p>${t({
-      hu: 'Odafigyelünk. Kommunikálunk. Gondolkodunk. Ha kell, még egyszer kimegyünk a helyszínre, csinálunk még egy 3D látványtervet, és hétvégén is egyeztetünk.',
-      en: 'We pay attention. We stay in touch. We think things through. When needed, we go back to the site, make another 3D visualisation and discuss decisions over the weekend.',
-    })}</p>
-    <p>${t({ hu: 'Mert mi tényleg szeretjük ezt csinálni.', en: 'We genuinely love doing this.' })} <strong>${t({ hu: 'Nekünk ez hivatás.', en: 'For us, it is a calling.' })}</strong></p>
+    <h2>${t({ hu: 'Mitől lesz jó egy szolgáltatás?', en: 'What makes a service good?' })}</h2>${lang === 'hu' ? `
+    <p>Attól, hogy az csinálja aki 30 éve a piacon van? Hogy gyors? Hogy olcsó?</p>
+    <p>Nem mi vagyunk a legrégebben a szakmában, nem mi vagyunk a legolcsóbbak, és összecsapni sem fogjuk a gyorsaság kedvéért.</p>
+    <p>Szerintünk az árat, a határidőt és a referenciákat könnyű összehasonlítani. Azt már sokkal nehezebb előre látni, ki mennyire lelkiismeretesen áll majd a munkához. Ki fog még egyszer visszamenni a helyszínre, mert valamit érdemes újra átgondolni? Ki szán időt arra, hogy megkeresse a jobb megoldást?</p>
+    <p>Ezek vagyunk mi. Számunkra a legfontosabb, hogy kiemelkedő szolgáltatást adjunk az első perctől az utolsóig, amiben a kommunikáció, az odaadás, lelkiismeretesség és a minőségi munka áll. Eddig is, és továbbra is leginkább ajánlások útján kapunk munkákat.</p>
+    <p>Egyszerre kevés projektet vállalunk, és azokba minden energiánkat, ötletünket és lelkesedésünket beletesszük. Odafigyelünk. Kommunikálunk. Ha kell, még egyszer kimegyünk a helyszínre, csinálunk még egy 3D látványtervet, és hétvégén is egyeztetünk.</p>
+    <p>Mert mi tényleg szeretjük ezt csinálni. <strong>Nekünk ez hivatás.</strong></p>` : `
+    <p>Is it the quality? How quickly it is delivered? The price?</p>
+    <p>Prices, timelines and past work are easy to compare. You can find teams that have been around longer, charge less or work faster. What is harder to judge in advance is the care someone will bring to the work. Who will take the time to see whether there is a better solution after finding the first good one?</p>
+    <p><strong>We make time for that.</strong> We take on a few projects at a time and put all our energy, ideas and enthusiasm into them.</p>
+    <p>We pay attention. We stay in touch. We think things through. When needed, we go back to the site, make another 3D visualisation and discuss decisions over the weekend.</p>
+    <p>We genuinely love doing this. <strong>For us, it is a calling.</strong></p>`}
     <p>${t({ hu: 'Az eddigi legnagyobb közös munkánk a Vámház körúti lakás, a', en: 'Our biggest project together so far is the Vámház körút apartment,' })} <a href="${href('project:vamhaz-korut')}">Project Olive</a>${t({
       hu: ' volt. Hónapokig kerestük a burkolatokat, a lámpákat, a kilincseket és a színeket — ugyanezzel a figyelemmel dolgozunk az ügyfeleink lakásain is.',
       en: '. We spent months searching for the tiles, the lamps, the door handles and the colours — and we bring the same attention to our clients’ homes.',
