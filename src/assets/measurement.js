@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   if (window.ufsMeasurement) return;
+  if (document.documentElement.dataset.lpPreview) { document.getElementById('consent')?.remove(); return; }
   var config = window.__ufsMeasurementConfig;
   var KEY = 'ufs-consent-v2', ATTR = 'ufs-attribution-v1', TTL = 180 * 86400000;
   var state = { analytics: false, marketing: false }, loaded = {}, closed = false;
@@ -34,6 +35,7 @@
   }
   function removeAttribution() {
     attribution = null;
+    try { sessionStorage.removeItem('ufs-lp-length-v1'); sessionStorage.removeItem('ufs-lp-origin'); } catch (_) {}
     try { sessionStorage.removeItem(ATTR); } catch (_) {}
   }
   function clearCookies() {
@@ -216,6 +218,22 @@
           if (config.linkedin && config.linkedinLead) window.lintrk('track', { conversion_id: Number(config.linkedinLead) });
           if (config.tiktok) window.ttq.track('SubmitForm');
         } else if (state.marketing && /^contact_/.test(name) && config.meta) window.fbq('track', 'Contact');
+      }
+      if (state.analytics && config.gtm && window.ufsLanding) {
+        try { window.ufsLanding(name,data); } catch (_) { /* Keep primary measurement independent. */ }
+      }
+      // A quote after the embedded calculator is completed on the contact page.
+      if (state.analytics && config.gtm && path === '/kapcsolat/' && document.getElementById('quote-context') && name === 'generate_lead') {
+        try {
+          var lp = JSON.parse(sessionStorage.getItem('ufs-lp-origin'));
+          if (lp && lp.quote && !lp.converted && lp.at <= Date.now() && Date.now()-lp.at < 1800000 &&
+              /^(?:G01|G12|F09)-(?:A|B|NA)$/.test(lp.group) && /^(short|long)$/.test(lp.length)) {
+            lp.converted = true;
+            sessionStorage.setItem('ufs-lp-origin', JSON.stringify(lp));
+            window.gtag('event','lp_'+lp.length+'_lead',{send_to:'G-11M7MVNNC8',content_group:lp.group,
+              lp_length:lp.length,lp_test:'hierarchy_v1',page_location:location.origin+path,page_referrer:data.page_referrer});
+          }
+        } catch (_) {}
       }
       return true;
     } catch (_) { return false; } // Measuring must never break the website.

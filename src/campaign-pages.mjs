@@ -1,11 +1,11 @@
-import { ProjectCosts } from './project-costs.mjs';
+import { landing } from './landing-sections.mjs';
+export const quickCalculator = '<section id="ufquick" data-endpoint="https://script.google.com/macros/s/AKfycbxmcDnuzKoEGyiYmCoV6bJ_Rwmcbj2emNMmRIcvzF0UX4YXhJR2Ps6WFatNu65OQB0/exec"></section>';
 import {Picture, esc} from './components.mjs';
 import {site} from './data/site.mjs';
 import { additionalCampaigns } from './ad-landings.mjs';
 
 const boards = '/ajanlat/otthon-7k4m2q9/assets/moodboards/';
 const panorama = 'https://www.coohom.com/pub/tool/panorama/viewer?obsPicId=3FOHYWKBDFT5&amp;utm_source=pano_share&amp;uri=%2Fpub%2Ftool%2Fbim%2Fcloud%3Fdesignid%3D3FO36WJ0IEP3%26redirecturl%3D%2Fpub%2Fsaas%2Fworkbench%26em%3D0%26locale%3Den_US&amp;utm_content=3FOHYWKBDFT5&amp;utm_medium=linkcopy';
-const section = (heading, text) => `<section class="campaign-point"><h3>${heading}</h3><p>${text}</p></section>`;
 const configs = [
   {
     id:'F08', path:'/elado-lakas-atnezes/',
@@ -125,8 +125,8 @@ function campaignTeam(cta) {
     })}</figure>
     <div>
       <h2 id="campaign-team-title">Nekünk ez hivatás</h2>
-      <p>Sugi és Martin vagyunk, az Urban Flip Studio alapítói. Sugi a tereket és a berendezést tervezi, Martin a műszaki egyeztetést és a kivitelezést fogja össze. Ön közvetlenül velünk beszéli át a kérdéseket az első találkozótól az átadásig.</p>
-      <div class="campaign-team__links"><a class="btn btn--solid" href="#erdeklodes">${cta}</a><a class="link-arrow" href="/rolunk/">Bővebben rólunk</a></div>
+      <p>Sugi és Martin vagyunk, az Urban Flip Studio alapítói. Sugi a tereket és a berendezést tervezi, Martin a műszaki egyeztetést és a kivitelezést fogja össze. </p><p class="lp-more">Egyszerre kevés projektet vállalunk. Ha kell, még egyszer kimegyünk a helyszínre, csinálunk még egy 3D látványtervet, és hétvégén is egyeztetünk.</p>
+      <div class="campaign-team__links"><a class="btn btn--solid" data-cta="team" href="#erdeklodes">${cta}</a><a class="link-arrow" href="/rolunk/">Bővebben rólunk</a></div>
     </div>
   </section>`;
 }
@@ -137,16 +137,10 @@ function renderCampaign(config) {
     title:config.title+' | Urban Flip Studio', description:config.description,
     ogImagePath:config.ogImagePath,
     body:`<main class="campaign wrap" id="tartalom" tabindex="-1">
-      <section class="campaign-hero"><div>
-        <h1>${config.title}</h1><p class="campaign-lead">${config.description}</p>
-        <a class="btn btn--solid" href="${config.heroLink||'#erdeklodes'}">${config.heroCta||config.cta} →</a>
-      </div><figure>${config.hero}<figcaption>${config.caption}</figcaption></figure></section>
-      <section class="campaign-method"><h2>${config.method}</h2><div class="campaign-points">${config.points.map(point=>section(...point)).join('')}</div></section>
-      ${config.evidence}${config.projectCosts ? `\n      ${ProjectCosts(config.projectCosts, {showCalculator: ['G12','F09'].includes(config.id)})}` : ''}
-      ${campaignTeam(config.cta)}
+      ${landing(config,campaignTeam(config.cta),quickCalculator)}
       <section class="campaign-enquiry" id="erdeklodes"><div>
-        <h2>${config.formTitle}</h2><p>${config.formNote}</p>
-        <a href="${site.phoneHref}">${esc(site.phone)}</a>
+        <p class="lp-caption">Következő lépés</p><h2>${config.formTitle}</h2><p>${config.formNote}</p>
+        <p class="lp-after">Telefonon is szívesen egyeztetünk.</p><a href="${site.phoneHref}">${esc(site.phone)}</a>
       </div>
       <form class="form" id="contact-form" method="post" novalidate data-endpoint="${esc(site.formEndpoint)}" data-mailto="${esc(site.email)}">
         <input type="hidden" name="kampany" value="${esc(config.campaign)}" data-campaign-id="${config.id}">

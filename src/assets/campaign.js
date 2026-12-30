@@ -5,15 +5,111 @@
   if (!campaign) return;
   const id = campaign.dataset.campaignId.toLowerCase();
 
+  // Ad copy is determined solely by reviewed variants on the current route.
+  const query = new URLSearchParams(location.search);
+  const localMetaId = /^g(1[3-9]|2[01])$/.test(id) ? 'f' + (+id.slice(1)+2) : '';
+  const ad = query.get('utm_campaign') === 'ufs_'+localMetaId && localMetaId ? localMetaId : id;
+  const source = ad.startsWith('g') ? 'google' : 'meta';
+  const tagged = query.get('utm_source')===source && query.get('utm_campaign')==='ufs_'+ad;
+  const creative = tagged && ['a','b'].includes(query.get('utm_content')) ? query.get('utm_content') : '';
+  const title = document.getElementById('lp-title');
+  if (title && creative==='b') title.textContent=title.dataset.alt;
+  const sample = query.get('lp_preview');
+  const preview = ['short','long'].includes(sample);
+  const key = 'ufs-lp-length-v1';
+  const root = document.documentElement;
+  let length = preview ? sample : Math.random()<.5?'short':'long';
+  root.dataset.lp = length;
+  if (preview) root.dataset.lpPreview = 'true';
+  const logo=document.querySelector('.uf-bar img');
+  function fallback(){
+    if(!logo || logo.hidden)return;
+    const word=document.createElement('b');
+    word.className='lp-press-text';
+    word.textContent='Lakáskultúra';
+    logo.hidden=true; logo.after(word);
+  }
+  logo?.addEventListener('error',fallback);
+  if(logo?.complete && !logo.naturalWidth)fallback();
+  if(preview){
+    const note=document.createElement('div');
+    note.className='lp-preview';
+    note.textContent='Előnézet · '+(length==='short'?'Rövid':'Hosszú')+' változat. A mérés és az üzenetküldés szünetel.';
+    document.querySelector('.campaign-enquiry>div').prepend(note);
+    document.querySelector('#ufquick')?.setAttribute('data-demo','');
+
+    form.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();form.querySelector('.form__status').textContent='Előnézetben nem küldünk üzenetet.'},true);
+  }
+  const flags = new Set();
+  const group = tagged ? ad.toUpperCase()+'-'+(creative||'na').toUpperCase() : 'direct-'+id.toUpperCase();
+  // Called exclusively inside the consent controller, after analytics opt-in.
+  window.ufsLanding = (event,data) => {
+    if(preview) return;
+    if(event==='page_view'){
+      try {
+        const previous=JSON.parse(sessionStorage.getItem(key));
+        if(previous && previous.at<=Date.now() && Date.now()-previous.at<1800000 && ['long','short'].includes(previous.length))
+          root.dataset.lp=length=previous.length;
+        sessionStorage.setItem(key,JSON.stringify({length,at:Date.now()}));
+      } catch {}
+    }
+    const kind = ({
+      page_view:'view',generate_lead:'lead',form_error:'error',contact_phone_click:'call',
+      form_start:'start',cta_click:'cta'
+    })[event] || (event==='calculator_interaction' && ({
+      comparison:'compare',renovation_estimate_sent:'estimate',renovation_details_sent:'details',lp_calc:'calc'
+    })[data.calculator_id]);
+    if(!kind || flags.has(kind))return;
+    if(kind==='view'||kind==='lead'||kind==='details'){
+      try {sessionStorage.setItem('ufs-lp-origin', JSON.stringify({at:Date.now(),length,group,converted:kind==='lead'||flags.has('lead'),quote:kind==='details'||flags.has('details')}));} catch {}
+    }
+    if(event==='form_start' && data.form_id!=='contact')return;
+    if(event==='cta_click' && !['hero','team','header','bottom'].includes(data.cta_id))return;
+    flags.add(kind);
+    // Built-in Event name and Content group dimensions work without a custom GA4 definition.
+    window.gtag('event','lp_'+length+'_'+kind,{
+      send_to:'G-11M7MVNNC8',content_group:group,lp_length:length,lp_test:'hierarchy_v1',
+      page_location:location.origin+location.pathname,page_referrer:data.page_referrer||'',
+      page_title:document.title,lp_campaign:tagged?ad:'direct',lp_creative:creative||'na'
+    });
+  };
+  document.querySelectorAll('.ba__pair').forEach(pair=>{
+    let initial=50;
+    function compare(){
+      const value=Number(pair.querySelector('input')?.value);
+      if(Number.isFinite(value)&&value!==initial){
+        initial=value;
+        window.ufsMeasurement?.track('calculator_interaction',{calculator_id:'comparison'});
+      }
+    }
+    pair.addEventListener('pointerup',compare);
+    pair.addEventListener('input',compare);
+  });
+  const quick=document.getElementById('ufquick');
+  if(quick){
+    const calc=()=>window.ufsMeasurement?.track('calculator_interaction',{calculator_id:'lp_calc'});
+    quick.addEventListener('click',calc,{once:true});
+    quick.addEventListener('input',calc,{once:true});
+  }
+  form.addEventListener('reset',()=>{
+    const status=form.querySelector('.form__status');
+    if(!status.textContent.startsWith('Köszönjük'))return;
+    status.textContent='Köszönjük, megérkezett az üzenete. E-mailben keressük a következő lépéssel. Ha van alaprajza vagy fotója, a válaszához csatolhatja.';
+    status.tabIndex=-1;
+    requestAnimationFrame(()=>{status.focus({preventScroll:true});status.scrollIntoView({block:'nearest'})});
+  });
+
   // Only attach recognised test labels from a consented, current visit.
   form.addEventListener('formdata', ({formData}) => {
     try {
+      if(preview || !flags.has('view'))return;
       const session = JSON.parse(sessionStorage.getItem('ufs-attribution-v1'));
       const consent = JSON.parse(localStorage.getItem('ufs-consent-v2'));
       const revision = window.__ufsMeasurementConfig?.revision;
       if (!revision || !consent?.analytics || consent.revision !== revision || session?.revision !== revision) return;
       const age = Date.now() - session.at;
       if (!(age >= 0 && age < 1800000) || Date.now() - consent.at >= 180 * 86400000) return;
+      formData.set('landing_valtozat',length);
       // The three house pages share their forms with local Search campaigns.
       const localSearch = {
         f12: ['ufs_g13', 'ufs_g14'],

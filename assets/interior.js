@@ -105,5 +105,5 @@ if (typeof document !== 'undefined') {
   });
   area?.addEventListener('input',updateQuote);
   choice?.addEventListener('change',updateQuote);
-  document.querySelector('#contact-form')?.addEventListener('reset',()=>setTimeout(()=>update(number.value,false),0));
+  if (number) document.querySelector('#contact-form')?.addEventListener('reset',()=>setTimeout(()=>update(number.value,false),0));
 }

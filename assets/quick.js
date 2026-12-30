@@ -1,6 +1,6 @@
 import {projectMatch} from './project-match.js';
 import {estimateRenovation,largeRefreshThreshold,renovationOptions} from './renovation-prices.js?v=123f482d';
-import {priceBreakdown,packageNames,visualisationRate} from './interior.js';
+import {priceBreakdown,packageNames,visualisationRate} from './interior.js?v=6cf3e9b1';
 (()=>{
 const root=document.querySelector('#ufquick');
 if(!root)return;
