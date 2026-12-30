@@ -434,17 +434,6 @@ ${PageHead({
   </div>
 </div></section>
 
-<section class="section section--alt" aria-labelledby="csapat-title"><div class="wrap">
-  <span class="eyebrow">${t({ hu: 'A csapat', en: 'The team' })}</span>
-  <h2 id="csapat-title" class="mb-md">${t({ hu: 'Állandó szakemberekkel dolgozunk', en: 'A team we work with regularly' })}</h2>
-  <figure class="media media--169 team-photo">${Picture('site/csapat', { alt: { hu: 'A csapat egy kerti munkaterületen: alapot ásnak és mérnek ki', en: 'The team on a garden site: digging and setting out a foundation' }, sizes: '(min-width: 1280px) 1180px, 100vw' })}</figure>
-  <p class="caption">${t({ hu: 'Ugyanazzal a csapattal dolgozunk több felújításon is.', en: 'We work with the same team across our renovation projects.' })}</p>
-  ${MidCta({
-    text: t({ hu: 'Megismerne minket személyesen? Egy első egyeztetés nem kötelez semmire.', en: 'Would you like to meet us in person? A first conversation commits you to nothing.' }),
-    label: t({ hu: 'Időpontot kérek', en: 'Ask for an appointment' }), phone: true,
-  })}
-</div></section>
-
 <section class="section" aria-labelledby="miert-title"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Alapelvek', en: 'Principles' }), title: t({ hu: 'Amit tőlünk várhat', en: 'What you can expect from us' }), id: 'miert-title' })}
   ${whyList()}
