@@ -20,9 +20,18 @@
         f13: ['ufs_g15', 'ufs_g16', 'ufs_g17'],
         f14: ['ufs_g18', 'ufs_g19', 'ufs_g20', 'ufs_g21']
       }[id]?.includes(session.utm_campaign);
-      const source = localSearch || id.startsWith('g') ? 'google' : 'meta';
-      if (session.utm_source !== source || (!localSearch && session.utm_campaign !== 'ufs_' + id)) return;
+      // Each local page has one Search code and one corresponding Meta code.
+      const metaId = {
+        g13:'f15', g14:'f16', g15:'f17', g16:'f18', g17:'f19',
+        g18:'f20', g19:'f21', g20:'f22', g21:'f23'
+      }[id];
+      const localMeta = metaId && session.utm_campaign === 'ufs_' + metaId;
+      const source = localMeta ? 'meta' : (localSearch || id.startsWith('g') ? 'google' : 'meta');
+      if (session.utm_source !== source || (!localSearch && !localMeta && session.utm_campaign !== 'ufs_' + id)) return;
       if (!['a','b'].includes(session.utm_content)) return;
+      if (localMeta) {
+        formData.set('kampany', campaign.value.replace(/^G\d+/, metaId.toUpperCase()));
+      }
       formData.set('utm_source', source);
       formData.set('utm_campaign', session.utm_campaign);
       formData.set('utm_medium', source === 'google' ? 'cpc' : 'paid_social');
