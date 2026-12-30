@@ -40,7 +40,21 @@ const money = (value) => {
   const [low, high] = value;
   return `${localized(low)}${high === low ? '' : `–${localized(high)}`} ${t({ hu: 'millió Ft', en: 'million HUF' })}`;
 };
-const title = { hu: 'Mit jelent ez a költségvetésben?', en: 'What does this mean for the budget?' };
+const title = { hu: 'Megvalósult projektköltségek', en: 'Completed project costs' };
+const detailUrl = project => (project.parts ? href('project:' + project.key) : href('interior')) + '#projekt-koltseg';
+
+export function ProjectCostOverview() {
+  return `<aside class="project-costs-overview" aria-labelledby="project-costs-overview-title">
+    <h3 id="project-costs-overview-title">${t({ hu: 'Három költségpélda', en: 'Three budget examples' })}</h3>
+    <ul>${projects.map(project => `<li><a href="${detailUrl(project)}"><span>${project.name}</span><strong>${money(project.total)}</strong><small>${project.parts ? t({ hu: 'Bruttó irányár', en: 'Gross estimate' }) : t({ hu: 'Bruttó ajánlat', en: 'Gross quote' })}</small></a></li>`).join('')}</ul>
+  </aside>`;
+}
+
+export function ProjectCostJump(key) {
+  const project = projects.find(item => item.key === key);
+  if (!project) return '';
+  return `\n  <a class="link-arrow mt-md" href="#projekt-koltseg">${t({ hu: 'A felújítás költségei', en: 'Renovation costs' })}</a>`;
+}
 
 function costCard(project, linked) {
   const values = project.parts ?? project.offerParts;
@@ -54,8 +68,8 @@ function costCard(project, linked) {
     <p class="project-costs__amount"><span>${type}</span><strong>${money(project.total)}</strong></p>${project.worksOnly ? `
     <p class="project-costs__scope">${t({ hu: 'Kivitelezés és anyagok, berendezés nélkül', en: 'Construction and materials, excluding furnishing' })} · <strong>${money(project.worksOnly)}</strong></p>` : ''}
     <details${linked ? '' : ' open'}><summary>${t({ hu: 'Költségbontás', en: 'Cost breakdown' })}</summary>
-    <dl>${labels.map((label, index) => values[index] ? `<div><dt>${t(label)}</dt><dd>${money(values[index])}</dd></div>` : '').join('')}</dl></details>${linked && project.parts ? `
-    <a class="link-arrow" href="${href('project:' + project.key)}#projekt-koltseg">${t({ hu: 'A projekt részletei', en: 'Project details' })}</a>` : ''}
+    <dl>${labels.map((label, index) => values[index] ? `<div><dt>${t(label)}</dt><dd>${money(values[index])}</dd></div>` : '').join('')}</dl></details>${linked ? `
+    <a class="link-arrow" href="${detailUrl(project)}">${project.parts ? t({ hu: 'A projekt részletei', en: 'Project details' }) : t({ hu: 'A lakás tervei és ajánlata', en: 'Apartment design and quote' })}</a>` : ''}
   </article>`;
 }
 
@@ -66,13 +80,24 @@ export function ProjectCosts(key) {
     hu: 'A megvalósult munkák irányárait a projektelszámolásokból vezettük le. A kerekített bruttó összegek a lakáson végzett munkákra és a berendezésre vonatkoznak. A Pecz Samu utcánál a teljes tételes ajánlat bruttó összege szerepel.',
     en: 'Estimates for completed projects are based on their cost records. Rounded gross figures cover renovation and furnishing. The Pecz Samu example shows the gross total of the itemised quote.',
   });
-  const selectedIntro = t({
+  const selectedIntro = selected?.parts ? t({
     hu: 'Kerekített bruttó irányár a megvalósult felújítás és berendezés alapján. Az Ön lakására helyszíni felmérés után adunk tételes ajánlatot.',
     en: 'Rounded gross estimate based on this completed renovation and furnishing. We prepare an itemised quote for your apartment after a site survey.',
+  }) : t({
+    hu: 'A Pecz Samu utcai lakásfrissítés, két fürdőszoba felújítása és a berendezés tételes ajánlata.',
+    en: 'The itemised quote for the Pecz Samu apartment refresh, two bathroom renovations and furnishing.',
   });
+  const selectedTitle = selected?.parts
+    ? t({ hu: 'A felújítás költségei', en: 'Renovation costs' })
+    : t({ hu: 'A Pecz Samu utcai ajánlat', en: 'The Pecz Samu utca quote' });
+  const designQuote = selected && !selected.parts;
+  const calculator = designQuote ? href('interior') + '#kalkulator'
+    : lang === 'hu' ? '/lakasfelujitas-budapest/kalkulator/' : href('renovation') + '#kalkulator';
+  const calculatorLabel = designQuote ? t({ hu: 'Lakberendezési árak és kalkulátor', en: 'Interior design prices and calculator' })
+    : t({ hu: 'Kiszámolom a saját lakásomra', en: 'Calculate for my apartment' });
   return `<section class="section section--alt project-costs" id="projekt-koltseg" aria-labelledby="projekt-koltseg-title"><div class="wrap">
-    ${SectionHeading({ title: t(title), id: 'projekt-koltseg-title', intro: selected ? selectedIntro : intro, split: true })}
+    ${SectionHeading({ title: selected ? selectedTitle : t(title), id: 'projekt-koltseg-title', intro: selected ? selectedIntro : intro, split: true })}
     <div class="project-costs__grid${selected ? ' project-costs__grid--single' : ''}">${(selected ? [selected] : projects).map(project => costCard(project, !selected)).join('')}</div>
-    <p class="mt-lg"><a class="link-arrow" href="${lang === 'hu' ? '/lakasfelujitas-budapest/kalkulator/' : href('renovation') + '#kalkulator'}">${t({ hu: 'Kiszámolom a saját lakásomra', en: 'Calculate for my apartment' })}</a></p>
+    <p class="mt-lg"><a class="link-arrow" href="${calculator}">${calculatorLabel}</a></p>
   </div></section>`;
 }

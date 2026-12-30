@@ -1,4 +1,4 @@
-import { ProjectCosts } from './project-costs.mjs';
+import { ProjectCosts, ProjectCostJump, ProjectCostOverview } from './project-costs.mjs';
 import {directory,relatedWork,specialtyPages,guidePages,guideLinks,press} from './guides.mjs';
 import { interiorPage } from './interior-page.mjs';
 import { legalPages } from './legal-pages.mjs';
@@ -150,6 +150,7 @@ ${lang === 'hu' ? `    ${studioStatement(true, `
 
 <section class="section" aria-labelledby="proj-title"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Projektek', en: 'Projects' }), title: t({ hu: 'Válogatott munkáink', en: 'Selected work' }), id: 'proj-title' })}
+  ${ProjectCostOverview()}
   <ul class="projects">${projects.map((p) => ProjectCard(p)).join('')}</ul>
   ${MidCta({
     text: t({ hu: 'Tetszik, amit lát? Meséljen a saját lakásáról — megnézzük, mit lehet belőle kihozni.', en: 'Like what you see? Tell us about your own apartment — we’ll look at what it could become.' }),
@@ -300,8 +301,8 @@ ${press()}
   <p class="mb-md"><a class="link-arrow" href="#projekt-koltseg">${t({ hu: 'Megnézem a projektköltségeket', en: 'See project costs' })}</a></p>
   <ul class="projects">${projects.map((p) => ProjectCard(p, { headingLevel: 2 })).join('')}</ul>
 </div></section>
-${roomGallery()}
 ${ProjectCosts()}
+${roomGallery()}
 <section class="section section--alt" aria-labelledby="reszprojektek"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Részprojektek', en: 'Partial projects' }), title: t({ hu: 'Kisebb munkáink', en: 'Smaller jobs' }), id: 'reszprojektek', split: true, intro: t(subprojectsIntro) })}
   <ul class="subprojects">${subprojects.map(SubprojectCard).join('')}</ul>
@@ -334,7 +335,7 @@ function projectPage(p, i) {
   <span class="eyebrow">${esc(t(p.location))} · ${district(p)}</span>
   <h1>${esc(title)}${p.subtitle ? ` <span style="font-style:italic;color:var(--olive)">– ${esc(p.subtitle)}</span>` : ''}</h1>
   <p class="lead">${esc(summary)}</p>
-  ${Tags(p.tags, 'tags mt-md')}
+  ${Tags(p.tags, 'tags mt-md')}${ProjectCostJump(p.slug)}
 </div></header>
 ${p.slug==='vamhaz-korut'?press():''}
 <div class="phero">${Picture(p.hero, { alt: p.heroAlt, eager: true, sizes: '100vw' })}</div>

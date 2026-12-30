@@ -70,7 +70,7 @@ function primaryNavigation(path) {
   const prices = dropdown('Árak', [
     ['Felújítás', '/lakasfelujitas-budapest/kalkulator/'],
     ['Lakberendezés', href('interior')+'#kalkulator'],
-    ['Projektköltségek', href('projects')+'#projekt-koltseg']
+    ['Megvalósult projektköltségek', href('projects')+'#projekt-koltseg']
   ]);
   const mainLinks = ['projects','about','contact'].map(key =>
     navLink(site.nav.find(item => item.key === key), path)

@@ -1,3 +1,4 @@
+import { ProjectCosts } from './project-costs.mjs';
 import {Picture, esc} from './components.mjs';
 import {site} from './data/site.mjs';
 
@@ -43,6 +44,7 @@ const configs = [
     ],
     evidence:`<section class="campaign-evidence" aria-labelledby="campaign-ref"><div><h2 id="campaign-ref">Pecz Samu</h2><p>A nappali és a fürdő hangulattábláján egyeztettük a színeket és anyagokat. A nappali 360°-os terve megmutatja a bútorok elrendezését és a tér arányait a megvalósítás előtt.</p><a href="${panorama}" target="_blank" rel="noopener">Bejárom a tervezett nappalit 360°-ban ↗</a></div>
       <div class="campaign-pair campaign-pair--boards"><figure><img src="${boards}etkezo.jpeg" alt="Pecz Samu étkező hangulattábla" loading="lazy"><figcaption>Étkező · hangulattábla</figcaption></figure><figure><img src="${boards}furdoszoba.jpeg" alt="Pecz Samu fürdőszoba hangulattábla" loading="lazy"><figcaption>Fürdő · hangulattábla</figcaption></figure></div></section>`,
+    projectCosts: 'pecz-samu',
     formTitle:'Melyik helyiséggel kezdjünk?',
     formNote:'Egy helyiséggel is lehet kezdeni. Az első egyeztetéshez elég a kerület és egy rövid leírás arról, mi az, amin változtatna.',
     fields:`<div class="field"><label for="campaign-location">Kerület vagy városrész</label><input id="campaign-location" name="helyszin" type="text" maxlength="100" required></div>
@@ -124,7 +126,7 @@ function renderCampaign(config) {
         <a class="btn btn--solid" href="${config.heroLink||'#erdeklodes'}">${config.heroCta||config.cta} →</a>
       </div><figure>${config.hero}<figcaption>${config.caption}</figcaption></figure></section>
       <section class="campaign-method"><h2>${config.method}</h2><div class="campaign-points">${config.points.map(point=>section(...point)).join('')}</div></section>
-      ${config.evidence}
+      ${config.evidence}${config.projectCosts ? `\n      ${ProjectCosts(config.projectCosts)}` : ''}
       <section class="campaign-enquiry" id="erdeklodes"><div>
         <h2>${config.formTitle}</h2><p>${config.formNote}</p>
         <a href="${site.phoneHref}">${esc(site.phone)}</a>
