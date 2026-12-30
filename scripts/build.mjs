@@ -56,10 +56,15 @@ const assetSrc = {
   // ezért külön fájl; JS nélkül a <noscript> meta-refresh visz tovább (query nélkül).
   'redirect.js': `location.replace('/projektek/vamhaz-korut/' + location.search + location.hash);\n`,
 };
+const assetVersion = content => createHash('sha1').update(content).digest('hex').slice(0, 8);
+assetSrc['quick.js'] = assetSrc['quick.js'].replace(
+  './renovation-prices.js',
+  './renovation-prices.js?v=' + assetVersion(assetSrc['renovation-prices.js']),
+);
 mkdirSync(join(ROOT, 'assets', 'fonts'), { recursive: true });
 for (const [f, content] of Object.entries(assetSrc)) {
   writeFileSync(join(ROOT, 'assets', f), content);
-  assets[f] = `/assets/${f}?v=${createHash('sha1').update(content).digest('hex').slice(0, 8)}`;
+  assets[f] = `/assets/${f}?v=${assetVersion(content)}`;
 }
 for (const f of readdirSync(join(ROOT, 'src', 'assets', 'fonts'))) copyFileSync(join(ROOT, 'src', 'assets', 'fonts', f), join(ROOT, 'assets', 'fonts', f));
 const PRELOAD_FONTS = ['fraunces-normal-400-latin.woff2', 'fraunces-normal-400-latin-ext.woff2', 'inter-latin.woff2'];

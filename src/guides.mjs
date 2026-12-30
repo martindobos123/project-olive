@@ -1,4 +1,4 @@
-import {renovationOptions} from './assets/renovation-prices.mjs';
+import {largeRefreshThreshold,renovationOptions} from './assets/renovation-prices.mjs';
 import {guides} from './data/guides.mjs';
 import {lang,href} from './i18n.mjs';
 import {site} from './data/site.mjs';
@@ -125,7 +125,7 @@ function report(){
  <p>${tx('Budapest. A táblázat a stúdió saját bruttó tervezési irányárait mutatja millió forintban, anyaggal és munkadíjjal. A számításhoz az alapterületet szorozzuk a csomag alsó és felső négyzetméterárával.','Budapest. These are our indicative gross budgets in millions of forints, including materials and labour. Multiply the floor area by each end of the selected rate range.')}<br>${tx('Alap','Standard')} · ${rateLabel(0)}<br>${tx('Prémium','Premium')} · ${rateLabel(1)}</p>
  <h3>${tx('Lakásfrissítés és részleges felújítás','Refresh and partial renovation')}</h3>
  ${table([tx('Munka','Scope'),tx('Bruttó irányár','Indicative gross price')],renovationOptions.slice(0,2).flat().map(o=>[lang==='hu'?o.label:o.en,o.price.map(n=>n.toLocaleString(lang==='hu'?'hu-HU':'en-GB')).join('–')+' Ft'+(o.unit==='area'?'/m²':'')]))}
- <p>${tx('Az egyszerű frissítés festéssel, kisebb faljavítással és egyszerű padlócserével számol. Az átfogó frissítéshez teljes felület-előkészítés, új burkolatok és beltéri ajtók is tartoznak. A fürdő és a konyha ára átlagos méretű helyiségekre vonatkozik. A fürdő áthelyezése, a konyhabútor és a gépek külön tétel.','A light refresh includes painting, minor wall repairs and basic flooring. An extensive refresh adds full surface preparation, new finishes and internal doors. Bathroom and kitchen estimates cover typical-sized rooms. Relocating the bathroom, kitchen cabinetry and appliances are priced separately.')}</p>
+ <p>${tx('Az egyszerű frissítés festéssel, kisebb faljavítással és egyszerű padlócserével számol. Az átfogó frissítéshez teljes felület-előkészítés, új burkolatok és beltéri ajtók is tartoznak. Átfogó frissítésnél a kalkulátor '+largeRefreshThreshold+' m² fölött fokozatosan alacsonyabb átlagos négyzetméterárat alkalmaz. A fürdő és a konyha ára átlagos méretű helyiségekre vonatkozik. A fürdő áthelyezése, a konyhabútor és a gépek külön tétel.','A light refresh includes painting, minor wall repairs and basic flooring. An extensive refresh adds full surface preparation, new finishes and internal doors. For extensive refreshes, the calculator gradually reduces the average rate above '+largeRefreshThreshold+' m². Bathroom and kitchen estimates cover typical-sized rooms. Relocating the bathroom, kitchen cabinetry and appliances are priced separately.')}</p>
  <h3>${tx('Teljes felújítás alapterület szerint','Full renovation by floor area')}</h3>
  ${priceTable()}<p><a download href="${csv}">${tx('Ártáblázat letöltése forintban (CSV)','Download costs in HUF (CSV)')}</a></p>
  <h2>${tx('Hogyan hasonlítsa össze a két csomagot?','What changes between packages?')}</h2>
