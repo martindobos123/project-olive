@@ -32,8 +32,8 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=9540e38d">
 <link rel="stylesheet" href="/assets/guide-actions.css?v=0fcb6549">
-<link rel="stylesheet" href="/assets/guide-payback.css?v=684dc5f6">
-<script src="/assets/guide-payback.js?v=62f45d61" defer></script>
+<link rel="stylesheet" href="/assets/guide-payback.css?v=4cacd32a">
+<script src="/assets/guide-payback.js?v=2cf2b83f" defer></script>
 <link rel="stylesheet" href="/assets/guides.css?v=409ba3a1">
 
 <script src="/assets/guide-measurement.js?v=938537e8" defer></script>
@@ -83,7 +83,7 @@
   </div>
 
 </figure>
-  <p><a href="/en/projects/balazs-bela-utca/">Project photos and details →</a></p></div><p class="guide-source">This Balázs Béla utca photo pair shows the combined changes from renovation and furnishing.</p><h2>For sale, a few key rooms can be enough</h2><p>Start with the living room, main bedroom and spaces whose purpose is hard to read from the plan. Reuse or rent pieces where it makes sense. The photos should make storage, circulation and room use clear. In the US National Association of REALTORS® 2025 survey, 83% of responding buyers’ agents said staging made it easier to picture the property as a future home. That US survey does not predict a sale-price uplift or time on market for Budapest.</p><p class="guide-source"><a href="https://www.nar.realtor/research-and-statistics/research-reports/profile-of-home-staging">NAR · 2025 US home staging survey →</a></p><h2>For letting, furnish for the tenant you want</h2><p>A bed, storage, dining table and work area matter to someone arriving with a few suitcases. A long-term tenant bringing their own furniture may prefer an empty or partly furnished flat. Compare like-for-like furnished and unfurnished listings nearby. Include procurement, delivery and future replacements before relying on higher rent to recover the budget.</p><form class="guide-payback" data-guide-payback data-messages="{&quot;incomplete&quot;:&quot;Enter a valid value in every field.&quot;,&quot;earlier&quot;:&quot;{days} days earlier&quot;,&quot;later&quot;:&quot;{days} days later&quot;,&quot;same&quot;:&quot;Same amount of time&quot;,&quot;months&quot;:&quot;About {months} months from the decision&quot;,&quot;noPayback&quot;:&quot;No payback at the rents entered&quot;,&quot;rentYear&quot;:&quot;Difference in first-year rental income¹&quot;,&quot;rentResult&quot;:&quot;Estimated payback¹&quot;,&quot;saleHolding&quot;:&quot;Holding costs saved¹&quot;,&quot;saleResult&quot;:&quot;Estimated additional proceeds¹&quot;}">
+  <p><a href="/en/projects/balazs-bela-utca/">Project photos and details →</a></p></div><p class="guide-source">This Balázs Béla utca photo pair shows the combined changes from renovation and furnishing.</p><h2>For sale, a few key rooms can be enough</h2><p>Start with the living room, main bedroom and spaces whose purpose is hard to read from the plan. Reuse or rent pieces where it makes sense. The photos should make storage, circulation and room use clear. In the US National Association of REALTORS® 2025 survey, 83% of responding buyers’ agents said staging made it easier to picture the property as a future home. That US survey does not predict a sale-price uplift or time on market for Budapest.</p><p class="guide-source"><a href="https://www.nar.realtor/research-and-statistics/research-reports/profile-of-home-staging">NAR · 2025 US home staging survey →</a></p><h2>For letting, furnish for the tenant you want</h2><p>A bed, storage, dining table and work area matter to someone arriving with a few suitcases. A long-term tenant bringing their own furniture may prefer an empty or partly furnished flat. Compare like-for-like furnished and unfurnished listings nearby. Include procurement, delivery and future replacements before relying on higher rent to recover the budget.</p><form class="guide-payback" data-guide-payback data-messages="{&quot;incomplete&quot;:&quot;Enter a valid value in every field.&quot;,&quot;earlier&quot;:&quot;{days} days earlier&quot;,&quot;dayCount&quot;:&quot;{days} days&quot;,&quot;same&quot;:&quot;Same amount of time&quot;,&quot;months&quot;:&quot;About {months} months from listing&quot;,&quot;noPayback&quot;:&quot;No payback at the rents entered&quot;,&quot;rentYear&quot;:&quot;Difference in first-year rental income¹&quot;,&quot;rentResult&quot;:&quot;Estimated payback¹&quot;,&quot;saleHolding&quot;:&quot;Holding costs saved¹&quot;,&quot;saleResult&quot;:&quot;Estimated additional proceeds¹&quot;}">
    <h3>When might the investment pay back?</h3>
    <div class="guide-payback__inputs guide-payback__inputs--setup">
      <label for="guide-mode">What are you planning to do?
@@ -102,26 +102,18 @@
      <label for="guide-saleAfter">After preparation (HUF)<input id="guide-saleAfter" name="saleAfter" type="number" min="0" step="1" value="64000000" required></label>
      <label for="guide-holding">Monthly holding costs (HUF)<input id="guide-holding" name="holding" type="number" min="0" step="1" value="50000" required></label>
    </fieldset>
-   <fieldset class="guide-payback__fields guide-payback__timing">
-     <legend>How long do you expect it to take?</legend>
-     <div class="guide-payback__inputs">
-       <label for="guide-daysAfter">From listing, after preparation (days)<input id="guide-daysAfter" name="daysAfter" type="number" min="0" step="1" value="30" required></label>
-       <label for="guide-daysBefore">From listing, in current condition (days)<input id="guide-daysBefore" name="daysBefore" type="number" min="0" step="1" value="75" required></label>
-       <label for="guide-workDays">Preparing the apartment (days)<input id="guide-workDays" name="workDays" type="number" min="0" step="1" value="7" required></label>
-     </div>
-     <div class="guide-payback__presets" role="group" aria-label="Example listing times in current condition">
-       <span>Listing time in current condition</span>
-       <button type="button" data-days-factor="2" aria-pressed="false">2×</button><button type="button" data-days-factor="2.5" aria-pressed="true">2.5×</button><button type="button" data-days-factor="3" aria-pressed="false">3×</button>
-     </div>
+   <fieldset class="guide-payback__fields">
+     <legend>Time from listing</legend>
+     <label for="guide-daysAfter">In renovated or prepared condition (days)<input id="guide-daysAfter" name="daysAfter" type="number" min="0" step="1" value="30" required></label>
+     <p class="guide-payback__note">For the same flat in its original condition, we use 2.5 times the number of days entered.</p>
    </fieldset>
    <dl class="guide-payback__results" aria-live="polite">
-     <div><dt>Difference in listing time</dt><dd><output name="listingTime"></output></dd></div>
-     <div><dt>Difference including preparation</dt><dd><output name="totalTime"></output></dd></div>
+     <div><dt>Listing time in original condition</dt><dd><output name="oldTime"></output></dd></div>
+     <div><dt>Time saved after preparation</dt><dd><output name="listingTime"></output></dd></div>
      <div><dt data-financial-label="secondary"></dt><dd><output name="secondary"></output></dd></div>
      <div><dt data-financial-label="primary"></dt><dd><output name="primary"></output></dd></div>
    </dl>
-   <p class="guide-payback__note">A 2–3× longer listing time is an optional scenario. Default values are illustrative.</p>
-   <p class="guide-payback__note">¹ Before tax and agent fees. Letting assumes continuous occupancy from the first tenant. Sale holding costs are prorated over the whole waiting period.</p>
+   <p class="guide-payback__note">¹ Before tax and agent fees. Letting assumes continuous occupancy from the first tenant. Sale holding costs are prorated over the listing period.</p>
  </form><section class="guide-actions" aria-label="Plan for your own flat"><h2>Plan for your own flat</h2><p>Estimate the design or furnishing service fee. Add the purchase price of furniture to your budget separately.</p>
    <div class="guide-actions__links"><a class="btn btn--solid" href="/en/interior-design/#kalkulator">Interior design calculator</a><a href="/en/sale-preparation/">Ask about preparing your flat for sale →</a><a href="/en/contact/">Prepare a flat for letting →</a></div></section>
  <div class="uf-links"><a href="/en/about/sugi/">Design · Sugi →</a><a href="/en/guides/renovated-apartment-sale-rental-payback/">Is it worth renovating a flat before selling or letting it? →</a><a href="/en/services/turnkey-renovation/">Turnkey apartment renovation in Budapest →</a><a href="/en/guides/">Guides →</a></div></div>

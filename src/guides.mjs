@@ -102,9 +102,9 @@ function paybackForm(furnishing) {
  const messages = {
    incomplete: tx('Adjon meg minden mezőben érvényes értéket.','Enter a valid value in every field.'),
    earlier: tx('{days} nappal hamarabb','{days} days earlier'),
-   later: tx('{days} nappal később','{days} days later'),
+   dayCount: tx('{days} nap','{days} days'),
    same: tx('Ugyanannyi idő','Same amount of time'),
-   months: tx('Kb. {months} hónap a döntéstől','About {months} months from the decision'),
+   months: tx('Kb. {months} hónap a hirdetés kezdetétől','About {months} months from listing'),
    noPayback: tx('A megadott díjak mellett nincs megtérülés','No payback at the rents entered'),
    rentYear: tx('Első évi bérleti bevétel különbsége¹','Difference in first-year rental income¹'),
    rentResult: tx('Becsült megtérülés¹','Estimated payback¹'),
@@ -131,26 +131,18 @@ function paybackForm(furnishing) {
      ${field('saleAfter',tx('Felkészítve (Ft)','After preparation (HUF)'),furnishing?64000000:67000000)}
      ${field('holding',tx('Havi fenntartási költség (Ft)','Monthly holding costs (HUF)'),50000)}
    </fieldset>
-   <fieldset class="guide-payback__fields guide-payback__timing">
-     <legend>${tx('Mennyi idővel számol?','How long do you expect it to take?')}</legend>
-     <div class="guide-payback__inputs">
-       ${field('daysAfter',tx('Hirdetéstől, felkészítve (nap)','From listing, after preparation (days)'),30)}
-       ${field('daysBefore',tx('Hirdetéstől, jelenlegi állapotban (nap)','From listing, in current condition (days)'),75)}
-       ${field('workDays',tx('A lakás felkészítéséhez (nap)','Preparing the apartment (days)'),furnishing?7:14)}
-     </div>
-     <div class="guide-payback__presets" role="group" aria-label="${tx('Példák a régi állapotban várható hirdetési időre','Example listing times in current condition')}">
-       <span>${tx('Régi állapotban a hirdetés ideje','Listing time in current condition')}</span>
-       ${[2,2.5,3].map(factor=>`<button type="button" data-days-factor="${factor}" aria-pressed="${factor===2.5}">${new Intl.NumberFormat(lang).format(factor)}×</button>`).join('')}
-     </div>
+   <fieldset class="guide-payback__fields">
+     <legend>${tx('Idő a hirdetés kezdetétől','Time from listing')}</legend>
+     ${field('daysAfter',tx('Felújított vagy felkészített állapotban (nap)','In renovated or prepared condition (days)'),30)}
+     <p class="guide-payback__note">${tx('Ugyanarra a lakásra régi állapotban a megadott idő 2,5-szeresével számolunk.', 'For the same flat in its original condition, we use 2.5 times the number of days entered.')}</p>
    </fieldset>
    <dl class="guide-payback__results" aria-live="polite">
-     <div><dt>${tx('Különbség a hirdetési időben','Difference in listing time')}</dt><dd><output name="listingTime"></output></dd></div>
-     <div><dt>${tx('Különbség a felkészítéssel együtt','Difference including preparation')}</dt><dd><output name="totalTime"></output></dd></div>
+     <div><dt>${tx('Hirdetési idő régi állapotban','Listing time in original condition')}</dt><dd><output name="oldTime"></output></dd></div>
+     <div><dt>${tx('Időnyereség felkészítve','Time saved after preparation')}</dt><dd><output name="listingTime"></output></dd></div>
      <div><dt data-financial-label="secondary"></dt><dd><output name="secondary"></output></dd></div>
      <div><dt data-financial-label="primary"></dt><dd><output name="primary"></output></dd></div>
    </dl>
-   <p class="guide-payback__note">${tx('A 2–3× hosszabb hirdetési idő választható forgatókönyv. Az alapértékek szemléltető példák.', 'A 2–3× longer listing time is an optional scenario. Default values are illustrative.')}</p>
-   <p class="guide-payback__note">${tx('¹ Adó és közvetítői díj nélkül. Kiadásnál az első bérlőtől folyamatos bérléssel számolunk. Eladásnál a havi fenntartási költséget arányosítjuk a teljes várakozásra.','¹ Before tax and agent fees. Letting assumes continuous occupancy from the first tenant. Sale holding costs are prorated over the whole waiting period.')}</p>
+   <p class="guide-payback__note">${tx('¹ Adó és közvetítői díj nélkül. Kiadásnál az első bérlőtől folyamatos bérléssel számolunk. Eladásnál a havi fenntartási költséget arányosítjuk a hirdetés idejére.','¹ Before tax and agent fees. Letting assumes continuous occupancy from the first tenant. Sale holding costs are prorated over the listing period.')}</p>
  </form>`;
 }
 
