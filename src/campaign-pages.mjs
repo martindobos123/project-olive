@@ -115,6 +115,20 @@ const followupCampaigns = [
   fields:`<div class="field"><label for="campaign-location">Kerület vagy városrész</label><input id="campaign-location" name="helyszin" type="text" required maxlength="100"></div><div class="field"><label for="campaign-detail">Miben segíthetünk?</label><textarea id="campaign-detail" name="leiras" rows="3" maxlength="1200" required></textarea></div>`
 }));
 
+function campaignTeam(cta) {
+  return `<section class="campaign-team" aria-labelledby="campaign-team-title">
+    <figure>${Picture('site/rolunk', {
+      alt:'Sugi és Martin, az Urban Flip Studio alapítói',
+      sizes:'(min-width: 760px) 25vw, 90vw',
+    })}</figure>
+    <div>
+      <h2 id="campaign-team-title">Nekünk ez hivatás</h2>
+      <p>Sugi és Martin vagyunk, az Urban Flip Studio alapítói. Sugi a tereket és a berendezést tervezi, Martin a műszaki egyeztetést és a kivitelezést fogja össze. Ön közvetlenül velünk beszéli át a kérdéseket az első találkozótól az átadásig.</p>
+      <div class="campaign-team__links"><a class="btn btn--solid" href="#erdeklodes">${cta}</a><a class="link-arrow" href="/rolunk/">Bővebben rólunk</a></div>
+    </div>
+  </section>`;
+}
+
 function renderCampaign(config) {
   return {
     path:config.path, landing:true, campaignAssets:true, noindex:true, jsonLd:[],
@@ -127,6 +141,7 @@ function renderCampaign(config) {
       </div><figure>${config.hero}<figcaption>${config.caption}</figcaption></figure></section>
       <section class="campaign-method"><h2>${config.method}</h2><div class="campaign-points">${config.points.map(point=>section(...point)).join('')}</div></section>
       ${config.evidence}${config.projectCosts ? `\n      ${ProjectCosts(config.projectCosts)}` : ''}
+      ${campaignTeam(config.cta)}
       <section class="campaign-enquiry" id="erdeklodes"><div>
         <h2>${config.formTitle}</h2><p>${config.formNote}</p>
         <a href="${site.phoneHref}">${esc(site.phone)}</a>
