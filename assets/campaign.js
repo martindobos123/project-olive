@@ -48,7 +48,7 @@
     details.hidden = !final;
     back.hidden = step === 0;
     next.hidden = final;
-    progress.textContent = (step + 1) + ' / ' + (steps.length + 1) + (final ? ' · Elérhetőség' : ' · Az Ön lakása');
+    progress.textContent = (step + 1) + ' / ' + (steps.length + 1) + (final ? ' · Elérhetőség' : steps[0].hasAttribute('data-house') ? ' · Az Ön háza' : ' · Az Ön lakása');
     if (focus) {
       const target = final ? details.querySelector('input:not([type=hidden])') : steps[step].querySelector('legend');
       target.focus({preventScroll:true});

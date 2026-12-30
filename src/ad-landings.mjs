@@ -1,3 +1,4 @@
+import houses from './house-campaigns.mjs';
 import { Picture, esc } from './components.mjs';
 
 const vam = 'vamhaz-korut';
@@ -147,7 +148,18 @@ const highlights = {
   }
 };
 
+const houseAreas = ['Mekkora a ház?', 'alapterulet', ['100 m² alatt', '100–149 m²', '150–199 m²', '200–300 m²', '300 m² felett']];
+const houseScope = ['Miben segíthetünk?', 'feladat', ['Lakberendezés', 'Részleges felújítás', 'Teljes felújítás és berendezés', 'Együtt gondoljuk át']];
+for (const h of houses) {
+  const [image,title,text] = h.ref;
+  highlights[h.id] = {
+    house:true, method:h.method, points:h.points, evidence:{image,title,text,href:'#erdeklodes'},
+    cta:h.cta, questions:[houseAreas,houseScope,timing],formTitle:'Meséljen a házról',
+    formNote:'Három rövid kérdés után adja meg a helyszínt és az e-mail-címét. A válaszai alapján egyeztetünk Önnel a következő lépésről.'
+  };
+}
 const landings = [
+  ...houses.map(h=>[h.id,h.slug,h.id,h.title,h.lead,h.photo.split('/')[0],h.photo.split('/').slice(1).join('/'),h.caption]),
   ['G02','teljes-felujitas-sajat-otthonra','home','Teljes lakásfelújítás lakberendezéssel','Budapesti otthonát az első alaprajztól az utolsó lámpáig együtt tervezzük meg. A kivitelezést és a berendezést is ránk bízhatja.',vam,'gallery/nappali-konyha','Nappali és konyha a Vámház körúton'],
   ['G03','teljes-felujitas-eladas-elott','resale','Megéri teljesen felújítani eladás előtt?','Nézzük meg, mekkora ráfordítást indokolhat a lakás állapota és a környék. A kivitelezést és a berendezést külön is átszámoljuk.',panel,'gallery/nappali-ablakok','Gőzmozdony utca · felújított nappali'],
   ['G04','home-staging-budapest','stage','Home staging eladás előtt','Budapesti lakását a meglévő bútorok, kisebb javítások, fények és textilek összehangolásával készítjük fel a fotózásra és a megtekintésekre.',balazs,'gallery/nappali-ablak','A Balázs Béla utcai lakás nappalija'],
@@ -171,10 +183,10 @@ const landings = [
 function questionFields(config) {
   const steps = config.questions.map(([title, name, options], index) => {
     const answers = options.map(option => `<label class="campaign-choice"><input type="radio" name="${name}" value="${esc(option)}" required><span>${esc(option)}</span></label>`).join('');
-    return `<fieldset class="campaign-step"><legend tabindex="-1">${index+1}. ${title}</legend><div class="campaign-options">${answers}</div></fieldset>`;
+    return `<fieldset class="campaign-step"${config.house?' data-house':''}><legend tabindex="-1">${index+1}. ${title}</legend><div class="campaign-options">${answers}</div></fieldset>`;
   });
   const url = config.listing ? `<div class="field"><label for="campaign-listing">Hirdetés linkje${config.requireListing ? '' : ' (nem kötelező)'}</label><input id="campaign-listing" type="url" name="hirdetes_link" placeholder="https://…" pattern="https://.+" ${config.requireListing ? 'required' : ''}></div>` : '';
-  return steps.join('') + url + `<div class="field"><label for="campaign-location">Kerület vagy városrész</label><input id="campaign-location" name="helyszin" type="text" required maxlength="100"></div>
+  return steps.join('') + url + `<div class="field"><label for="campaign-location">${config.house?'Kerület vagy település':'Kerület vagy városrész'}</label><input id="campaign-location" name="helyszin" type="text" required maxlength="100"></div>
     <div class="field"><label for="campaign-detail">Amit még fontosnak tart (nem kötelező)</label><textarea id="campaign-detail" name="leiras" rows="2" maxlength="1200"></textarea></div>`;
 }
 
@@ -195,7 +207,7 @@ export function additionalCampaigns() {
       hero:photo(image,caption,true), ogImagePath,
       fields:questionFields(config),
       evidence:`<section class="campaign-evidence" aria-labelledby="campaign-ref">
-        <div><h2 id="campaign-ref">${ref.title}</h2><p>${ref.text}</p><a class="link-arrow" href="${ref.href}">Megnézem a részleteket</a></div>
+        <div><h2 id="campaign-ref">${ref.title}</h2><p>${ref.text}</p><a class="link-arrow" href="${ref.href}">${config.house?'A saját házamról egyeztetnék':'Megnézem a részleteket'}</a></div>
         <figure>${photo(ref.image,ref.title)}</figure></section>`
     };
   });
