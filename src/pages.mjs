@@ -14,7 +14,7 @@ import { lang, t, href, anchors } from './i18n.mjs';
 import {
   esc, Picture, Hero, PageHead, SectionHeading, ServiceBlock, ProjectCard, ProjectFacts, BeforeAfterSlider,
   ProjectGallery, AccessibleLightbox, ProcessTimeline, ContactCTA, MidCta, resetMidCta, ContactForm, serviceBySlug, imgUrl, Breadcrumb, Tags,
-  PlanCarousel, SubprojectCard,
+  PlanCarousel, SubprojectCard, largest,
 } from './components.mjs';
 
 const projectBySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
@@ -233,6 +233,52 @@ ${closingCta()}
 }
 
 /* ===================== PROJEKTEK ===================== */
+function furnitureSection() {
+  const size = '(min-width: 760px) 25vw, 50vw';
+  const zoom = t({ hu: 'Nagyítás', en: 'Enlarge' });
+  const tile = (preview, full, caption) => `<figure>
+    <button class="furniture__image" type="button" aria-label="${zoom} · ${esc(caption)}" data-full="${full}" data-alt="${esc(caption)}">${preview}</button>
+    <figcaption class="caption">${esc(caption)}</figcaption>
+  </figure>`;
+  const photo = (image, alt) => tile(Picture(image, { alt, sizes: size }), largest(image), t(alt));
+  const plan = (name, width, height, alt) => {
+    const src = `/images/projects/pecz-samu/butorok/${name}.webp`;
+    const caption = t(alt);
+    return tile(`<img src="${src}" width="${width}" height="${height}" alt="${esc(caption)}" loading="lazy" decoding="async">`, src, caption);
+  };
+  return `<section class="section section--alt furniture" aria-labelledby="egyedi-butorok"><div class="wrap">
+  ${SectionHeading({
+    title: t({ hu: 'Egyedi bútorok', en: 'Bespoke furniture' }),
+    id: 'egyedi-butorok',
+    split: true,
+    intro: t({
+      hu: 'Konyhát, gardróbot és más beépített bútort is tervezünk méretre. Kivitelező partnereinkkel a gyártást és a beépítést is megszervezzük.',
+      en: 'We design made-to-measure kitchens, wardrobes and other fitted furniture. We also coordinate fabrication and installation with our specialist partners.',
+    }),
+  })}
+  <div class="furniture__projects">
+    <article>
+      <h3>Vámház körút</h3>
+      <p>${t({ hu: 'Fehér, beépített konyhabútor és fa mosdószekrény a kész lakásban.', en: 'White fitted kitchen cabinets and a wooden vanity in the finished apartment.' })}</p>
+      <div class="furniture__pair" data-gallery>
+        ${photo('vamhaz-korut/gallery/konyha', { hu: 'Beépített konyhabútor', en: 'Fitted kitchen cabinets' })}
+        ${photo('vamhaz-korut/gallery/furdo-mosdo', { hu: 'Dupla mosdó egyedi szekrénnyel', en: 'Double vanity with bespoke cabinetry' })}
+      </div>
+      <a class="link-arrow" href="${href('project:vamhaz-korut')}">${t({ hu: 'A Vámház körúti lakás', en: 'The Vámház körút apartment' })}</a>
+    </article>
+    <article>
+      <h3>Pecz Samu utca</h3>
+      <p>${t({ hu: 'A hálószobai tükrös gardrób előnézete és belső kiosztása a tervezési szakaszból.', en: 'The mirrored bedroom wardrobe and its internal layout during the design stage.' })}</p>
+      <div class="furniture__pair furniture__pair--plans" data-gallery>
+        ${plan('gardrob-vazlat', 1400, 626, { hu: 'A gardrób vázlata és belső kiosztása', en: 'Wardrobe sketch and internal layout' })}
+        ${plan('gardrob-komandor', 936, 1050, { hu: 'A Komandor gardróbterve', en: 'Wardrobe design by Komandor' })}
+      </div>
+    </article>
+  </div>
+  <p class="mt-lg"><a class="link-arrow" href="${href('contact')}">${t({ hu: 'Egyeztessünk egyedi bútoráról', en: 'Discuss your bespoke furniture' })}</a></p>
+</div></section>`;
+}
+
 function projectsIndex() {
   const crumbs = [crumb('home', HOME), crumb('projects', { hu: 'Projektek', en: 'Projects' })];
   return {
@@ -254,6 +300,7 @@ ${press()}
 <section class="section" style="padding-top:clamp(1.75rem,4vw,3rem)"><div class="wrap">
   <ul class="projects">${projects.map((p) => ProjectCard(p, { headingLevel: 2 })).join('')}</ul>
 </div></section>
+${furnitureSection()}
 ${roomGallery()}
 <section class="section section--alt" aria-labelledby="reszprojektek"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Részprojektek', en: 'Partial projects' }), title: t({ hu: 'Kisebb munkáink', en: 'Smaller jobs' }), id: 'reszprojektek', split: true, intro: t(subprojectsIntro) })}
@@ -264,6 +311,7 @@ ${roomGallery()}
   })}
 </div></section>
 ${closingCta()}
+${AccessibleLightbox()}
 </main>`,
   };
 }
