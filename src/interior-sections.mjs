@@ -12,16 +12,6 @@ export function InteriorIntro() {
   return `<section class="section section--tight section--alt"><div class="wrap"><h2>${t({hu:'A lakáshoz és az élethelyzetéhez igazítva.',en:'Designed for your apartment and your needs.'})}</h2><div class="id-intro-grid">${cases.map(([title,text])=>`<article><h3>${t(title)}</h3><p class="copy">${t(text)}</p></article>`).join('')}</div></div></section>`;
 }
 
-export function InteriorProcess() {
-  const steps = [
-    [{hu:'Megismerjük az elképzelését',en:'We understand your brief'}, {hu:'Átbeszéljük, kik használják a lakást, milyen stílust szeretne és mekkora kerettel tervez.',en:'We discuss who will use the apartment, your preferred style and your budget.'}],
-    [{hu:'Kialakítjuk az elrendezést',en:'We work out the layout'}, {hu:'A felmérésből berendezési alaprajz, anyag- és színkoncepció készül. A döntéseket együtt véglegesítjük.',en:'The survey informs the furniture layout, materials and colour concept. We finalise the decisions together.'}],
-    [{hu:'Megmutatjuk a részleteket',en:'We show you the details'}, {hu:'A választott csomag szerinti terveket és terméklistát adjuk át. Bekapcsolt 3D opcióval fotórealisztikus nézeteket és nappali panorámát is kap.',en:'We deliver the plans and product list included in your package. With 3D selected, you also receive photorealistic views and a living-room panorama.'}],
-    [{hu:'Segítünk a megvalósításban',en:'We help bring it together'}, {hu:'A Kulcsrakész berendezés csomagban a rendeléseket, a normál szállítást és az egyeztetett összeszerelést is intézzük. Igény szerint a teljes generálfelújítást is vállaljuk, külön kivitelezési ajánlattal.',en:'With Turnkey, we also organise ordering, standard delivery and the agreed assembly. Full renovation is available on request under a separate construction quote.'}],
-  ];
-  return `<section class="section" id="folyamat"><div class="wrap"><p class="eyebrow">${t({hu:'Közös munka',en:'Working together'})}</p><h2>${t({hu:'Az első beszélgetéstől a kész otthonig.',en:'From our first conversation to your finished home.'})}</h2><div class="id-process">${steps.map(([title,text])=>`<article><h3>${t(title)}</h3><p class="copy">${t(text)}</p></article>`).join('')}</div></div></section>`;
-}
-
 export function InteriorFAQ() {
   const entries = [
     [{hu:'A teljes felújítást is vállalják?',en:'Can you handle the full renovation too?'}, {hu:'Igen. A lakberendezés mellett a teljes generálfelújítást is ránk bízhatja, a bontástól és a szakipari munkáktól az átadásig. A kivitelezésre helyszíni felmérés után külön, tételes ajánlatot adunk. A lakberendezési kalkulátor összege a kivitelezési munkákat és anyagokat nem tartalmazza.',en:'Yes. Alongside interior design, we can undertake the full renovation from demolition and trade work to handover. We prepare a separate itemised construction quote after a site survey. Construction work and materials are not included in the interior-design calculator.'}],

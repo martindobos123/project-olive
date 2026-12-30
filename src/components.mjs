@@ -67,14 +67,15 @@ function primaryNavigation(path) {
     ['Értéknövelés', href('valueEnhancement')],
     ['Befektetőknek', href('investors')]
   ]);
-  const calculators = dropdown('Kalkulátorok', [
+  const prices = dropdown('Árak', [
     ['Felújítás', '/lakasfelujitas-budapest/kalkulator/'],
-    ['Lakberendezés', href('interior')+'#kalkulator']
+    ['Lakberendezés', href('interior')+'#kalkulator'],
+    ['Projektköltségek', href('projects')+'#projekt-koltseg']
   ]);
   const mainLinks = ['projects','about','contact'].map(key =>
     navLink(site.nav.find(item => item.key === key), path)
   );
-  return [services, mainLinks[0], calculators,
+  return [services, mainLinks[0], prices,
     navLink({key:'guides',label:{hu:'Tudástár'}}, path), ...mainLinks.slice(1)].join('');
 }
 

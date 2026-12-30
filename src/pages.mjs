@@ -1,3 +1,4 @@
+import { ProjectCosts } from './project-costs.mjs';
 import {directory,relatedWork,specialtyPages,guidePages,guideLinks,press} from './guides.mjs';
 import { interiorPage } from './interior-page.mjs';
 import { legalPages } from './legal-pages.mjs';
@@ -296,9 +297,11 @@ ${PageHead({
 })}
 ${press()}
 <section class="section" style="padding-top:clamp(1.75rem,4vw,3rem)"><div class="wrap">
+  <p class="mb-md"><a class="link-arrow" href="#projekt-koltseg">${t({ hu: 'Megnézem a projektköltségeket', en: 'See project costs' })}</a></p>
   <ul class="projects">${projects.map((p) => ProjectCard(p, { headingLevel: 2 })).join('')}</ul>
 </div></section>
 ${roomGallery()}
+${ProjectCosts()}
 <section class="section section--alt" aria-labelledby="reszprojektek"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Részprojektek', en: 'Partial projects' }), title: t({ hu: 'Kisebb munkáink', en: 'Smaller jobs' }), id: 'reszprojektek', split: true, intro: t(subprojectsIntro) })}
   <ul class="subprojects">${subprojects.map(SubprojectCard).join('')}</ul>
@@ -345,7 +348,7 @@ ${p.slug==='vamhaz-korut'?press():''}
   </div>
 </div></section>
 
-<section class="section section--alt" aria-labelledby="galeria"><div class="wrap">
+${p.slug === 'vamhaz-korut' || p.slug === 'gozmozdony-utca' ? `${ProjectCosts(p.slug)}\n\n` : ''}<section class="section section--alt" aria-labelledby="galeria"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Galéria', en: 'Gallery' }), title: t({ hu: 'A kész lakás', en: 'The finished apartment' }), id: 'galeria' })}
   ${ProjectGallery(p.gallery, { id: `g-${p.slug}` })}
 </div></section>
@@ -521,7 +524,24 @@ ${PageHead({
       <li><span>Instagram</span><a href="${site.instagram}" target="_blank" rel="noopener">@urbanflipstudio<span class="visually-hidden"> (${t({ hu: 'új lapon nyílik', en: 'opens in a new tab' })})</span></a></li>
     </ul>
     <p class="copy mt-md" style="font-size:var(--fs-small)">${t({ hu: 'Budapesti lakásokkal dolgozunk.', en: 'We work on apartments in Budapest.' })}</p>
+    <a class="link-arrow" href="#elso-egyeztetes">${t({ hu: 'Mi történik az első egyeztetésen?', en: 'What happens at the first consultation?' })}</a>
   </aside>
+</div></section>
+<section class="section section--alt" id="elso-egyeztetes" aria-labelledby="elso-egyeztetes-title"><div class="wrap split split--top">
+  <div>
+    <p class="eyebrow">${t({ hu: 'Pecz Samu utca', en: 'Pecz Samu utca' })}</p>
+    <h2 id="elso-egyeztetes-title">${t({ hu: 'Így indul a közös munka', en: 'How we get started' })}</h2>
+    <p class="copy">${t({ hu: 'A Pecz Samu utcai lakásnál az első találkozót a helyszínen tartottuk. Így együtt tudtuk végignézni, mi működik jól, és min szeretnének változtatni.', en: 'For the Pecz Samu apartment, we met on site first so we could walk through what already worked and what the clients wanted to change.' })}</p>
+  </div>
+  <div>
+    <h3>${t({ hu: 'Átbeszéljük, mit szeretne', en: 'We discuss what you want' })}</h3>
+    <p class="copy">${t({ hu: 'Végigjárjuk a lakást, és helyiségenként átbeszéljük az igényeit, azt is, hogy mi maradjon meg.', en: 'We walk through the apartment room by room and discuss what you need, including what you would like to keep.' })}</p>
+    <h3 class="mt-md">${t({ hu: 'A helyszínen felmérünk mindent', en: 'We take measurements on site' })}</h3>
+    <p class="copy">${t({ hu: 'Lemérjük az érintett tereket, fotókat és rövid videót készítünk, hogy a tervezésnél a részletekhez is vissza tudjunk nyúlni.', en: 'We measure the spaces and take photos and a short video so we can refer back to the details as we design.' })}</p>
+    <h3 class="mt-md">${t({ hu: 'Öntől elég az alaprajz és pár kép', en: 'A floor plan and a few images are enough' })}</h3>
+    <p class="copy">${t({ hu: 'A felmérés után csak a meglévő alaprajzot és néhány inspirációs képet kértünk. Pár Pinterest-kép vagy elmentett fotó is elég ahhoz, hogy lássuk, mi tetszik Önnek. Utána elkezdünk tervezni.', en: 'After the visit, we only asked for the existing floor plan and a few inspiration images. A handful of Pinterest pins or saved photos is enough to show us what you like. Then we start designing.' })}</p>
+    <a class="link-arrow" href="#contact-form">${t({ hu: 'Egyeztessünk a lakásáról', en: 'Discuss your apartment' })}</a>
+  </div>
 </div></section>
 </main>`,
   };

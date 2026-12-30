@@ -47,3 +47,28 @@
 @media(min-width:760px){
   .furniture__projects{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.project-costs{scroll-margin-top:6rem}
+.project-costs__grid{display:grid;gap:1.25rem}
+.project-costs__card{
+  display:grid;
+  align-content:start;
+  gap:.65rem;
+  background:var(--bg);
+  border:var(--border);
+  padding:clamp(1rem,2.4vw,1.65rem);
+  scroll-margin-top:6rem;
+}
+.project-costs__card h3{margin:0;font-size:clamp(1.3rem,2vw,1.65rem)}
+.project-costs__scope,.project-costs__amount{margin:0}
+.project-costs__scope,.project-costs__amount span{color:var(--ink-soft);font-size:.92rem}
+.project-costs__amount strong{display:block;color:var(--olive-deep);font:500 clamp(1.45rem,2.45vw,2.2rem)/1.15 var(--font-display)}
+.project-costs__card summary{cursor:pointer;padding:.6rem 0;border-top:var(--border)}
+.project-costs__card dl{margin:0 0 .65rem;font-size:.92rem}
+.project-costs__card dl div{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;padding:.45rem 0;border-bottom:var(--border)}
+.project-costs__card dd{margin:0;text-align:right;white-space:nowrap;font-weight:600}
+.project-costs__card .link-arrow{justify-self:start}
+@media(min-width:850px){
+  .project-costs__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .project-costs__grid--single{grid-template-columns:minmax(0,38rem)}
+}
