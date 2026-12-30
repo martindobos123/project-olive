@@ -25,17 +25,25 @@ const out = (rel, content) => {
 const assets = {};
 // Legacy loaders remain disabled: the common consent controller owns all measurement.
 if (process.env.OAI_PIXEL_ID || site.oaiPixelId || site.goatcounter || !/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(site.formEndpoint) || site.investorFormEndpoint) throw new Error('Legacy tracking and external forms need a separate consent/legal review.');
-const measurementPaths = LANGS.flatMap(l => { setLang(l); return allPages().map(p => p.path); });
+const measurementPages = LANGS.flatMap(l => { setLang(l); return allPages(); });
+const isPaybackGuide = page => page.body.includes('data-guide-payback');
+const measurementPaths = measurementPages.filter(page => !isPaybackGuide(page)).map(page => page.path);
+const extendedMeasurementPaths = measurementPages.map(page => page.path);
+const measurementCode = readFileSync(join(ROOT, 'src/assets/measurement.js'), 'utf8');
+const measurementAsset = paths => 'window.__ufsMeasurementConfig = ' + JSON.stringify({ ...measurement, paths }) + ';\n' + measurementCode;
 setLang('hu');
 const assetSrc = {
   'home.js': readFileSync(join(ROOT,'src/assets/home.js'),'utf8'),
   'projects.css': readFileSync(join(ROOT,'src/assets/projects.css'),'utf8'),
   'home.css': readFileSync(join(ROOT,'src/assets/home.css'),'utf8'),
   'campaign.css': readFileSync(join(ROOT,'src/assets/campaign.css'),'utf8'),
+  'guide-actions.css': readFileSync(join(ROOT,'src/assets/guide-actions.css'),'utf8'),
+  'guide-payback.js': readFileSync(join(ROOT,'src/assets/guide-payback.js'),'utf8'),
   'guides.css': readFileSync(join(ROOT,'src/assets/guides.css'),'utf8'),
   'renovation.js': readFileSync(join(ROOT,'src/assets/renovation.mjs'),'utf8').replace('./renovation-prices.mjs','./renovation-prices.js'),
   'site.css': readFileSync(join(ROOT, 'src', 'assets', 'fonts.css'), 'utf8') + readFileSync(join(ROOT, 'src', 'assets', 'site.css'), 'utf8'),
-  'measurement.js': 'window.__ufsMeasurementConfig = ' + JSON.stringify({ ...measurement, paths: measurementPaths }) + ';\n' + readFileSync(join(ROOT, 'src/assets/measurement.js'), 'utf8'),
+  'measurement.js': measurementAsset(measurementPaths),
+  'guide-measurement.js': measurementAsset(extendedMeasurementPaths),
   'renovation-prices.js': readFileSync(join(ROOT,'src/assets/renovation-prices.mjs'),'utf8'),
   'project-match.js': readFileSync(join(ROOT,'src/assets/project-match.mjs'),'utf8'),
   'quote-context.js': readFileSync(join(ROOT,'src/assets/quote-context.js'),'utf8'),
@@ -122,9 +130,9 @@ ${page.ogImagePath ? `<meta name="twitter:image" content="${ogUrl}">\n` : ''}<li
 <link rel="manifest" href="/site.webmanifest">
 ${PRELOAD_FONTS.map((f) => `<link rel="preload" href="/assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="${assets['site.css']}">
-${(page.key==='projects'||page.body.includes('class="section section--alt project-costs"')||page.body.includes('class="project-costs-overview"'))?`<link rel="stylesheet" href="${assets['projects.css']}">\n`:''}${page.key==='home'?`<link rel="stylesheet" href="${assets['home.css']}">\n${lang==='hu'?`<script src="${assets['home.js']}" defer></script>\n`:''}`:''}${page.body.includes('class="uf-')||page.body.includes('wrap uf-')?`<link rel="stylesheet" href="${assets['guides.css']}">`:''}
+${page.article?`<link rel="stylesheet" href="${assets['guide-actions.css']}">\n` : ''}${isPaybackGuide(page)?`<script src="${assets['guide-payback.js']}" defer></script>\n`:''}${(page.key==='projects'||page.body.includes('class="section section--alt project-costs"')||page.body.includes('class="project-costs-overview"'))?`<link rel="stylesheet" href="${assets['projects.css']}">\n`:''}${page.key==='home'?`<link rel="stylesheet" href="${assets['home.css']}">\n${lang==='hu'?`<script src="${assets['home.js']}" defer></script>\n`:''}`:''}${page.body.includes('class="uf-')||page.body.includes('wrap uf-')?`<link rel="stylesheet" href="${assets['guides.css']}">`:''}
 ${lang==='hu'?`<link rel="stylesheet" href="${assets['nav.css']}"><script defer src="${assets['nav.js']}"></script>\n`:''}${page.body.includes('id="ufquick"')?`<link rel="stylesheet" href="${assets['quick.css']}"><script type="module" src="${assets['quick.js']}"></script>\n`:''}${page.key==='renovation'&&lang!=='hu'?`<script type="module" src="${assets['renovation.js']}"></script>`:''}
-<script src="${assets['measurement.js']}" defer></script>
+<script src="${assets[isPaybackGuide(page)?'guide-measurement.js':'measurement.js']}" defer></script>
 ${page.investorAssets ? `<link rel="stylesheet" href="${assets['investor.css']}"><script type="module" src="${assets['investor.js']}"></script>` : ''}
 ${page.interiorAssets ? `<link rel="stylesheet" href="${assets['interior.css']}"><script type="module" src="${assets['interior.js']}"></script>` : ''}
 ${page.valueAssets ? `<link rel="stylesheet" href="${assets['value.css']}"><script type="module" src="${assets['value.js']}"></script><script type="module" src="${assets['investor.js']}"></script>` : ''}
@@ -192,5 +200,5 @@ for(const l of LANGS){
  const rows=[30,35,45,50,54,55,60,70,80,100].map(a=>[a,...bands.flat().map(n=>n*a),site.url+href('guide:0',l)]);
  out(hu?'arak-budapest-2027.csv':'budapest-costs-2027.csv','\uFEFF'+[columns,...rows].map(r=>r.join(sep)).join('\r\n')+'\r\n');
 }
-out('llms.txt',['# '+site.name,'','> Budapest, Hungary. Apartment renovation, interior design and furnishing. English and Hungarian. Gross indicative prices in HUF.','',...LANGS.flatMap(l=>['## '+(l==='hu'?'Magyar':'English'),'',...pages.filter(p=>p.key && !p.noindex && p.path===href(p.key,l) && (['home','renovation','interior','about','contact','guides','projects','services','guide:0','guide:2','guide:9'].includes(p.key)||/^(profile|project|special):/.test(p.key))).map(p=>`- [${p.title.split(' | ')[0]}](${site.url}${p.path})`),''])].join('\n'));
+out('llms.txt',['# '+site.name,'','> Budapest, Hungary. Apartment renovation, interior design and furnishing. English and Hungarian. Gross indicative prices in HUF.','',...LANGS.flatMap(l=>['## '+(l==='hu'?'Magyar':'English'),'',...pages.filter(p=>p.key && !p.noindex && p.path===href(p.key,l) && (['home','renovation','interior','about','contact','guides','projects','services','guide:0','guide:2','guide:9','guide:20','guide:21'].includes(p.key)||/^(profile|project|special):/.test(p.key))).map(p=>`- [${p.title.split(' | ')[0]}](${site.url}${p.path})`),''])].join('\n'));
 

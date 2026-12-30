@@ -303,3 +303,41 @@ guides.push(
 'A nappali felől a kanapé és a puff zárja a pihenősarkot. A tükrös gardrób mögött külön hálórész kapott helyet. A bútor méretét az ágy mellett maradó hely és a nappali ülőbútorai együtt határozták meg.','The sofa and ottoman define the sitting area. Behind a mirrored wardrobe is a separate sleeping space. Clearance around the bed and the seating arrangement together determine the available wardrobe depth.',
 'Mit kérjen a saját lakásához?','What to request for your flat',
 'Kérjen vázlatot a jelenlegi kiállásokkal és egyet az áthelyezésükkel. Ha csak néhány centimétert nyer a munkafelületen, a különbözetből több hasznos fiók is kijöhet. A két lehetőséget ugyanazzal a géplistával hasonlítsa össze.','Ask for a sketch with existing utility points and one with them moved. If the second buys only a little prep space, extra drawers may be a better use of the budget. Use the same appliance list for both versions.']]);
+
+guides.push(
+['felujitott-lakas-eladas-kiadas-megterules','renovated-apartment-sale-rental-payback','gozmozdony-utca/gallery/nappali','Gőzmozdony utca',[
+'Megéri felújítani a lakást eladás vagy kiadás előtt?',
+'Is it worth renovating a flat before selling or letting it?',
+'Egy költözhető lakás több olyan érdeklődőnek is szóba jöhet, aki nem vállalna felújítást. Eladásnál az árkülönbségből, kiadásnál a havi többletből és az üresen állás csökkenéséből térülhet meg a munka.',
+'A move-in-ready flat can appeal to people who cannot take on a renovation. The work can pay for itself through a higher sale price, additional rent or shorter vacancy, depending on the property.',
+'Miért könnyebb eladni egy rendbe tett lakást?',
+'Why can a move-in-ready flat be easier to sell?',
+'A vevő látja, milyen állapotba költözne, és kevesebb költséget kell az első megtekintésen fejben megbecsülnie. Az ingatlan.com 2026. októberi budapesti adataiban a felújított, jó állapotú és újszerű társasházi lakások kínálati négyzetméterára 23%-kal magasabb volt a közepes és a felújítandó lakásokénál. Az állapotcsoportok összetétele is eltérhet. A saját lakásához azonos környékű, hasonló méretű és típusú ingatlanokat érdemes összevetni, és az alkuval is számolni.',
+'Buyers can see the condition they would move into and have fewer unknown costs to estimate during the viewing. In ingatlan.com’s October 2026 Budapest figures, asking prices per square metre were 23% higher for renovated, good-condition and nearly new flats than for average-condition flats and those needing work. The groups can differ in other ways. Compare homes of similar size and type in the same neighbourhood and allow for negotiation.',
+'Mikor térül meg eladásnál?',
+'When does the work pay back on a sale?',
+'Induljon ki abból, hogy mennyiért kelhet el a lakás a jelenlegi állapotában, és mennyiért a tervezett munkák után. A várható különbözetből vonja le a felújítást, a tartalékot és a plusz hónapok fenntartási költségét. Ha jó az alaprajz, működik a gépészet és csak fáradtak a felületek, a festés, a padló rendbetétele és a világítás sokszor kisebb kockázat, mint a teljes bontás. A műszaki hibák okát viszont érdemes feltárni, és az állapotról pontosan tájékoztatni a vevőt.',
+'Estimate what the flat might actually sell for in its present condition and after the planned work. Subtract the renovation budget, contingency and extra holding costs from the difference. If the floor plan and services already work, fresh paint, floor repairs and better lighting can be lower-risk than a full strip-out. Investigate underlying defects and describe the condition accurately to buyers.',
+'Kiadásnál a hónapok számítanak',
+'For letting, count the months',
+'Olyan munkára érdemes költeni, ami a bérlő mindennapjait vagy a lakás fenntarthatóságát javítja. Ilyen a használható konyha, a működő szellőzés és a könnyen tisztítható padló. A havi többletbér mellett számolja ki azt is, hány hónapot lehet ténylegesen kiadva a lakás. A felújítás alatti kiesés, az üresen állás, a karbantartás és a cserék mind befolyásolják, mikor jön vissza a ráfordítás.',
+'Prioritise work that improves tenants’ daily use or makes the flat easier to maintain, such as a functional kitchen, effective ventilation and easy-clean flooring. Alongside the potential rent increase, estimate how many months the flat will actually be let. Time out for refurbishment, vacancy, maintenance and replacement all affect payback.'
+]],
+['berendezett-vagy-ures-lakas','furnished-or-empty-apartment','balazs-bela-utca/gallery/nappali','Balázs Béla utca',[
+'Berendezve vagy üresen? Így érdemes eladni vagy kiadni a lakást',
+'Furnished or empty? How to present a flat for sale or rent',
+'Egy átgondolt berendezés megmutatja, hogyan lehet élni a lakásban. Hogy megéri-e bútorozni, attól függ, kit szeretne megszólítani, és hogy az eladást vagy a hosszú távú kiadást tervezi.',
+'A thoughtful layout shows people how they could live in the flat. Whether furnishing pays depends on whom you want to attract and whether you plan to sell or let long term.',
+'Mit lát az érdeklődő ugyanabban a szobában?',
+'What do viewers see in the same room?',
+'Üresen a vevő könnyebben elképzelheti a saját bútorait, de a fotóról nehezebb megbecsülnie, elfér-e egy kanapé és egy étkezőasztal. Régi, túlméretezett bútorokkal egy világos szoba is szűknek tűnhet. Egy arányos kanapé, egy jól elhelyezett asztal és többféle fény megmutatja a tér használatát. Ha a meglévő bútor jó állapotú és illik a szobához, megtartható.',
+'An empty flat leaves room for buyers to picture their own furniture, but photos make it harder to judge whether a sofa and dining table will fit. Dated, oversized pieces can make even a bright room feel tight. A sofa scaled to the room, a well-placed table and layered lighting help communicate how the space works. Keep existing pieces that fit and are in good condition.',
+'Eladáshoz elég lehet néhány kulcshelyiség',
+'For sale, a few key rooms can be enough',
+'Kezdje a nappalival, a hálóval és azzal a térrel, amelynek a funkciója az alaprajzból nehezen olvasható ki. A berendezés lehet részben meglévő vagy bérelt. A cél, hogy a fotók érthetően mutassák a tárolást, a közlekedést és a szobák használatát. Az amerikai NAR 2025-ös felmérésében a megkérdezett vevői ingatlanosok 83%-a szerint a staging segítette a vevőket abban, hogy otthonként képzeljék el az ingatlant. Ez amerikai szakmai felmérés. Budapesti ártöbbletet vagy eladási időt ebből nem lehet megjósolni.',
+'Start with the living room, main bedroom and spaces whose purpose is hard to read from the plan. Reuse or rent pieces where it makes sense. The photos should make storage, circulation and room use clear. In the US National Association of REALTORS® 2025 survey, 83% of responding buyers’ agents said staging made it easier to picture the property as a future home. That US survey does not predict a sale-price uplift or time on market for Budapest.',
+'Kiadásnál a célbérlő dönt a bútorokról',
+'For letting, furnish for the tenant you want',
+'Aki pár bőrönddel költözik, annak sokat érhet a kész ágy, a tároló, az étkező és a dolgozósarok. A hosszú távra érkező, saját bútorral rendelkező bérlő viszont értékelheti az üres vagy részben berendezett lakást. Hasonlítson össze hasonló üres és bútorozott hirdetéseket a környéken. A bútorok árához számolja hozzá a beszerzést, a szállítást és a későbbi cseréket, mielőtt a magasabb bérleti díjra alapoz.',
+'A bed, storage, dining table and work area matter to someone arriving with a few suitcases. A long-term tenant bringing their own furniture may prefer an empty or partly furnished flat. Compare like-for-like furnished and unfurnished listings nearby. Include procurement, delivery and future replacements before relying on higher rent to recover the budget.'
+]]);

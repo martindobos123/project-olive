@@ -1,0 +1,29 @@
+.guide-actions{
+  margin:2rem 0;
+  padding:clamp(1.15rem,3vw,1.75rem);
+  background:var(--bg-alt);
+}
+.guide-actions h2,.guide-example h3{margin:0 0 .65rem}
+.guide-actions p{margin:0 0 1rem}
+.guide-actions a.btn{text-decoration:none;min-height:44px}
+.guide-actions__links{display:flex;align-items:center;gap:.65rem 1rem;flex-wrap:wrap}
+.guide-visual{margin:1rem 0 2rem}
+.guide-visual .ba picture{margin:0}
+.guide-visual .ba img{height:100%;aspect-ratio:auto}
+.guide-source{font-size:.87rem!important;margin-top:-1.25rem!important}
+.guide-example{border-left:2px solid var(--olive);padding-left:1rem;margin:0 0 2rem}
+.guide-example p{margin:0 0 .75rem}
+.guide-payback{
+  display:grid;
+  gap:.8rem;
+  padding:clamp(1rem,3vw,1.5rem);
+  background:var(--bg-alt);
+  margin:0 0 2rem;
+}
+.guide-payback h3,.guide-payback p{margin:0}
+.guide-payback__inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.guide-payback label{font-size:.9rem;font-weight:600;display:grid;align-content:space-between;gap:.3rem}
+.guide-payback input{min-width:0;width:100%;min-height:44px;background:var(--bg);border:var(--border-strong);color:var(--ink);font:inherit;padding:.45rem}
+.guide-payback output{display:block;color:var(--olive-deep);font-weight:700}
+.guide-payback__note{font-size:.87rem!important}
+@media(max-width:620px){.guide-payback__inputs{grid-template-columns:1fr}}
