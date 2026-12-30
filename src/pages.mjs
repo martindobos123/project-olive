@@ -58,8 +58,8 @@ const closingCta = () => ContactCTA({
 const whyList = () => `<ul class="why">${why.map((w) => `<li>${esc(t(w))}</li>`).join('')}</ul>`;
 
 /* ===================== KEZDŐLAP ===================== */
-const studioStatement = (includeOpening = false) => `
-    <p>${includeOpening ? 'Mitől lesz jó egy szolgáltatás? ' : ''}Attól, hogy az csinálja aki 30 éve a piacon van? Hogy gyors? Hogy olcsó?</p>
+const studioStatement = (includeOpening = false, afterOpening = '') => `
+    <p>${includeOpening ? 'Mitől lesz jó egy szolgáltatás? ' : ''}Attól, hogy az csinálja aki 30 éve a piacon van? Hogy gyors? Hogy olcsó?</p>${afterOpening}
     <p>Nem mi vagyunk a legrégebben a szakmában, nem mi vagyunk a legolcsóbbak, és összecsapni sem fogjuk a gyorsaság kedvéért.</p>
     <p>Szerintünk az árat, a határidőt és a referenciákat könnyű összehasonlítani. Azt már sokkal nehezebb előre látni, ki mennyire lelkiismeretesen áll majd a munkához. Ki fog még egyszer visszamenni a helyszínre, mert valamit érdemes újra átgondolni? Ki szán időt arra, hogy megkeresse a jobb megoldást?</p>
     <p>Ezek vagyunk mi. Számunkra a legfontosabb, hogy kiemelkedő szolgáltatást adjunk az első perctől az utolsóig, amiben a kommunikáció, az odaadás, lelkiismeretesség és a minőségi munka áll. Eddig is, és továbbra is leginkább ajánlások útján kapunk munkákat.</p>
@@ -117,13 +117,17 @@ ${press()}
     <figcaption>${t({ hu: 'Sugi és Martin', en: 'Sugi and Martin' })}</figcaption>
   </figure>
   <div class="studio-calling__copy">
-${lang === 'hu' ? `    ${studioStatement(true).trimStart()}` : `    <p class="studio-calling__origin">${t({
+${lang === 'hu' ? `    ${studioStatement(true, `
+    <button class="studio-calling__toggle" type="button" aria-controls="studio-calling-more" aria-expanded="false" hidden>
+      <span>Tovább olvasom</span><span>Kevesebb</span>
+    </button>
+    <div id="studio-calling-more">`).trimStart()}` : `    <p class="studio-calling__origin">${t({
       hu: 'Házaspárként indítottuk az Urban Flip Studiót. Először a saját lakásainkat újítottuk fel, később mások is ránk bízták az otthonukat.',
       en: 'We started Urban Flip Studio as a married couple, renovating our own apartments. Later, clients began trusting us with their homes too.',
     })}</p>
     <p class="studio-calling__lead">${t({ hu: 'A piacon talál nálunk régebb óta dolgozó, olcsóbb vagy gyorsabb csapatot is.', en: 'You can find teams that have been around longer, charge less or work faster.' })} <strong>${t({ hu: 'Mi abban vagyunk igazán jók, hogy meglátjuk, mi lehet egy lakásból, és az ötlettől az utolsó részletig lelkiismeretesen végigvisszük a munkát.', en: 'Our strength is seeing what an apartment can become and carrying the work through with care, from the first idea to the last detail.' })}</strong></p>
     <p>${t({ hu: 'Egyszerre kevés projektet vállalunk, hogy mindegyikbe beletehessük minden energiánkat és ötletünket. Ha kell, visszamegyünk a helyszínre, készítünk még egy 3D látványtervet, és hétvégén is egyeztetünk. Mert szeretjük, amit csinálunk.', en: 'We take on a few projects at a time so each receives all our energy and ideas. When needed, we go back to the site, make another 3D visualisation and discuss decisions over the weekend. We love what we do.' })}</p>`}
-    <p class="studio-calling__link"><a class="link-arrow" href="${href('about')}">${t({ hu: 'Bővebben rólunk', en: 'More about us' })}</a></p>
+    <p class="studio-calling__link"><a class="link-arrow" href="${href('about')}">${t({ hu: 'Bővebben rólunk', en: 'More about us' })}</a></p>${lang === 'hu' ? '\n    </div>' : ''}
   </div>
 </div></section>
 
