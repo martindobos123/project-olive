@@ -14,8 +14,14 @@
       if (!revision || !consent?.analytics || consent.revision !== revision || session?.revision !== revision) return;
       const age = Date.now() - session.at;
       if (!(age >= 0 && age < 1800000) || Date.now() - consent.at >= 180 * 86400000) return;
-      const source = id.startsWith('g') ? 'google' : 'meta';
-      if (session.utm_source !== source || session.utm_campaign !== 'ufs_' + id) return;
+      // The three house pages share their forms with local Search campaigns.
+      const localSearch = {
+        f12: ['ufs_g13', 'ufs_g14'],
+        f13: ['ufs_g15', 'ufs_g16', 'ufs_g17'],
+        f14: ['ufs_g18', 'ufs_g19', 'ufs_g20', 'ufs_g21']
+      }[id]?.includes(session.utm_campaign);
+      const source = localSearch || id.startsWith('g') ? 'google' : 'meta';
+      if (session.utm_source !== source || (!localSearch && session.utm_campaign !== 'ufs_' + id)) return;
       if (!['a','b'].includes(session.utm_content)) return;
       formData.set('utm_source', source);
       formData.set('utm_campaign', session.utm_campaign);
