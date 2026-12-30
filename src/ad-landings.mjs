@@ -1,4 +1,6 @@
-import houses from './house-campaigns.mjs';
+import regionalHouses from './house-campaigns.mjs';
+import localHouses from './local-house-landings.mjs';
+const houses = [...regionalHouses, ...localHouses];
 import { Picture, esc } from './components.mjs';
 
 const vam = 'vamhaz-korut';
@@ -155,7 +157,10 @@ for (const h of houses) {
   highlights[h.id] = {
     house:true, method:h.method, points:h.points, evidence:{image,title,text,href:'#erdeklodes'},
     cta:h.cta, questions:[houseAreas,houseScope,timing],formTitle:'Meséljen a házról',
-    formNote:'Három rövid kérdés után adja meg a helyszínt és az e-mail-címét. A válaszai alapján egyeztetünk Önnel a következő lépésről.'
+    location:h.location,
+    formNote:h.location
+      ? '100–300 m²-es családi házakat is vállalunk. Három rövid kérdés után ellenőrizze a helyszínt, és adja meg az e-mail-címét. A válaszai alapján egyeztetünk Önnel.'
+      : 'Három rövid kérdés után adja meg a helyszínt és az e-mail-címét. A válaszai alapján egyeztetünk Önnel a következő lépésről.'
   };
 }
 const landings = [
@@ -186,7 +191,8 @@ function questionFields(config) {
     return `<fieldset class="campaign-step"${config.house?' data-house':''}><legend tabindex="-1">${index+1}. ${title}</legend><div class="campaign-options">${answers}</div></fieldset>`;
   });
   const url = config.listing ? `<div class="field"><label for="campaign-listing">Hirdetés linkje${config.requireListing ? '' : ' (nem kötelező)'}</label><input id="campaign-listing" type="url" name="hirdetes_link" placeholder="https://…" pattern="https://.+" ${config.requireListing ? 'required' : ''}></div>` : '';
-  return steps.join('') + url + `<div class="field"><label for="campaign-location">${config.house?'Kerület vagy település':'Kerület vagy városrész'}</label><input id="campaign-location" name="helyszin" type="text" required maxlength="100"></div>
+  const place = config.location ? ` value="${esc(config.location)}"` : '';
+  return steps.join('') + url + `<div class="field"><label for="campaign-location">${config.house?'Kerület vagy település':'Kerület vagy városrész'}</label><input id="campaign-location" name="helyszin" type="text" required maxlength="100"${place}></div>
     <div class="field"><label for="campaign-detail">Amit még fontosnak tart (nem kötelező)</label><textarea id="campaign-detail" name="leiras" rows="2" maxlength="1200"></textarea></div>`;
 }
 
