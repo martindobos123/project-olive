@@ -103,14 +103,14 @@ ${press()}
 <section class="section" aria-labelledby="intro-title"><div class="wrap split split--top home-intro__grid">
   <div>
     <span class="eyebrow">Urban Flip Studio</span>
-    <h2 id="intro-title">${t({ hu: 'Az alaprajzon 58 m². Mi 79-et láttunk benne.', en: 'The floor plan said 58 m². We saw room for 79.' })}</h2>
+    <h2 id="intro-title">${t({ hu: 'A felújítás ne legyen a második állása.', en: 'Renovating your home shouldn’t be a second job.' })}</h2>
     <p class="lead">${t({
-      hu: 'A konyha fölé építettünk még egy hálószobát. A nappaliban meghagytuk a 4,6 méteres belmagasságot, így a tér tágas és világos maradt.',
-      en: 'We built a second bedroom above the kitchen and kept the full 4.6-metre ceiling height in the living room so it still feels light and spacious.',
+      hu: 'Ön dönti el, miben szeretne részt venni. Ha örömét leli benne, együtt választjuk ki az utolsó fogantyút is. Ha kevés az ideje, mutatunk néhány összeállítást, ami illik az ízléséhez és belefér a keretébe.',
+      en: 'You choose how involved you want to be. If you love the details, we’ll pick out every last cabinet handle together. If time is tight, we’ll put together a few options that suit your taste and budget.',
     })}</p>
     <p class="lead">${t({
-      hu: 'Nálunk a lakberendező és a kivitelező már az első vázlaton együtt dolgozik. Így hamar kiderül, mi fér el a lakásában, és mi fér bele a keretébe.',
-      en: 'Our interior designer and builder work together from the first sketch. You know early on what will fit in your home and what will fit your budget.',
+      hu: 'Nálunk végig közvetlenül a stúdió két alapítójával egyeztet. Mi járunk ki a helyszínre, összehangoljuk a szakemberek munkáját, és ha valami közbejön, már megoldási javaslattal hívjuk.',
+      en: 'You work directly with the studio’s two founders throughout your renovation. We visit the site, coordinate the trades and, if something unexpected comes up, call you with a plan for how to handle it.',
     })}</p>
     <p class="mt-md"><a class="link-arrow" href="${href('contact')}">${t({ hu: 'Beszéljünk az Ön lakásáról', en: 'Let’s talk about your home' })}</a></p>
   </div>
