@@ -173,7 +173,7 @@ function draw(){
    event('quote');
    if(demo)return;
    try {
-     sessionStorage.setItem('uf:quote',JSON.stringify({id,email,time:Date.now(),
+     sessionStorage.setItem('uf:quote',JSON.stringify({id,email,type,design,time:Date.now(),
        answers:[summary(),...details(),...designSummary()].join('\n'),
        start:extras['Mikor kezdené a munkát?'],budget:extras['Mekkora a teljes keret?'],location:extras['Hol található?']}));
    } catch {}

@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site } from '../src/data/site.mjs';
 import { measurement, measurementCsp } from '../src/measurement-config.mjs';
-import { campaignPages, quickCalculator } from '../src/campaign-pages.mjs';
+import { campaignPages, quickCalculator, calculatorEndpoint } from '../src/campaign-pages.mjs';
 import { allPages } from '../src/pages.mjs';
 import { Header, Footer, ConsentBanner, LangSwitch, esc, img } from '../src/components.mjs';
 import { LANGS, setLang, href, t } from '../src/i18n.mjs';
@@ -106,7 +106,7 @@ function layout(page, lang) {
   let pageCsp = page.interiorAssets ? CSP.replace(`frame-src ${sources.frame}`, `frame-src ${sources.frame === "'none'" ? "" : sources.frame + " "}https://www.coohom.com`) : CSP;
   if (page.body.includes('class="uf-bar"')) pageCsp=pageCsp.replace("img-src 'self'", "img-src 'self' https://www.lakaskultura.hu");
   if (page.body.includes('id="contact-form"')) pageCsp = pageCsp.replace("connect-src 'self'", "connect-src 'self' https://formspree.io");
-  if (page.body.includes('id="ufquick"')) pageCsp=pageCsp.replace("connect-src 'self'", "connect-src 'self' https://script.google.com https://script.googleusercontent.com");
+  if (page.body.includes('id="ufquick"') || (page.key==="contact" && lang==="hu")) pageCsp=pageCsp.replace("connect-src 'self'", "connect-src 'self' https://script.google.com https://script.googleusercontent.com");
   const og = page.ogImagePath ? null : img(page.ogImage);
   if (!page.ogImagePath && !og.og) throw new Error(`${page.path}: az OG-képnek (${page.ogImage}) nincs -og.jpg változata (image-sources.json: "og": true)`);
   const ogUrl = site.url + (page.ogImagePath || `/images/projects/${page.ogImage}-og.jpg`);
@@ -142,11 +142,11 @@ ${PRELOAD_FONTS.map((f) => `<link rel="preload" href="/assets/fonts/${f}" as="fo
 ${page.article?`<link rel="stylesheet" href="${assets['guide-actions.css']}">\n` : ''}${isPaybackGuide(page)?`<link rel="stylesheet" href="${assets['guide-payback.css']}">\n<script src="${assets['guide-payback.js']}" defer></script>\n`:''}${(page.key==='projects'||page.body.includes('class="section section--alt project-costs"')||page.body.includes('class="project-costs-overview"'))?`<link rel="stylesheet" href="${assets['projects.css']}">\n`:''}${page.key==='home'?`<link rel="stylesheet" href="${assets['home.css']}">\n${lang==='hu'?`<script src="${assets['home.js']}" defer></script>\n`:''}`:''}${page.body.includes('class="uf-')||page.body.includes('wrap uf-')?`<link rel="stylesheet" href="${assets['guides.css']}">`:''}
 ${page.body.includes('id="ufquick"')?['project-match.js','interior.js','renovation-prices.js'].map(x=>`<link rel="modulepreload" href="${assets[x]}">`).join(''):''}
 ${page.campaignAssets?`<link rel="stylesheet" href="${assets['campaign.css']}"><script src="${assets['campaign.js']}" defer></script>\n`:''}${lang==='hu'?`<link rel="stylesheet" href="${assets['nav.css']}"><script defer src="${assets['nav.js']}"></script>\n`:''}${page.body.includes('id="ufquick"')?`<link rel="stylesheet" href="${assets['quick.css']}"><script type="module" src="${assets['quick.js']}"></script>\n`:''}${page.key==='renovation'&&lang!=='hu'?`<script type="module" src="${assets['renovation.js']}"></script>`:''}
-<script src="${assets[isPaybackGuide(page)?'guide-measurement.js':'measurement.js']}" defer></script>
+${page.key==='contact'&&lang==='hu'?`<link rel="stylesheet" href="${assets['quote-context.css']}"><script src="${assets['quote-context.js']}" data-endpoint="${calculatorEndpoint}" defer></script>\n`:''}<script src="${assets[isPaybackGuide(page)?'guide-measurement.js':'measurement.js']}" defer></script>
 ${page.investorAssets ? `<link rel="stylesheet" href="${assets['investor.css']}"><script type="module" src="${assets['investor.js']}"></script>` : ''}
 ${page.interiorAssets ? `<link rel="stylesheet" href="${assets['interior.css']}"><script type="module" src="${assets['interior.js']}"></script>` : ''}
 ${page.valueAssets ? `<link rel="stylesheet" href="${assets['value.css']}"><script type="module" src="${assets['value.js']}"></script><script type="module" src="${assets['investor.js']}"></script>` : ''}
-${page.key==='contact'&&lang==='hu'?`<link rel="stylesheet" href="${assets['quote-context.css']}"><script src="${assets['quote-context.js']}" defer></script>\n`:''}<script src="${assets['site.js']}" defer></script>
+<script src="${assets['site.js']}" defer></script>
 ${page.jsonLd.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>

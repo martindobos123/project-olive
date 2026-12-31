@@ -138,7 +138,7 @@ export const featuredServiceSlugs = ['felujitas', 'lakberendezes', 'tervezes', '
 
 // Az űrlap szolgáltatás-választója
 export const formServices = {
-  hu: ['Teljes generálfelújítás', 'Részleges felújítás', 'Alaprajzi tervezés', 'Lakberendezés és styling', 'Felújítás és lakberendezés együtt', 'Eladásra felkészítés / home staging', 'Befektetői együttműködés', 'Egyéb'],
-  en: ['Full apartment renovation', 'Partial renovation', 'Layout design', 'Interior design and styling', 'Renovation and interior design together', 'Sale preparation / home staging', 'Investor partnership', 'Other'],
+  hu: ['Teljes generálfelújítás', 'Részleges felújítás', 'Lakásfrissítés', 'Alaprajzi tervezés', 'Lakberendezés és styling', 'Felújítás és lakberendezés együtt', 'Eladásra felkészítés / home staging', 'Befektetői együttműködés', 'Egyéb'],
+  en: ['Full apartment renovation', 'Partial renovation', 'Apartment refresh', 'Layout design', 'Interior design and styling', 'Renovation and interior design together', 'Sale preparation / home staging', 'Investor partnership', 'Other'],
 };
 

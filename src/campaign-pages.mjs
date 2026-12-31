@@ -1,5 +1,6 @@
 import { landing } from './landing-sections.mjs';
-export const quickCalculator = '<section id="ufquick" data-endpoint="https://script.google.com/macros/s/AKfycbxmcDnuzKoEGyiYmCoV6bJ_Rwmcbj2emNMmRIcvzF0UX4YXhJR2Ps6WFatNu65OQB0/exec"></section>';
+export const calculatorEndpoint = 'https://script.google.com/macros/s/AKfycbxmcDnuzKoEGyiYmCoV6bJ_Rwmcbj2emNMmRIcvzF0UX4YXhJR2Ps6WFatNu65OQB0/exec';
+export const quickCalculator = `<section id="ufquick" data-endpoint="${calculatorEndpoint}"></section>`;
 import {Picture, esc} from './components.mjs';
 import {site} from './data/site.mjs';
 import { additionalCampaigns } from './ad-landings.mjs';
