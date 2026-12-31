@@ -116,7 +116,7 @@ export function Hero({ image, alt, eyebrow, title, lead, ctas = [] }) {
   <div class="hero__media">${Picture(image, { alt, eager: true, sizes: '100vw' })}</div>
   <div class="hero__content">
     ${eyebrow ? `<span class="hero__eyebrow">${esc(eyebrow)}</span>` : ''}
-    <h1 id="hero-title">${esc(title)}</h1>
+    <h1 id="hero-title">${esc(title).replace('A–Z-ig','<span style="white-space:nowrap">A–Z-ig</span>')}</h1>
     ${lead ? `<p class="hero__lead">${esc(lead)}</p>` : ''}
     ${ctas.length ? `<div class="btn-row">${ctas.map((c, i) => `<a class="btn ${i ? 'btn--ghost-light' : 'btn--light'}" data-cta="hero-${i + 1}" href="${c.href}">${esc(c.label)}</a>`).join('')}</div>` : ''}
   </div>
@@ -274,10 +274,10 @@ export const resetMidCta = () => { midCtaN = 0; };
 export function ConsentBanner() {
   return `<section class="consent" id="consent" aria-labelledby="consent-title" hidden>
   <div><h2 id="consent-title">${t({hu:'Sütik',en:'Cookies'})}</h2>
-  <p>${t({hu:'Engedélyezi a sütiket látogatásmérésre és a hirdetések mérésére, személyre szabására?',en:'Allow cookies to measure visits and ads, and personalise advertising?'})} <a href="${href('cookies')}">${t({hu:'Részletek',en:'Details'})}</a></p>
+  <p>${t({hu:'Engedélyezi a sütiket látogatásméréshez, hirdetések méréséhez és személyre szabásához?',en:'Allow cookies to measure visits and ads, and personalise advertising?'})} <a href="${href('cookies')}">${t({hu:'Részletek',en:'Details'})}</a></p>
   ${measurement.gtm && !measurement.purposeGatingVerified && measurement.providers.includes('ga4') && measurement.providers.length > 1 ? `<p>${t({hu:'A Tag Manager csak mindkét kategória engedélyezésekor indul el.',en:'Tag Manager loads only when both categories are allowed.'})}</p>` : ''}
   </div>
-  <div class="btn-row"><button type="button" class="btn btn--line" data-consent="all">${t({hu:'Rendben',en:'Accept'})}</button><button type="button" class="btn btn--line" data-consent="none">${t({hu:'Elutasítom',en:'Reject'})}</button></div>
+  <div class="btn-row"><button type="button" class="btn btn--line" data-consent="all">${t({hu:'Elfogadom',en:'Accept'})}</button><button type="button" class="btn btn--line" data-consent="none">${t({hu:'Elutasítom',en:'Reject'})}</button></div>
   <details><summary>${t({hu:'Beállítások',en:'Settings'})}</summary>
   <p>${esc(measurement.providers.map(x => ({openai:'ChatGPT Ads Pixel',ga4:'Google Analytics 4',meta:'Meta Pixel',googleAds:'Google Ads',linkedin:'LinkedIn Insight Tag',tiktok:'TikTok Pixel'})[x]).join(', '))}</p>
   <fieldset><legend>${t({hu:'Választható célok',en:'Optional purposes'})}</legend>
@@ -292,14 +292,20 @@ export function ContactForm({ services: opts }) {
   const field = (name, label, { type = 'text', required = false, auto, optional = false } = {}) => `<div class="field"><label for="f-${name}">${esc(t(label))}${optional ? ` <span class="opt">(${opt})</span>` : ''}</label><input id="f-${name}" name="${name}" type="${type}"${required ? ' required' : ''}${auto ? ` autocomplete="${auto}"` : ''}></div>`;
   const wa = t({ hu: 'WhatsAppon', en: 'on WhatsApp' });
   return `<form class="form" id="contact-form" method="post" novalidate${site.formEndpoint ? ` data-endpoint="${esc(site.formEndpoint)}"` : ''} data-mailto="${esc(site.email)}" aria-describedby="form-note">
-  <div class="form__row">${field('nev', { hu: 'Név', en: 'Name' }, { required: true, auto: 'name' })}${field('email', { hu: 'E-mail', en: 'Email' }, { type: 'email', required: true, auto: 'email' })}</div>
-  <div class="form__row">${field('telefon', { hu: 'Telefonszám', en: 'Phone number' }, { type: 'tel', auto: 'tel', optional: true })}${field('helyszin', { hu: 'Lakás helye vagy kerület', en: 'Property location or district' }, { optional: true })}</div>
-  <div class="form__row">
-    <div class="field"><label for="f-szolgaltatas">${t({ hu: 'Miben segíthetünk?', en: 'Service you are interested in' })}</label><select id="f-szolgaltatas" name="szolgaltatas" required><option value="">${t({ hu: 'Válasszon…', en: 'Please choose…' })}</option>${t(opts).map((o) => `<option>${esc(o)}</option>`).join('')}</select></div>
-    ${field('kezdes', { hu: 'Tervezett kezdés', en: 'Planned start' }, { optional: true })}
+  <fieldset class="contact-choice"><legend class="visually-hidden">${t({hu:'Hogyan válaszoljunk?',en:'How should we get back to you?'})}</legend>
+    <label><input type="radio" name="valasz" value="email" checked> ${t({hu:'Üzenetet írok',en:'Message'})}</label>
+    <label><input type="radio" name="valasz" value="callback"> ${t({hu:'Visszahívást kérek',en:'Call me back'})}</label>
+  </fieldset>
+  <div class="form__row">${field('nev', {hu:'Név',en:'Name'},{required:true,auto:'name'})}
+    ${field('email',{hu:'E-mail',en:'Email'},{type:'email',required:true,auto:'email'})}
+    ${field('telefon',{hu:'Telefonszám',en:'Phone number'},{type:'tel',auto:'tel'})}
   </div>
-  <div class="form__row">${field('keret', { hu: 'Tervezett költségkeret', en: 'Estimated budget' }, { optional: true })}<div></div></div>
-  <div class="field"><label for="f-leiras">${t({ hu: 'Miben kér segítséget?', en: 'Short description' })}</label><textarea id="f-leiras" name="leiras" required></textarea></div>
+  <div class="field"><label for="f-szolgaltatas">${t({hu:'Milyen munkát tervez?',en:'Which service do you need?'})}</label><select id="f-szolgaltatas" name="szolgaltatas" required><option value="">${t({hu:'Válasszon…',en:'Please choose…'})}</option>${t(opts).map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>
+  <div class="field"><label for="f-leiras">${t({hu:'Üzenet',en:'Message'})} <span class="opt">(${opt})</span></label><textarea id="f-leiras" name="leiras" rows="2"></textarea></div>
+  <details class="contact-extra"><summary>${t({hu:'Helyszín, kezdés és keret',en:'Location, start date and budget'})} (${opt})</summary>
+   <div class="form__row">${field('helyszin',{hu:'Kerület vagy település',en:'Location'})}${field('kezdes',{hu:'Tervezett kezdés',en:'Planned start'})}</div>
+   ${field('keret',{hu:'Tervezett költségkeret',en:'Estimated budget'})}
+  </details>
   <div class="field field--check"><input id="f-consent" name="hozzajarulas" type="checkbox" required><label for="f-consent">${t({ hu: 'A megadott adataimat Dobos Martin a megkeresésem megválaszolásához kezeli. Megismertem az', en: 'Dobos Martin processes the data I provide to respond to my enquiry. I have read the' })} <a href="${href('privacy')}" target="_blank" rel="noopener">${t({ hu: 'adatkezelési tájékoztatót', en: 'privacy notice' })}</a>.</label></div>
   <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off"><div><button class="btn btn--solid" type="submit">${t(site.formEndpoint ? {hu:'Üzenet küldése',en:'Send message'} : {hu:'E-mail előkészítése',en:'Prepare email'})}</button></div>
   <p class="form__status" role="status" aria-live="polite"></p>

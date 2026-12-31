@@ -16,7 +16,7 @@ function browser(env = direct, initial, blocked = false) {
   if (initial !== undefined) local.set('ufs-consent-v2', typeof initial === 'string' ? initial : JSON.stringify({ revision:config.revision, at:Date.now(), ...initial }));
   const storage = map => ({ getItem:k=>{if(blocked)throw Error('blocked');return map.get(k) ?? null}, setItem:(k,v)=>{if(blocked)throw Error('blocked');map.set(k,v)}, removeItem:k=>{if(blocked)throw Error('blocked');map.delete(k)} });
   const location = { hostname:'urbanflipstudio.com', origin:'https://urbanflipstudio.com', href:'https://urbanflipstudio.com/?utm_source=test&email=private%40example.com', search:'?utm_source=test&email=private%40example.com', hash:'', reload(){this.reloads=(this.reloads||0)+1} };
-  const document = {cookie:'_ga=old; essential=yes',referrer:'https://ref.example/private?q=secret',activeElement:null,documentElement:{lang:'hu',getAttribute:()=>'/'} ,getElementById:()=>bar,
+  const document = {cookie:'_ga=old; essential=yes',referrer:'https://ref.example/private?q=secret',activeElement:null,documentElement:{dataset:{},lang:'hu',getAttribute:()=>'/'} ,getElementById:()=>bar,
     body:{appendChild:el=>pixels.push(el)},createElement:()=>({dataset:{},remove(){}}),head:{appendChild:el=>scripts.push(el)},querySelectorAll:()=>[],addEventListener:(name,fn)=>{events[name]=fn} };
   const window = {__ufsMeasurementConfig:config,addEventListener:(name,fn)=>{windowEvents[name]=fn}};
   const context = { fetch:(url,options)=>{pixels.push({src:url,options});return Promise.resolve()}, window, document, location, localStorage:storage(local), sessionStorage:storage(session), history:{state:null,replaceState:(_,__,url)=>{location.cleaned=url}}, URL,URLSearchParams, WeakSet, Date:ClockDate,
@@ -127,4 +127,14 @@ test('ChatGPT image pixel respects refusal, purpose choice, single pageview and 
  b.window.ufsMeasurement.track('cta_click',{email:'private@example.com'});assert.equal(new URL(b.pixels.at(-1).src).searchParams.get('custom_event_name'),'cta_click');assert.doesNotMatch(b.pixels.at(-1).src,/private|email/);assert.equal(b.pixels.at(-1).options.keepalive,true);assert.equal(b.pixels.at(-1).options.credentials,'omit');
  b.choose(false,false);assert.equal(b.location.reloads,1);b.window.ufsMeasurement.track('cta_click');assert.equal(b.pixels.length,2);
  const m=browser(env);m.choose(false,true);assert.equal(m.session.size,0);assert.equal(m.pixels.length,1);assert.equal(m.scripts.some(s=>s.src.includes('openai')),false);
+});
+test('Funnel metrics require analytics, restrict event names, and respect withdrawal',()=>{
+ const b=browser();
+ const send=name=>b.window.ufsMeasurement.stage(name);
+ const events=()=>b.commands().filter(x=>x[0]==='event'&&String(x[1]).startsWith('ufs_'));
+ send('calc_start');b.choose(false,true);send('calc_start');assert.equal(events().length,0);
+ b.choose(true,true);send('calc_email');send('callback_sent');send('private@example.com');
+ assert.deepEqual(Array.from(events(),e=>e[1]),['ufs_calc_email','ufs_callback_sent']);
+ assert.doesNotMatch(JSON.stringify(events()),/private|@|secret/);
+ b.choose(false,false);send('calc_start');assert.equal(events().length,0);
 });

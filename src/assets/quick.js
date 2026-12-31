@@ -16,6 +16,11 @@ const designs=['Nem kérek','Tervezést kérek','Tervezést és bútorozást ké
 const rooms=['Nappali','Hálószoba','Konyha','Fürdőszoba','Külön WC','Előszoba','Gyerekszoba','Erkély'];
 const titles=['Milyen felújítást tervez?','Milyen típusú a lakás?','Mi a célja a lakással?','Szeretne lakberendezést is?','Hova küldhetjük a kalkulációt?','Melyik helyiség újul meg?','Pontosítaná az elképzelését?','Köszönjük!'];
 let choosingScope=false,scope;
+const visited=new Set();
+function event(name){
+ if(demo||visited.has(name))return;
+ visited.add(name);window.ufsMeasurement?.stage?.('calc_'+name);
+}
 let step=0,area=60,type,home,goal,design,id,email='',states={},extras={},pending=false;
 const $=s=>root.querySelector(s);
 const button=(id,label)=>'<button type="button" class="qsubmit" id="'+id+'">'+label+' →</button>';
@@ -87,7 +92,10 @@ function summary(){
  return [area+' m²',option().label,homes[home],goals[goal],'Lakberendezés: '+designs[design],band()].join(' · ');
 }
 function move(n){
- if(n<4)id=null;step=n;draw();$('#qtitle').focus({preventScroll:true});root.scrollIntoView({block:'start'});
+ if(n<4)id=null;step=n;
+ if(choosingScope)event('scope');
+ else if(n>0)event(['','home','purpose','design','email','estimate','rooms','details'][n]);
+ draw();$('#qtitle').focus({preventScroll:true});root.scrollIntoView({block:'start'});
 }
 function draw(){
  const stage=step<5?step+1:5;
@@ -104,7 +112,7 @@ function draw(){
  if(choosingScope){
  body.innerHTML='<div class="qchoices">'+renovationOptions[type].map(({label,note},i)=>'<button data-pick="'+i+'"><span>'+label+'<small>'+note+'</small></span><b>→</b></button>').join('')+'</div>';
  }else if(step===0){
- body.innerHTML='<div class="qsize"><button aria-label="Egy négyzetméterrel kisebb" id="qminus">−</button><output id="qsize" for="qrange"></output><button aria-label="Egy négyzetméterrel nagyobb" id="qplus">+</button></div><div class="qrange">15 m²<input aria-label="Alapterület négyzetméterben" type="range" min="15" max="200" value="'+area+'" id="qrange">200 m²</div><p>Állítsa be a lakás méretét, majd válasszon a kártyák közül.</p><div class="qcards">'+types.map(([name,sub,img],i)=>'<button data-pick="'+i+'"><img alt="" src="/images/projects/'+img+'-640.webp"><strong>'+name+'</strong><span>'+sub+'</span><b>Ezt választom →</b></button>').join('')+'</div>';
+ body.innerHTML='<div class="qsize"><button aria-label="Egy négyzetméterrel kisebb" id="qminus">−</button><output id="qsize" for="qrange"></output><button aria-label="Egy négyzetméterrel nagyobb" id="qplus">+</button></div><div class="qrange">15 m²<input aria-label="Alapterület négyzetméterben" type="range" min="15" max="200" value="'+area+'" id="qrange">200 m²</div><p>Állítsa be a méretet, majd válasszon.</p><div class="qcards">'+[2,1,0].map(i=>{const [name,sub,img]=types[i];return '<button data-pick="'+i+'"><img alt="" src="/images/projects/'+img+'-640.webp"><strong>'+name+'</strong><span>'+sub+'</span><b>Ezt választom →</b></button>'}).join('')+'</div>';
  const update=()=>{area=+$('#qrange').value;$('#qsize').textContent=area+' m²';$('#qminus').disabled=area===15;$('#qplus').disabled=area===200};
  $('#qrange').oninput=update;
  for(const [id,n] of [['plus',1],['minus',-1]])$('#q'+id).onclick=()=>{$('#qrange').value=area+n;update()};
@@ -162,6 +170,7 @@ function draw(){
  <div class="qfinal-actions"><a class="qquote" href="/kapcsolat/#kalkulacio-${id}">Árajánlatot kérek →</a>${button('qnew','Új számítás')}</div>
  <details class="qanswers"><summary>A kalkuláció és a válaszai</summary><p>${summary()}</p><p>${[...details(),...designSummary()].join('<br>')}</p></details>`;
  $('.qquote').addEventListener('click',()=>{
+   event('quote');
    if(demo)return;
    try {
      sessionStorage.setItem('uf:quote',JSON.stringify({id,email,time:Date.now(),
@@ -171,7 +180,7 @@ function draw(){
  });
 
  updateTotal();
- $('#qnew').onclick=()=>{states={};extras={};furnishing=null;email='';area=60;move(0)};
+ $('#qnew').onclick=()=>{visited.clear();states={};extras={};furnishing=null;email='';area=60;move(0)};
  }
  root.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
  const i=+b.dataset.pick;
@@ -182,10 +191,18 @@ function draw(){
  move(1);
  return;
  }
- if(step===0){type=i;choosingScope=true;move(0);return}
+ if(step===0){event('start');type=i;choosingScope=true;move(0);return}
  if(step===1)home=i;else if(step===2)goal=i;else design=i;
  move(step+1);
  });
+ if((step===5||step===7)&&!demo){
+   const ref=id.slice(0,8);
+   const request=document.createElement('a');
+   request.className='qcontact';
+   request.href='mailto:martin@urbanflipstudio.com?subject='+encodeURIComponent('Egyeztetés a kalkulációról · '+ref)+'&body='+encodeURIComponent('Kérem, hogy az Urban Flip Studio e-mailben keressen meg a '+ref+' azonosítójú kalkulációmmal kapcsolatban.');
+   request.textContent='Szeretném e-mailben átbeszélni a kalkulációt →';
+   body.append(request);
+ }
  if(step===5||step===6)body.insertAdjacentHTML('beforeend','<small role="status">'+(demo?'Előnézet · Nincs valódi küldés.':'')+'</small>');
 }
 function details(){
@@ -213,7 +230,7 @@ async function send(data,next){
  move(next);
  }catch{
  controls.forEach(b=>b.disabled=false);
- status.textContent='A küldést nem sikerült visszaigazolni. Próbálja újra, vagy írjon a martin@urbanflipstudio.com címre.';
+ event('error');status.textContent='A küldést nem sikerült visszaigazolni. Próbálja újra, vagy írjon a martin@urbanflipstudio.com címre.';
  }finally{pending=false}
 }
 draw();

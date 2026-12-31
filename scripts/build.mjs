@@ -26,13 +26,16 @@ const assets = {};
 // Legacy loaders remain disabled: the common consent controller owns all measurement.
 if (process.env.OAI_PIXEL_ID || site.oaiPixelId || site.goatcounter || !/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(site.formEndpoint) || site.investorFormEndpoint) throw new Error('Legacy tracking and external forms need a separate consent/legal review.');
 const measurementPages = LANGS.flatMap(l => { setLang(l); return allPages(); });
+setLang('hu');
+const extraPaths = ['/lakasfelujitas-budapest/kalkulator/',...campaignPages().map(page=>page.path)];
 const isPaybackGuide = page => page.body.includes('data-guide-payback');
-const measurementPaths = measurementPages.filter(page => !isPaybackGuide(page)).map(page => page.path);
-const extendedMeasurementPaths = measurementPages.map(page => page.path);
+const measurementPaths = measurementPages.filter(page => !isPaybackGuide(page)).map(page => page.path).concat(extraPaths);
+const extendedMeasurementPaths = measurementPages.map(page => page.path).concat(extraPaths);
 const measurementCode = readFileSync(join(ROOT, 'src/assets/measurement.js'), 'utf8');
 const measurementAsset = paths => 'window.__ufsMeasurementConfig = ' + JSON.stringify({ ...measurement, paths }) + ';\n' + measurementCode;
 setLang('hu');
 const assetSrc = {
+  'web-vitals-6.2.3.js': readFileSync(join(ROOT,'src/assets/web-vitals-6.2.3.js'),'utf8'),
   'home.js': readFileSync(join(ROOT,'src/assets/home.js'),'utf8'),
   'projects.css': readFileSync(join(ROOT,'src/assets/projects.css'),'utf8'),
   'home.css': readFileSync(join(ROOT,'src/assets/home.css'),'utf8'),
@@ -81,7 +84,7 @@ for (const [f, content] of Object.entries(assetSrc)) {
   assets[f] = `/assets/${f}?v=${assetVersion(content)}`;
 }
 for (const f of readdirSync(join(ROOT, 'src', 'assets', 'fonts'))) copyFileSync(join(ROOT, 'src', 'assets', 'fonts', f), join(ROOT, 'assets', 'fonts', f));
-const PRELOAD_FONTS = ['fraunces-normal-400-latin.woff2', 'fraunces-normal-400-latin-ext.woff2', 'inter-latin.woff2'];
+const PRELOAD_FONTS = ['fraunces-normal-400-latin.woff2', 'fraunces-normal-400-hu.woff2', 'inter-latin.woff2'];
 
 // Expand only to configured providers, keeping inline scripts and eval blocked.
 const sources = measurementCsp();
@@ -137,6 +140,7 @@ ${page.ogImagePath ? `<meta name="twitter:image" content="${ogUrl}">\n` : ''}<li
 ${PRELOAD_FONTS.map((f) => `<link rel="preload" href="/assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="${assets['site.css']}">
 ${page.article?`<link rel="stylesheet" href="${assets['guide-actions.css']}">\n` : ''}${isPaybackGuide(page)?`<link rel="stylesheet" href="${assets['guide-payback.css']}">\n<script src="${assets['guide-payback.js']}" defer></script>\n`:''}${(page.key==='projects'||page.body.includes('class="section section--alt project-costs"')||page.body.includes('class="project-costs-overview"'))?`<link rel="stylesheet" href="${assets['projects.css']}">\n`:''}${page.key==='home'?`<link rel="stylesheet" href="${assets['home.css']}">\n${lang==='hu'?`<script src="${assets['home.js']}" defer></script>\n`:''}`:''}${page.body.includes('class="uf-')||page.body.includes('wrap uf-')?`<link rel="stylesheet" href="${assets['guides.css']}">`:''}
+${page.body.includes('id="ufquick"')?['project-match.js','interior.js','renovation-prices.js'].map(x=>`<link rel="modulepreload" href="${assets[x]}">`).join(''):''}
 ${page.campaignAssets?`<link rel="stylesheet" href="${assets['campaign.css']}"><script src="${assets['campaign.js']}" defer></script>\n`:''}${lang==='hu'?`<link rel="stylesheet" href="${assets['nav.css']}"><script defer src="${assets['nav.js']}"></script>\n`:''}${page.body.includes('id="ufquick"')?`<link rel="stylesheet" href="${assets['quick.css']}"><script type="module" src="${assets['quick.js']}"></script>\n`:''}${page.key==='renovation'&&lang!=='hu'?`<script type="module" src="${assets['renovation.js']}"></script>`:''}
 <script src="${assets[isPaybackGuide(page)?'guide-measurement.js':'measurement.js']}" defer></script>
 ${page.investorAssets ? `<link rel="stylesheet" href="${assets['investor.css']}"><script type="module" src="${assets['investor.js']}"></script>` : ''}
@@ -149,6 +153,7 @@ ${page.jsonLd.map((j) => `<script type="application/ld+json">${JSON.stringify(j)
 <a class="skip-link" href="#tartalom">${t({ hu: 'Ugrás a tartalomhoz', en: 'Skip to content' })}</a>
 ${page.landing ? `<header class="header header--landing"><div class="header__inner"><a class="brand" href="${href('home')}">${esc(site.name)}</a><div class="header__end">${LangSwitch(alternates)}<a class="btn btn--solid" href="#erdeklodes">${t({hu:'Egyeztessünk',en:'Let’s talk'})}</a></div></div></header>` : Header({ path: page.path, overlay: !!page.overlayHeader, alternates })}
 ${page.body}
+${!['contact','terms','cookies','privacy'].includes(page.key)&&!page.path?.includes('/kalkulator/')&&page.path!=='/404.html'?`<a class="scroll-contact" data-cta="scroll_contact" href="${page.landing?'#erdeklodes':page.key==='interior'?'#ajanlatkeres':href('contact')}" hidden>${t({hu:'Egyeztetést kérek',en:'Get in touch'})} <span aria-hidden="true">→</span></a>`:''}
 ${page.landing ? `<footer class="footer"><div class="wrap"><p class="footer__brand">${esc(site.name)}</p><p>Budapest · <a href="${site.phoneHref}">${esc(site.phone)}</a> · <a href="mailto:${site.email}">${esc(site.email)}</a></p><p><a href="${href('privacy')}">${t({hu:'Adatkezelési tájékoztató',en:'Privacy notice'})}</a> · <a href="${href('imprint')}">${t({hu:'Impresszum',en:'Legal notice'})}</a> · <a href="${href('terms')}">${t({hu:'ÁSZF',en:'Terms'})}</a> · <a href="${href('cookies')}">${t({hu:'Sütitájékoztató',en:'Cookies'})}</a>${measurement.active ? ` · <a href="#consent" data-consent-open>${t({hu:'Mérési beállítások',en:'Measurement settings'})}</a>` : ''}</p></div></footer>` : Footer()}
 ${measurement.active ? ConsentBanner() : ''}
 </body>

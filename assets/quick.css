@@ -116,3 +116,22 @@ main:has(#ufquick) .page-head .lead{font-size:14px}
 #ufquick .qreference{display:inline-flex;align-items:center;min-height:44px}
 #ufquick .qfinal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 #ufquick .qanswers{margin:16px 0}
+
+#ufquick:empty{min-height:clamp(510px,37vw + 42px,575px)}
+@media(max-width:730px){
+ #ufquick:empty{min-height:520px}
+ main:has(#ufquick) .page-head{padding-block:1.2rem .85rem}
+ main:has(#ufquick) .page-head h1{font-size:clamp(1.45rem,7.2vw,2rem)}
+ #ufquick h2{margin:8px 0;font-size:1.28rem}
+ #ufquick .qcards strong{font-size:1.14rem;margin-top:8px}
+ #ufquick .qcards img{min-height:88px}
+ #ufquick .qcards span{font-size:.84rem}
+ #ufquick .qcards b{font-size:.84rem;padding:5px 8px;margin-block:3px 8px}
+ #ufquick .qcards{gap:.55rem}
+ #ufquick .qsize button{width:44px;height:44px}
+ #ufquick .qrange+p{font-size:.875rem;line-height:1.4;margin-top:0}
+ #ufquick .qrange{gap:8px}
+ #ufquick .qrange input{min-width:0}
+}
+#ufquick .qcontact{display:inline-flex;align-items:center;font-size:.94rem;min-height:44px;margin-top:12px;line-height:1.5;color:var(--olive-deep);text-underline-offset:4px}
+

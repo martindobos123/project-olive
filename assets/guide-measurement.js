@@ -1,4 +1,4 @@
-window.__ufsMeasurementConfig = {"noticeVersion":"2026-11-14.4","openai":"8nMWbTQu8a6FGm6nibftaf","ga4":"","gtm":"GTM-5RM2FGZ5","meta":"","googleAds":"","adsLeadLabel":"","linkedin":"","linkedinLead":"","tiktok":"","providers":["ga4","meta","openai"],"active":true,"debug":false,"purposeGatingVerified":true,"revision":"7db023785f491e93","paths":["/","/szolgaltatasok/","/projektek/","/projektek/vamhaz-korut/","/projektek/gozmozdony-utca/","/projektek/balazs-bela-utca/","/rolunk/","/kapcsolat/","/adatkezeles/","/impresszum/","/aszf/","/sutik/","/befektetoknek/","/befektetoi-egyuttmukodes/","/befektetoknek/projektek/vamhaz-korut/","/befektetoknek/projektek/gozmozdony-utca/","/befektetoknek/projektek/balazs-bela-utca/","/erteknoveles/","/lakberendezes/","/tudastar/","/lakasfelujitas-budapest/","/rolunk/sugi/","/rolunk/martin/","/tudastar/felujitas-arak-2027/","/tudastar/50-m2-koltsegvetes/","/tudastar/lakberendezo-dijak/","/tudastar/generalkivitelezo-vagy-szakemberek/","/tudastar/felujitas-idotartama/","/tudastar/panellakas-felujitas/","/tudastar/nagypolgari-lakas/","/tudastar/egyszobasbol-nappali-halo/","/tudastar/felujitas-erteknoveles/","/tudastar/felujitas-kulfoldrol/","/tudastar/kulcsrakesz-lakas/","/tudastar/kivitelezo-valasztas/","/tudastar/lakaskultura-vamhaz/","/tudastar/panel-55-m2-arak/","/tudastar/35-m2-berendezes/","/tudastar/felujitas-10-20-30-millio/","/tudastar/berendezes-butorokkal/","/tudastar/tiz-felujitasi-hiba/","/tudastar/ferencvaros-lakasfelujitas/","/tudastar/kobanya-panel-felujitas/","/tudastar/felujitott-lakas-eladas-kiadas-megterules/","/tudastar/berendezett-vagy-ures-lakas/","/tudastar/vamhaz-korut-felujitas-3-plusz-1-honap/","/szolgaltatasok/panellakas-felujitas/","/szolgaltatasok/nagypolgari-lakas-felujitas/","/szolgaltatasok/kis-lakas-lakberendezes/","/szolgaltatasok/kulcsrakesz-lakasfelujitas/","/szolgaltatasok/befektetesi-lakas-felujitas/","/szolgaltatasok/3d-latvanytervezes/","/szolgaltatasok/felujitas-kulfoldrol/","/szolgaltatasok/egyedi-butor-tervezes/","/404.html","/en/","/en/services/","/en/projects/","/en/projects/vamhaz-korut/","/en/projects/gozmozdony-utca/","/en/projects/balazs-bela-utca/","/en/about/","/en/contact/","/en/privacy/","/en/legal-notice/","/en/terms/","/en/cookies/","/en/investors/","/en/investor-partnership/","/en/investors/projects/vamhaz-korut/","/en/investors/projects/gozmozdony-utca/","/en/investors/projects/balazs-bela-utca/","/en/sale-preparation/","/en/interior-design/","/en/guides/","/en/apartment-renovation-budapest/","/en/about/sugi/","/en/about/martin/","/en/guides/renovation-costs-2027/","/en/guides/50-sqm-budget/","/en/guides/interior-design-fees/","/en/guides/main-contractor-or-trades/","/en/guides/renovation-timeline/","/en/guides/panel-flat-renovation/","/en/guides/period-apartments/","/en/guides/separate-sleeping-area/","/en/guides/renovation-resale-value/","/en/guides/renovating-from-abroad/","/en/guides/turnkey-renovation/","/en/guides/choosing-a-contractor/","/en/guides/lakaskultura-feature/","/en/guides/55-sqm-panel-budget/","/en/guides/35-sqm-layout/","/en/guides/renovating-on-10-20-30-million/","/en/guides/furnishing-costs/","/en/guides/ten-renovation-checks/","/en/guides/district-ix-renovation/","/en/guides/district-x-panel-renovation/","/en/guides/renovated-apartment-sale-rental-payback/","/en/guides/furnished-or-empty-apartment/","/en/guides/vamhaz-korut-renovation-timeline/","/en/services/panel-flat-renovation/","/en/services/period-apartment-renovation/","/en/services/small-apartment-design/","/en/services/turnkey-renovation/","/en/services/investment-property-renovation/","/en/services/3d-interior-design/","/en/services/renovation-for-overseas-owners/","/en/services/built-in-furniture-planning/"]};
+window.__ufsMeasurementConfig = {"noticeVersion":"2026-11-14.4","openai":"8nMWbTQu8a6FGm6nibftaf","ga4":"","gtm":"GTM-5RM2FGZ5","meta":"","googleAds":"","adsLeadLabel":"","linkedin":"","linkedinLead":"","tiktok":"","providers":["ga4","meta","openai"],"active":true,"debug":false,"purposeGatingVerified":true,"revision":"7db023785f491e93","paths":["/","/szolgaltatasok/","/projektek/","/projektek/vamhaz-korut/","/projektek/gozmozdony-utca/","/projektek/balazs-bela-utca/","/rolunk/","/kapcsolat/","/adatkezeles/","/impresszum/","/aszf/","/sutik/","/befektetoknek/","/befektetoi-egyuttmukodes/","/befektetoknek/projektek/vamhaz-korut/","/befektetoknek/projektek/gozmozdony-utca/","/befektetoknek/projektek/balazs-bela-utca/","/erteknoveles/","/lakberendezes/","/tudastar/","/lakasfelujitas-budapest/","/rolunk/sugi/","/rolunk/martin/","/tudastar/felujitas-arak-2027/","/tudastar/50-m2-koltsegvetes/","/tudastar/lakberendezo-dijak/","/tudastar/generalkivitelezo-vagy-szakemberek/","/tudastar/felujitas-idotartama/","/tudastar/panellakas-felujitas/","/tudastar/nagypolgari-lakas/","/tudastar/egyszobasbol-nappali-halo/","/tudastar/felujitas-erteknoveles/","/tudastar/felujitas-kulfoldrol/","/tudastar/kulcsrakesz-lakas/","/tudastar/kivitelezo-valasztas/","/tudastar/lakaskultura-vamhaz/","/tudastar/panel-55-m2-arak/","/tudastar/35-m2-berendezes/","/tudastar/felujitas-10-20-30-millio/","/tudastar/berendezes-butorokkal/","/tudastar/tiz-felujitasi-hiba/","/tudastar/ferencvaros-lakasfelujitas/","/tudastar/kobanya-panel-felujitas/","/tudastar/felujitott-lakas-eladas-kiadas-megterules/","/tudastar/berendezett-vagy-ures-lakas/","/tudastar/vamhaz-korut-felujitas-3-plusz-1-honap/","/szolgaltatasok/panellakas-felujitas/","/szolgaltatasok/nagypolgari-lakas-felujitas/","/szolgaltatasok/kis-lakas-lakberendezes/","/szolgaltatasok/kulcsrakesz-lakasfelujitas/","/szolgaltatasok/befektetesi-lakas-felujitas/","/szolgaltatasok/3d-latvanytervezes/","/szolgaltatasok/felujitas-kulfoldrol/","/szolgaltatasok/egyedi-butor-tervezes/","/404.html","/en/","/en/services/","/en/projects/","/en/projects/vamhaz-korut/","/en/projects/gozmozdony-utca/","/en/projects/balazs-bela-utca/","/en/about/","/en/contact/","/en/privacy/","/en/legal-notice/","/en/terms/","/en/cookies/","/en/investors/","/en/investor-partnership/","/en/investors/projects/vamhaz-korut/","/en/investors/projects/gozmozdony-utca/","/en/investors/projects/balazs-bela-utca/","/en/sale-preparation/","/en/interior-design/","/en/guides/","/en/apartment-renovation-budapest/","/en/about/sugi/","/en/about/martin/","/en/guides/renovation-costs-2027/","/en/guides/50-sqm-budget/","/en/guides/interior-design-fees/","/en/guides/main-contractor-or-trades/","/en/guides/renovation-timeline/","/en/guides/panel-flat-renovation/","/en/guides/period-apartments/","/en/guides/separate-sleeping-area/","/en/guides/renovation-resale-value/","/en/guides/renovating-from-abroad/","/en/guides/turnkey-renovation/","/en/guides/choosing-a-contractor/","/en/guides/lakaskultura-feature/","/en/guides/55-sqm-panel-budget/","/en/guides/35-sqm-layout/","/en/guides/renovating-on-10-20-30-million/","/en/guides/furnishing-costs/","/en/guides/ten-renovation-checks/","/en/guides/district-ix-renovation/","/en/guides/district-x-panel-renovation/","/en/guides/renovated-apartment-sale-rental-payback/","/en/guides/furnished-or-empty-apartment/","/en/guides/vamhaz-korut-renovation-timeline/","/en/services/panel-flat-renovation/","/en/services/period-apartment-renovation/","/en/services/small-apartment-design/","/en/services/turnkey-renovation/","/en/services/investment-property-renovation/","/en/services/3d-interior-design/","/en/services/renovation-for-overseas-owners/","/en/services/built-in-furniture-planning/","/lakasfelujitas-budapest/kalkulator/","/elado-lakas-atnezes/","/lakasfrissites-2000-2015/","/panel-teljes-felujitas/","/kiadas-elotti-lakasfrissites/","/budapesti-felujitas-kulfoldrol/","/budai-hazfelujitas/","/hazfelujitas-budaors-erd-diosd/","/lakberendezes-telki-budakeszi/","/hazfelujitas-ii-kerulet/","/hazfelujitas-xii-kerulet/","/hazfelujitas-budaors/","/hazfelujitas-erd/","/hazfelujitas-diosd/","/lakberendezes-telki/","/lakberendezes-budajeno/","/lakberendezes-paty/","/lakberendezes-budakeszi/","/teljes-felujitas-sajat-otthonra/","/teljes-felujitas-eladas-elott/","/home-staging-budapest/","/reszleges-lakasfrissites/","/lakberendezes-egyedi-butorokkal/","/bekoltozes-elotti-lakberendezes/","/nagypolgari-otthon-felujitasa/","/vetel-elotti-felujitasi-attekintes/","/teljes-felujitas-iranyar/","/eladas-elotti-fotozas/","/bontastol-a-kesz-otthonig/","/eladas-elotti-koltsegek/","/ket-berlo-kozott/","/egy-szoba-frissitese/","/kulcsatadas-utan/","/panel-koltsegek-55-m2/","/hely-egy-dolgozosaroknak/","/vamhaz-galerias-otthon/"]};
 /* Consent-gated measurement. No SDK, event backlog or attribution storage before opt-in. */
 (function () {
   'use strict';
@@ -239,6 +239,36 @@ window.__ufsMeasurementConfig = {"noticeVersion":"2026-11-14.4","openai":"8nMWbT
       return true;
     } catch (_) { return false; } // Measuring must never break the website.
   }
+
+  // Only aggregated timing and step names. Keep these out of marketing pixels.
+  function gaMetric(event,values) {
+    if (!config.active || closed || !state.analytics || !consentAt || Date.now()-consentAt>=TTL ||
+        (config.gtm && !gtmAllowed()) || !config.paths.includes(path)) return;
+    var target=config.ga4 || (config.gtm==='GTM-5RM2FGZ5'?'G-11M7MVNNC8':'');
+    if(!target) return;
+    try{
+      window.gtag('event',event,Object.assign({send_to:target,page_location:location.origin+path,
+        page_referrer:origin(document.referrer),page_path:path,non_interaction:true},values));
+    } catch (_) {}
+  }
+  var metricsRequested=false;
+  function enableMetrics(){
+    if(metricsRequested||!state.analytics||!window.PerformanceObserver||closed)return;
+    metricsRequested=true;
+    import('/assets/web-vitals-6.2.3.js').then(function(wv){
+      function report(metric){
+        var label=metric.name.toLowerCase(),rating=metric.rating.replace(/-/g,'_');
+        if(!['cls','lcp','inp'].includes(label))return;
+        gaMetric('ufs_'+label+'_'+rating,{metric_name:metric.name, metric_rating:rating, metric_value:Math.round(metric.value*(label==='cls'?1000:1))});
+      }
+      wv.onCLS(report); wv.onLCP(report); wv.onINP(report);
+    }).catch(function(){metricsRequested=false});
+  }
+  function stage(key){
+    if(/^(calc_(start|scope|home|purpose|design|email|estimate|rooms|details|quote|error)|callback_(select|sent))$/.test(key))
+      gaMetric('ufs_'+key,{});
+  }
+
   var consentAt = 0;
   function scheduleExpiry() {
     clearTimeout(consentTimer);
@@ -268,7 +298,7 @@ window.__ufsMeasurementConfig = {"noticeVersion":"2026-11-14.4","openai":"8nMWbT
       location.reload(); return;
     }
     signal('update'); start();
-    if (state.analytics && !previous.analytics) track('page_view');
+    if (state.analytics && !previous.analytics) {track('page_view');enableMetrics()}
     if (config.gtm && state.marketing && !previous.marketing) track('marketing_page_view');
   }
   function show() {
@@ -279,7 +309,7 @@ window.__ufsMeasurementConfig = {"noticeVersion":"2026-11-14.4","openai":"8nMWbT
     if (bar.querySelector('[name=marketing]')) bar.querySelector('[name=marketing]').checked = state.marketing;
     bar.querySelector('button').focus();
   }
-  window.ufsMeasurement = { track: track, openSettings: show };
+  window.ufsMeasurement = { track: track, openSettings: show, stage: stage };
   var choice = readChoice();
   if (choice) apply(choice, false, choice.at);
   else { removeAttribution(); clearCookies(); if (bar) bar.hidden = false; }

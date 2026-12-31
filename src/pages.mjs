@@ -150,6 +150,14 @@ ${lang === 'hu' ? `    ${studioStatement(true, `
 
 <section class="section" aria-labelledby="proj-title"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Projektek', en: 'Projects' }), title: t({ hu: 'Válogatott munkáink', en: 'Selected work' }), id: 'proj-title' })}
+  <div class="featured-design">
+    <a class="featured-design__picture" href="${href('interior')}#pecz-360" aria-label="${t({hu:'Pecz Samu utca · 360°-os látványterv',en:'Pecz Samu utca · 360° design preview'})}"><img loading="lazy" decoding="async" src="/images/interior/preview/nappali-800.webp" width="800" height="1000" alt="${t({hu:'A Pecz Samu utcai nappali hangulattáblája',en:'Living room moodboard for Pecz Samu utca'})}"></a>
+    <div><p class="eyebrow">Pecz Samu utca · 126 m²</p>
+    <h3>${t({hu:'Két új fürdőszoba és egyedi bútorok',en:'Two new bathrooms and bespoke furniture'})}</h3>
+    <p>${t({hu:'A lakás elrendezése bevált. A fürdőket megújítottuk, a beépített szekrényeket a helyükre terveztük, a világítást az új bútorokhoz igazítottuk.',en:'The layout worked well. We updated both bathrooms, designed built-in storage to fit the space and planned the lighting around the new furniture.'})}</p>
+    <a class="link-arrow" href="${href('interior')}#pecz-360">${t({hu:'Körülnézek a nappali 360°-os tervén',en:'Explore the 360° living room design'})}</a>
+    </div>
+  </div>
   ${ProjectCostOverview()}
   <ul class="projects">${projects.map((p) => ProjectCard(p)).join('')}</ul>
   ${MidCta({
@@ -513,11 +521,12 @@ ${PageHead({
   crumbs, eyebrow: t({ hu: 'Kapcsolat', en: 'Contact' }),
   title: t({ hu: 'Egyeztessünk a terveiről', en: 'Let’s discuss your plans' }),
   intro: t({
-    hu: 'Írja meg röviden, hogy felújításhoz, lakberendezéshez, eladásra felkészítéshez vagy befektetői együttműködéshez keres segítséget. Az alábbi űrlapon, telefonon, e-mailben vagy WhatsAppon is elér minket.',
-    en: 'Tell us briefly whether you need renovation, interior design, sale preparation or an investor partnership. Use the form below, call, email or message us on WhatsApp.',
+    hu: 'Írjon nekünk, kérjen visszahívást, vagy hívjon közvetlenül.',
+    en: 'Send us a message, request a callback or call us directly.',
   }),
 })}
-<section class="section"><div class="wrap contact-grid">
+<div class="wrap direct-call"><a class="link-arrow" href="${site.phoneHref}">${esc(site.phone)}</a> <a class="link-arrow" href="${site.whatsapp}" rel="noopener" target="_blank">WhatsApp</a></div>
+<section class="section contact-main"><div class="wrap contact-grid">
   <div><h2 class="mb-md">${t({ hu: 'Miben segíthetünk?', en: 'How can we help?' })}</h2>${ContactForm({ services: formServices })}</div>
   <aside aria-labelledby="elerhetoseg">
     <h2 id="elerhetoseg" class="eyebrow">${t({ hu: 'Közvetlen elérhetőség', en: 'Direct contact' })}</h2>

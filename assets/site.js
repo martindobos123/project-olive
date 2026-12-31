@@ -10,7 +10,7 @@
     sending: 'Sending…',
     sent: 'Thank you, your message was submitted. We will be in touch soon.',
     failed: 'We could not confirm submission. Your details are still here. Open the message below and send it from your email app.',
-    labels: { nev: 'Name', email: 'Email', telefon: 'Phone', helyszin: 'Property location', szolgaltatas: 'Service / package', alapterulet: 'Area (m²)', latvanyterv: '3D visualisation option', felujitas: 'Separate renovation quote', kalkulalt_dij: 'Indicative gross service fee', kezdes: 'Planned start', keret: 'Estimated budget', leiras: 'Description' },
+    labels: { valasz: 'Reply via', nev: 'Name', email: 'Email', telefon: 'Phone', helyszin: 'Property location', szolgaltatas: 'Service / package', alapterulet: 'Area (m²)', latvanyterv: '3D visualisation option', felujitas: 'Separate renovation quote', kalkulalt_dij: 'Indicative gross service fee', kezdes: 'Planned start', keret: 'Estimated budget', leiras: 'Description' },
     subject: 'Project enquiry — ',
     mailto: function (to) { return 'We opened your email app with a pre-filled message — press send to deliver it. If it did not open, write to us directly at ' + to + '.'; },
   } : {
@@ -20,7 +20,7 @@
     sending: 'Küldés…',
     sent: 'Köszönjük, az üzenetet elküldtük. Hamarosan jelentkezünk.',
     failed: 'A küldést nem sikerült megerősíteni. Az adatok megmaradtak. Az alábbi gombbal megnyithatja az üzenetet, majd a levelezőjében küldheti el.',
-    labels: { nev: 'Név', email: 'E-mail', telefon: 'Telefon', helyszin: 'Ingatlan helye', szolgaltatas: 'Szolgáltatás / csomag', alapterulet: 'Alapterület (m²)', latvanyterv: '3D látványtervezés', felujitas: 'Külön felújítási ajánlat', kalkulalt_dij: 'Tájékoztató bruttó szolgáltatási díj', kezdes: 'Tervezett kezdés', keret: 'Becsült keret', leiras: 'Leírás' },
+    labels: { valasz: 'Válasz módja', nev: 'Név', email: 'E-mail', telefon: 'Telefon', helyszin: 'Ingatlan helye', szolgaltatas: 'Szolgáltatás / csomag', alapterulet: 'Alapterület (m²)', latvanyterv: '3D látványtervezés', felujitas: 'Külön felújítási ajánlat', kalkulalt_dij: 'Tájékoztató bruttó szolgáltatási díj', kezdes: 'Tervezett kezdés', keret: 'Becsült keret', leiras: 'Leírás' },
     subject: 'Projekt-megkeresés — ',
     mailto: function (to) { return 'Megnyitottuk a levelezőprogramját egy előre kitöltött üzenettel — a küldés gombbal juttathatja el hozzánk. Ha nem nyílt meg, írjon közvetlenül a ' + to + ' címre.'; },
   };
@@ -218,6 +218,7 @@
       if (form.elements.namedItem('_gotcha').value) return;
       if (window.ufsMeasurement) window.ufsMeasurement.track('form_submit_attempt', { form_id: form.hasAttribute('data-subject') ? 'interior' : 'contact' });
       var data = new FormData(form);
+      var callback=data.get('valasz')==='callback';
       var endpoint = form.getAttribute('data-endpoint');
       if (endpoint) {
         var button = form.querySelector('button[type="submit"]');
@@ -226,7 +227,7 @@
         form.setAttribute('aria-busy', 'true');
         button.disabled = true;
         status.textContent = T.sending;
-        data.set('subject', form.hasAttribute('data-subject') ? 'Urban Flip Studio – Lakberendezési ajánlatkérés' : 'Urban Flip Studio – Kapcsolat');
+        data.set('subject', callback ? 'Urban Flip Studio – Visszahíváskérés' : form.hasAttribute('data-subject') ? 'Urban Flip Studio – Lakberendezési ajánlatkérés' : 'Urban Flip Studio – Kapcsolat');
         data.set('language', EN ? 'en' : 'hu');
         fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' },
           signal: controller.signal, credentials: 'omit', referrerPolicy: 'origin', redirect: 'error' })
@@ -236,7 +237,8 @@
           })
           .then(function (result) {
             if (!result || result.error || (result.errors && result.errors.length) || (result.ok !== true && result.success !== true && typeof result.next !== 'string')) throw new Error('Rejected');
-            status.textContent = T.sent;
+            status.textContent = callback ? (EN?'Thanks, we received your callback request.':'Köszönjük! Megkaptuk a visszahívási kérését.') : T.sent;
+            if(callback) window.ufsMeasurement?.stage?.('callback_sent');
             form.reset();
             if (window.ufsMeasurement) window.ufsMeasurement.track('generate_lead', { form_id: form.hasAttribute('data-subject') ? 'interior' : 'contact' });
           })
@@ -260,3 +262,43 @@
   }
 
 })();
+
+/* Switch the reply channel without losing a prefilled calculator brief. */
+(function(){
+ const form=document.querySelector('#contact-form:has(.contact-choice)');
+ if(form){
+  const email=form.elements.email, phone=form.elements.telefon, submit=form.querySelector('button[type=submit]');
+  const en=document.documentElement.lang==='en';
+  const normal=en?'Send message':'Üzenet küldése';
+  const sync=()=>{
+   const callback=form.elements.valasz.value==='callback';
+   phone.required=callback; email.required=!callback;
+   phone.disabled=!callback; email.disabled=callback;
+   phone.closest('.field').hidden=!callback;email.closest('.field').hidden=callback;
+   submit.textContent=callback?(en?'Request a callback':'Visszahívást kérek'):form.querySelector('#quote-context')?'Árajánlatkérés elküldése':normal;
+  };
+  phone.pattern='(?=(?:[^0-9]*[0-9]){7,15}[^0-9]*$)[0-9+ \\(\\)\\-]+';
+  phone.title=en?'Please enter a phone number with 7 to 15 digits.':'Adjon meg egy 7–15 számjegyből álló telefonszámot.';
+  form.querySelector('.contact-choice').addEventListener('change',()=>{sync();if(phone.required)window.ufsMeasurement?.stage?.('callback_select')});
+  form.addEventListener('reset',()=>requestAnimationFrame(()=>{
+    form.querySelector('#quote-context')?.remove();
+    form.querySelector('[name=kalkulacio_azonosito]')?.remove();
+    form.querySelector('.contact-extra').open=false;
+    sync();
+  }));
+  window.addEventListener('pageshow',sync);sync();
+ }
+ const link=document.querySelector('.scroll-contact');if(!link)return;
+ const media=matchMedia('(max-width:799px)');
+ const avoid=[...document.querySelectorAll('main form,main #ufquick,main .closing-cta,footer,.campaign-enquiry,.id-quote-layout,main .mid-cta,main .ba,main [data-cta*=contact],main a.link-arrow[href*=kapcsolat],main .featured-design,main .id-panorama')];
+ const visible=new Set();
+ const update=()=>{link.hidden=!media.matches || scrollY<innerHeight*.85 || !!visible.size || !!document.querySelector('.consent:not([hidden]),dialog[open],input:focus,select:focus,textarea:focus')};
+ if(!('IntersectionObserver' in window))return;
+ const observer=new IntersectionObserver(entries=>{for(const entry of entries)entry.isIntersecting?visible.add(entry.target):visible.delete(entry.target);update()},{rootMargin:'0px 0px 55px'});
+ avoid.forEach(e=>observer.observe(e));
+ let raf=false;
+ function queue(){if(!raf){raf=true;requestAnimationFrame(()=>{raf=false;update()})}}
+ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);document.addEventListener('focusin',queue);document.addEventListener('focusout',queue);
+ document.getElementById('consent')?.addEventListener('click',queue);update();
+})();
+

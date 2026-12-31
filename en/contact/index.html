@@ -28,16 +28,17 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/fraunces-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/fraunces-normal-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fraunces-normal-400-hu.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=9540e38d">
-
-
-<script src="/assets/measurement.js?v=883c0f34" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=09adca87">
 
 
 
-<script src="/assets/site.js?v=459c984b" defer></script>
+<script src="/assets/measurement.js?v=5abb1070" defer></script>
+
+
+
+<script src="/assets/site.js?v=518d4783" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://urbanflipstudio.com/#business","name":"Urban Flip Studio","url":"https://urbanflipstudio.com/en/","telephone":"+36706043807","email":"martin@urbanflipstudio.com","image":"https://urbanflipstudio.com/images/projects/vamhaz-korut/after/nappali-szemben-og.jpg","description":"Full apartment renovation, interior design and styling, sale preparation and investor partnerships in Budapest.","areaServed":{"@type":"City","name":"Budapest"},"openingHours":"Mo-Su 10:00-19:00","sameAs":["https://www.instagram.com/urbanflipstudio/"],"inLanguage":"en"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://urbanflipstudio.com/en/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://urbanflipstudio.com/en/contact/"}]}</script>
 </head>
@@ -72,18 +73,25 @@
   <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a data-cta="hero-1" href="/en/">Home</a></li><li><span aria-current="page">Contact</span></li></ol></nav>
   <span class="eyebrow">Contact</span>
   <h1>Let’s discuss your plans</h1>
-  <p class="lead">Tell us briefly whether you need renovation, interior design, sale preparation or an investor partnership. Use the form below, call, email or message us on WhatsApp.</p>
+  <p class="lead">Send us a message, request a callback or call us directly.</p>
 </div></header>
-<section class="section"><div class="wrap contact-grid">
+<div class="wrap direct-call"><a class="link-arrow" href="tel:+36706043807">+36 70 604 3807</a> <a class="link-arrow" href="https://wa.me/36706043807" rel="noopener" target="_blank">WhatsApp</a></div>
+<section class="section contact-main"><div class="wrap contact-grid">
   <div><h2 class="mb-md">How can we help?</h2><form class="form" id="contact-form" method="post" novalidate data-endpoint="https://formspree.io/f/xyejdkwg" data-mailto="martin@urbanflipstudio.com" aria-describedby="form-note">
-  <div class="form__row"><div class="field"><label for="f-nev">Name</label><input id="f-nev" name="nev" type="text" required autocomplete="name"></div><div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div></div>
-  <div class="form__row"><div class="field"><label for="f-telefon">Phone number <span class="opt">(optional)</span></label><input id="f-telefon" name="telefon" type="tel" autocomplete="tel"></div><div class="field"><label for="f-helyszin">Property location or district <span class="opt">(optional)</span></label><input id="f-helyszin" name="helyszin" type="text"></div></div>
-  <div class="form__row">
-    <div class="field"><label for="f-szolgaltatas">Service you are interested in</label><select id="f-szolgaltatas" name="szolgaltatas" required><option value="">Please choose…</option><option>Full apartment renovation</option><option>Partial renovation</option><option>Layout design</option><option>Interior design and styling</option><option>Renovation and interior design together</option><option>Sale preparation / home staging</option><option>Investor partnership</option><option>Other</option></select></div>
-    <div class="field"><label for="f-kezdes">Planned start <span class="opt">(optional)</span></label><input id="f-kezdes" name="kezdes" type="text"></div>
+  <fieldset class="contact-choice"><legend class="visually-hidden">How should we get back to you?</legend>
+    <label><input type="radio" name="valasz" value="email" checked> Message</label>
+    <label><input type="radio" name="valasz" value="callback"> Call me back</label>
+  </fieldset>
+  <div class="form__row"><div class="field"><label for="f-nev">Name</label><input id="f-nev" name="nev" type="text" required autocomplete="name"></div>
+    <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+    <div class="field"><label for="f-telefon">Phone number</label><input id="f-telefon" name="telefon" type="tel" autocomplete="tel"></div>
   </div>
-  <div class="form__row"><div class="field"><label for="f-keret">Estimated budget <span class="opt">(optional)</span></label><input id="f-keret" name="keret" type="text"></div><div></div></div>
-  <div class="field"><label for="f-leiras">Short description</label><textarea id="f-leiras" name="leiras" required></textarea></div>
+  <div class="field"><label for="f-szolgaltatas">Which service do you need?</label><select id="f-szolgaltatas" name="szolgaltatas" required><option value="">Please choose…</option><option>Full apartment renovation</option><option>Partial renovation</option><option>Layout design</option><option>Interior design and styling</option><option>Renovation and interior design together</option><option>Sale preparation / home staging</option><option>Investor partnership</option><option>Other</option></select></div>
+  <div class="field"><label for="f-leiras">Message <span class="opt">(optional)</span></label><textarea id="f-leiras" name="leiras" rows="2"></textarea></div>
+  <details class="contact-extra"><summary>Location, start date and budget (optional)</summary>
+   <div class="form__row"><div class="field"><label for="f-helyszin">Location</label><input id="f-helyszin" name="helyszin" type="text"></div><div class="field"><label for="f-kezdes">Planned start</label><input id="f-kezdes" name="kezdes" type="text"></div></div>
+   <div class="field"><label for="f-keret">Estimated budget</label><input id="f-keret" name="keret" type="text"></div>
+  </details>
   <div class="field field--check"><input id="f-consent" name="hozzajarulas" type="checkbox" required><label for="f-consent">Dobos Martin processes the data I provide to respond to my enquiry. I have read the <a href="/en/privacy/" target="_blank" rel="noopener">privacy notice</a>.</label></div>
   <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off"><div><button class="btn btn--solid" type="submit">Send message</button></div>
   <p class="form__status" role="status" aria-live="polite"></p>
@@ -118,6 +126,7 @@
   </div>
 </div></section>
 </main>
+
 <footer class="footer"><div class="wrap">
   <div class="footer__grid">
     <div><p class="footer__brand">Urban Flip Studio</p><p>Full apartment renovation, interior design and styling, sale preparation and investor partnerships in Budapest.</p></div>

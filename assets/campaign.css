@@ -203,3 +203,7 @@
 @media(min-width:751px){.campaign .lp-offer{grid-template-columns:1.1fr 1fr;gap:8%}.campaign .lp-next{display:block;max-width:42ch}}
 @media(max-width:750px){.campaign h1{font-size:clamp(1.76rem,8.35vw,2.55rem)}.campaign .campaign-lead{line-height:1.47}.campaign .lp-next{font-size:.865rem}}
 @media(max-width:365px){.campaign .btn{padding-inline:10px;font-size:.91rem}}
+
+/* Keep the offer's footprint until we know if a prior request is still valid. */
+.campaign .lp-next[hidden]{display:inline-block;visibility:hidden;pointer-events:none}
+@media(min-width:751px){.campaign .lp-next[hidden]{display:block}}

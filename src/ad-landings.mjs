@@ -198,7 +198,7 @@ function questionFields(config) {
 
 function photo(image, alt, eager=false) {
   if (image.endsWith('.webp')) return `<img src="/images/projects/${image}" alt="${esc(alt)}" loading="lazy">`;
-  if (image.endsWith('.jpeg')) return `<img class="campaign-board" src="/ajanlat/otthon-7k4m2q9/assets/moodboards/etkezo.jpeg" alt="${esc(alt)}" fetchpriority="high">`;
+  if (image.endsWith('.jpeg')) return `<img class="campaign-board" src="/images/interior/preview/etkezo-800.webp" alt="${esc(alt)}" fetchpriority="high">`;
   return Picture(image, {alt,eager,sizes:'(min-width: 860px) 48vw, 100vw'});
 }
 

@@ -35,7 +35,7 @@ const configs = [
     title:'Frissítsük fel a 2000 és 2015 között épült lakását',
     description:'Ha az alaprajz bevált, de a világítás, a színek vagy a berendezés már idejétmúltnak hat, először nézzük meg, mit érdemes megtartani.',
     cta:'Egyeztetek a frissítésről',
-    hero:`<img class="campaign-board" src="${boards}nappali.jpeg" width="1600" height="2000" fetchpriority="high" alt="A Pecz Samu nappalijához tervezett színek, textilek és anyagok hangulattáblája">`,
+    hero:`<img class="campaign-board" src="/images/interior/preview/nappali-800.webp" width="1600" height="2000" fetchpriority="high" alt="A Pecz Samu nappalijához tervezett színek, textilek és anyagok hangulattáblája">`,
     caption:'Pecz Samu · nappali hangulattábla',
     method:'Mi maradhat a régi otthonból?',
     points:[
@@ -44,7 +44,7 @@ const configs = [
       ['Bútorok és tárolás', 'Átnézzük, melyik bútort érdemes megtartani, áthelyezni vagy lecserélni. A terv megmutatja, mi fér el kényelmesen.']
     ],
     evidence:`<section class="campaign-evidence" aria-labelledby="campaign-ref"><div><h2 id="campaign-ref">Pecz Samu</h2><p>A nappali és a fürdő hangulattábláján egyeztettük a színeket és anyagokat. A nappali 360°-os terve megmutatja a bútorok elrendezését és a tér arányait a megvalósítás előtt.</p><a href="${panorama}" target="_blank" rel="noopener">Bejárom a tervezett nappalit 360°-ban ↗</a></div>
-      <div class="campaign-pair campaign-pair--boards"><figure><img src="${boards}etkezo.jpeg" alt="Pecz Samu étkező hangulattábla" loading="lazy"><figcaption>Étkező · hangulattábla</figcaption></figure><figure><img src="${boards}furdoszoba.jpeg" alt="Pecz Samu fürdőszoba hangulattábla" loading="lazy"><figcaption>Fürdő · hangulattábla</figcaption></figure></div></section>`,
+      <div class="campaign-pair campaign-pair--boards"><figure><img src="/images/interior/preview/etkezo-800.webp" alt="Pecz Samu étkező hangulattábla" loading="lazy"><figcaption>Étkező · hangulattábla</figcaption></figure><figure><img src="/images/interior/preview/furdoszoba-800.webp" alt="Pecz Samu fürdőszoba hangulattábla" loading="lazy"><figcaption>Fürdő · hangulattábla</figcaption></figure></div></section>`,
     projectCosts: 'pecz-samu',
     formTitle:'Melyik helyiséggel kezdjünk?',
     formNote:'Egy helyiséggel is lehet kezdeni. Az első egyeztetéshez elég a kerület és egy rövid leírás arról, mi az, amin változtatna.',

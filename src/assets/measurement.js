@@ -238,6 +238,36 @@
       return true;
     } catch (_) { return false; } // Measuring must never break the website.
   }
+
+  // Only aggregated timing and step names. Keep these out of marketing pixels.
+  function gaMetric(event,values) {
+    if (!config.active || closed || !state.analytics || !consentAt || Date.now()-consentAt>=TTL ||
+        (config.gtm && !gtmAllowed()) || !config.paths.includes(path)) return;
+    var target=config.ga4 || (config.gtm==='GTM-5RM2FGZ5'?'G-11M7MVNNC8':'');
+    if(!target) return;
+    try{
+      window.gtag('event',event,Object.assign({send_to:target,page_location:location.origin+path,
+        page_referrer:origin(document.referrer),page_path:path,non_interaction:true},values));
+    } catch (_) {}
+  }
+  var metricsRequested=false;
+  function enableMetrics(){
+    if(metricsRequested||!state.analytics||!window.PerformanceObserver||closed)return;
+    metricsRequested=true;
+    import('/assets/web-vitals-6.2.3.js').then(function(wv){
+      function report(metric){
+        var label=metric.name.toLowerCase(),rating=metric.rating.replace(/-/g,'_');
+        if(!['cls','lcp','inp'].includes(label))return;
+        gaMetric('ufs_'+label+'_'+rating,{metric_name:metric.name, metric_rating:rating, metric_value:Math.round(metric.value*(label==='cls'?1000:1))});
+      }
+      wv.onCLS(report); wv.onLCP(report); wv.onINP(report);
+    }).catch(function(){metricsRequested=false});
+  }
+  function stage(key){
+    if(/^(calc_(start|scope|home|purpose|design|email|estimate|rooms|details|quote|error)|callback_(select|sent))$/.test(key))
+      gaMetric('ufs_'+key,{});
+  }
+
   var consentAt = 0;
   function scheduleExpiry() {
     clearTimeout(consentTimer);
@@ -267,7 +297,7 @@
       location.reload(); return;
     }
     signal('update'); start();
-    if (state.analytics && !previous.analytics) track('page_view');
+    if (state.analytics && !previous.analytics) {track('page_view');enableMetrics()}
     if (config.gtm && state.marketing && !previous.marketing) track('marketing_page_view');
   }
   function show() {
@@ -278,7 +308,7 @@
     if (bar.querySelector('[name=marketing]')) bar.querySelector('[name=marketing]').checked = state.marketing;
     bar.querySelector('button').focus();
   }
-  window.ufsMeasurement = { track: track, openSettings: show };
+  window.ufsMeasurement = { track: track, openSettings: show, stage: stage };
   var choice = readChoice();
   if (choice) apply(choice, false, choice.at);
   else { removeAttribution(); clearCookies(); if (bar) bar.hidden = false; }

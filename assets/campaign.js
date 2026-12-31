@@ -153,7 +153,7 @@
       try {sessionStorage.setItem('ufs-lp-origin', JSON.stringify({at:Date.now(),length,group,converted:kind==='lead'||flags.has('lead'),quote:kind==='details'||flags.has('details')}));} catch {}
     }
     if(event==='form_start' && data.form_id!=='contact')return;
-    if(event==='cta_click' && !['hero','team','header','bottom','offer_contact','panorama','costs','calculator'].includes(data.cta_id))return;
+    if(event==='cta_click' && !['hero','team','header','scroll_contact','bottom','offer_contact','panorama','costs','calculator'].includes(data.cta_id))return;
     flags.add(kind);
     // Built-in Event name and Content group dimensions work without a custom GA4 definition.
     window.gtag('event','lp_'+length+'_'+kind,{
