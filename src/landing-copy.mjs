@@ -171,7 +171,7 @@ export const headlines = {
 export const intro = {
   "G01": [
     "Mekkora keretet tegyen félre a panelre? Adja meg az alapterületet és a munkákat. A bruttó becslés mellé egy 55 m²-es lakás költségeit is megmutatjuk.",
-    "A felújítás bruttó irányára 12,1–12,7 millió Ft, a konyhával és a berendezéssel együtt 15,9–16,6 millió Ft. Nézze meg a tételeket, vagy számoljon a saját lakására."
+    "Ablakcsere, új konyha és üvegfal a hálónál. Egy 55 m²-es panel példáján megmutatjuk, mi tartozik a kivitelezéshez, és mennyi marad a berendezésre."
   ],
   "G02": [
     "Most vett lakást Budapesten? Sugi megtervezi, mi hová kerüljön, Martin összehangolja a szakembereket. A kulcsátadástól az utolsó lámpáig velünk egyeztet.",
@@ -195,7 +195,7 @@ export const intro = {
   ],
   "G07": [
     "Még gyártás előtt megmutatjuk, mi fér el a szekrényben, merre nyílnak az ajtók és hová kell világítás. A terveket az asztalossal is egyeztetjük.",
-    "Két fürdő, új fények és egyedi tárolók a meglévő alaprajzon. Nézze meg, miből állt össze a Pecz Samu utcai otthon 24 930 500 Ft-os végösszege."
+    "Két fürdő, új fények és egyedi tárolók a meglévő alaprajzon. Nézze meg a Pecz Samu utcai gardrób terveit és egy hasonló otthon irányárát."
   ],
   "G08": [
     "Új lakást vett? A meglévő bútorait berajzoljuk az alaprajzra. Még a festés előtt kiderül, ha a kanapé épp egy konnektort takarna el.",
@@ -277,8 +277,8 @@ export const intro = {
     "Mielőtt engedne az árból, nézzük meg a fotókat és az alaprajzot. Megmutatjuk, min változtatnánk a lakásban a következő fotózás előtt."
   ],
   "F09": [
-    "A G14 lakás alapján berendezéssel együtt bruttó 15,9–16,6 millió Ft az irányár. Nézze meg a tételeket, majd számoljon a saját lakására.",
-    "A G14 lakásnál a kivitelezés bruttó irányára 12,1–12,7 millió Ft, a konyhával és a berendezéssel együtt 15,9–16,6 millió Ft. Alább külön látja a tételeket."
+    "Mekkora keret kell egy 55 m²-es panelhez? A G14 lakásban az ablakcserétől az egyedi üvegfalon át az új konyháig megmutatjuk, mire számítson.",
+    "Mennyibe kerülhet a felújítás bútorokkal együtt? A G14 lakás példáján külön láthatja a kivitelezés és a berendezés bruttó irányárát."
   ],
   "F10": [
     "Ebben az 55 m²-es panelben az ablak mellé került az íróasztal. Az Ön alaprajzán is megnézzük, hol fér el a kihúzott szék a nyitott szekrényajtó mellett.",

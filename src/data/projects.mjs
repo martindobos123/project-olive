@@ -48,7 +48,7 @@ export const projects = [
       { label: { hu: 'Belmagasság', en: 'Ceiling height' }, value: { hu: '4,6 m', en: '4.6 m' } },
       { label: { hu: 'Épület', en: 'Building' }, value: { hu: 'Ybl Miklós tervezte saroképület', en: 'Corner building designed by Miklós Ybl' } },
       { label: { hu: 'Munka', en: 'Scope' }, value: { hu: 'Teljes enteriőrtervezés és felújítás', en: 'Complete interior design and renovation' } },
-      { label: { hu: 'Kivitelezési idő', en: 'Build time' }, value: { hu: '4 hónap', en: '4 months' } },
+      { label: { hu: 'Kivitelezési idő', en: 'Build time' }, value: { hu: '3+1 hónap', en: '3+1 months' } },
     ],
     starting: [
       {

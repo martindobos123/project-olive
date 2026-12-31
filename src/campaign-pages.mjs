@@ -66,7 +66,7 @@ const followupCampaigns = [
     points:[
       ['Vezetékek és kiállások','Felmérjük a villany- és vízhálózatot, valamint a konyhai gépek és a mosógép helyét.'],
       ['Fürdő és konyha','Megnézzük, mit érdemes a helyén hagyni, és milyen munkával járna az áthelyezés.'],
-      ['Tervezési keret','Egy 60 m²-es panel teljes felújítására alap kivitelben 13,05–14,85 millió Ft a bruttó irányár. A konyhabútor, gépek és tervezés külön tétel.']
+      ['Tervezési keret','Az ablakcserét, az egyedi üvegfalat, a konyhabútort és a gépeket a saját lakása méretei alapján külön árazzuk be.']
     ],
     evidenceTitle:'Egy 55 m²-es panel a Gőzmozdony utcában',
     evidenceText:'A lakásban a konyhát, a fürdőt és a külön WC-t újítottuk meg. A szobák egységes padlót és új berendezést kaptak.',

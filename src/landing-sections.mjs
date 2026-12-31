@@ -38,9 +38,9 @@ export function landing(c, team, calculator) {
   const slider=BeforeAfterSlider(pair,{eager:topSlider,sizes:'(min-width: 760px) 50vw, 100vw'});
   const region={F12:'II. és XII. kerület',F13:'Budaörs · Érd · Diósd',F14:'Telki és környéke'};
   const eyebrow=isHouse?(region[id]||(topic==='house'?'Házfelújítás':'Lakberendezés'))+' · 100–300 m²':({G12:'Teljes felújítás',F01:'Otthonfrissítés · 2000–2015',F08:'Eladó lakás',F07:'Új lakás berendezése',F05:'Bérbeadóknak',F03:'Felújítás és lakberendezés'}[id]||kicker[topic])+' · Budapest';
-  const [q,answer]=id==='F09'?['Mit tartalmaz a 15,9–16,6 millió Ft?','A G14 lakás bruttó irányára a kivitelezést, a konyhát és a berendezést együtt mutatja. A kalkulátorban először a saját felújítására kap becslést.']:concerns[topic];
+  const [q,answer]=id==='F09'?['Miért térhet el a kalkulátor eredménye a G14 irányárától?','A G14 esetében az ablakcsere, a hálórész üvegfala, a konyhabútor és a berendezés is szerepel a teljes összegben. A kalkulátor a kiválasztott munkákra ad becslést.']:concerns[topic];
   const heroLink=id==='F04'?'#projekt-koltseg':inline&&id!=='F09'?'#ufquick':c.heroLink||'#erdeklodes';
-  const hint=heroLink==='#ufquick'?'A bruttó becslést az oldalon és e-mailben is megkapja.':heroLink==='#projekt-koltseg'?'Tételes bontás, e-mail-cím megadása nélkül.':id==='F08'||id==='G11'?'A hirdetés linkjét kérjük. E-mailben válaszolunk.':c.questions?'Néhány választ kérünk, majd e-mailben keressük.':'Az üzenetére e-mailben válaszolunk.';
+  const hint=heroLink==='#ufquick'?'A bruttó becslést az oldalon és e-mailben is megkapja.':heroLink==='#projekt-koltseg'?'Bruttó irányárak, e-mail-cím megadása nélkül.':id==='F08'||id==='G11'?'A hirdetés linkjét kérjük. E-mailben válaszolunk.':c.questions?'Néhány választ kérünk, majd e-mailben keressük.':'Az üzenetére e-mailben válaszolunk.';
   const price=c.projectCosts ? ProjectCosts(c.projectCosts,{showCalculator:['G07','F01'].includes(id)}) : '';
   const extra=['F01','G07','F10','F08'].includes(id);
   const detail = ['G02','F03','G01','F09','G10','F11'].includes(id)?'':c.evidence;
@@ -55,7 +55,7 @@ export function landing(c, team, calculator) {
        <a class="btn btn--solid" data-cta="hero" href="${heroLink}">${esc(id==='F04'?'Megnézem a költségeket':c.heroCta||c.cta)} <span aria-hidden="true">→</span></a>
        <small class="lp-note">${hint}</small>
        ${c.panorama?`<a class="lp-next" href="${c.panorama}" data-cta="panorama" target="_blank" rel="noopener">Körülnézek a nappaliban 360°-ban ↗</a>`:''}
-       ${['G01','G03','G07','G12'].includes(id)?'<a class="lp-next" href="#projekt-koltseg" data-cta="costs">Megnézem a tételes költségeket ↓</a>':''}
+       ${['G01','G03','G07','G12'].includes(id)?'<a class="lp-next" href="#projekt-koltseg" data-cta="costs">Megnézem a költségbontást ↓</a>':''}
        ${id==='F09'?'<a class="lp-next" href="#ufquick" data-cta="calculator">A saját lakásomra számolok ↓</a>':''}
        ${hasOffer?'<a class="lp-next" hidden href="#kedvezmeny" data-cta="offer">500 000 Ft kedvezmény teljes felújításra lakberendezéssel ↓</a>':''}
      </div>

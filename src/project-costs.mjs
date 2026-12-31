@@ -1,108 +1,89 @@
 import { href, lang, t } from './i18n.mjs';
 import { SectionHeading } from './components.mjs';
 
+// Public, rounded client budgets for comparable scopes, in millions of HUF.
+// The same bands feed the cards, landing pages, and articles.
 const projects = [
   {
-    key: 'vamhaz-korut', name: 'Vámház körút', area: '58 → 79 m²',
-    scope: { hu: 'Teljes felújítás, új acélgaléria és berendezés', en: 'Full renovation, new steel mezzanine and furnishing' },
-    total: [58.4, 61],
-    parts: [[1.2, 1.2], [35.1, 36.7], [13.8, 14.4], [8.3, 8.7]],
+    key:'vamhaz-korut', name:'Vámház körút', area:'58 → 79 m²',
+    scope:{hu:'Teljes felújítás, új acélgaléria és berendezés',en:'Full renovation, new steel mezzanine and furnishing'},
+    parts:[
+      [{hu:'Tervezés, szerkezet és teljes kivitelezés anyaggal',en:'Design, structural work, labour and materials'},[55,58]],
+      [{hu:'Konyha, bútorok és berendezés',en:'Kitchen, furniture and furnishings'},[9,10]]
+    ]
   },
   {
-    key: 'gozmozdony-utca', name: 'Köki · Gőzmozdony utca', area: '55 m²',
-    scope: { hu: 'Teljes felújítás, új konyha és berendezés', en: 'Full renovation, new kitchen and furnishing' },
-    total: [15.9, 16.6],
-    worksOnly: [12.1, 12.7],
-    parts: [null, [8.5, 8.9], [3.6, 3.8], [3.7, 3.9]],
+    key:'gozmozdony-utca', name:'Köki · Gőzmozdony utca', area:'55 m²',
+    scope:{hu:'Teljes panelfelújítás, új konyha és berendezés',en:'Full panel flat renovation, new kitchen and furnishing'},
+    parts:[
+      [{hu:'Kivitelezés anyaggal, ablakcserével és üvegfallal',en:'Works and materials including windows and a glass partition'},[13.5,15]],
+      [{hu:'Konyha, bútorok és berendezés',en:'Kitchen, furniture and furnishings'},[4.5,5]]
+    ]
   },
   {
-    key: 'pecz-samu', name: 'Pecz Samu utca',
-    scope: { hu: 'Lakásfrissítés, két fürdőszoba és egyedi bútorok', en: 'Apartment refresh, two bathrooms and bespoke joinery' },
-    total: 24930500,
-    actualParts: [10073500, 2698000, 7747000, 4412000],
-  },
+    key:'pecz-samu', name:'Pecz Samu utca', area:'126 m²',
+    scope:{hu:'Lakásfrissítés, két fürdőszoba és egyedi bútorok',en:'Apartment refresh, two bathrooms and bespoke joinery'},
+    parts:[
+      [{hu:'Kivitelezés, két fürdő, beltéri ajtók és takarítás',en:'Works, two bathrooms, internal doors and cleaning'},[14,15]],
+      [{hu:'Egyedi bútorok beépítéssel, további bútorok és világítás',en:'Fitted joinery, other furniture and lighting'},[10,11]]
+    ]
+  }
 ];
-const referenceLabels = [
-  { hu: 'Tervezés és szakági tervek', en: 'Design and technical plans' },
-  { hu: 'Kivitelezési munkák', en: 'Construction work' },
-  { hu: 'Anyagok, szerkezetek és szerelvények', en: 'Materials, structures and fittings' },
-  { hu: 'Konyha, bútorok és berendezés', en: 'Kitchen, cabinetry and furnishing' },
-];
-const actualLabels = [
-  { hu: 'Kivitelezési munkák', en: 'Construction work' },
-  { hu: 'Fürdőszobai anyagok és felszerelés', en: 'Bathroom materials and fittings' },
-  { hu: 'Egyedi bútorok beépítéssel', en: 'Bespoke furniture and installation' },
-  { hu: 'Egyéb bútorok, lámpák, ajtók és takarítás', en: 'Other furniture, lighting, doors and cleaning' },
-];
-const localized = (n) => new Intl.NumberFormat(lang === 'hu' ? 'hu-HU' : 'en-GB').format(n);
-const money = (value) => {
-  if (!Array.isArray(value)) return `${localized(value)} Ft`;
-  const [low, high] = value;
-  return `${localized(low)}${high === low ? '' : `–${localized(high)}`} ${t({ hu: 'millió Ft', en: 'million HUF' })}`;
+const money=([low,high])=>{
+  const fmt=new Intl.NumberFormat(lang==='hu'?'hu-HU':'en-GB');
+  return `${fmt.format(low)}–${fmt.format(high)} ${t({hu:'millió Ft',en:'million HUF'})}`;
 };
 const title = { hu: 'Megvalósult projektköltségek', en: 'Completed project costs' };
-const detailUrl = project => (project.parts ? href('project:' + project.key) : href('interior')) + '#projekt-koltseg';
+const detailUrl = project => (project.key==='pecz-samu' ? href('interior') : href('project:' + project.key)) + '#projekt-koltseg';
+const total = project => money([0,1].map(i=>project.parts.reduce((sum,[,band])=>sum+band[i],0)));
 
-// Keep article breakdowns on the same figures as the project pages.
 export function guideCostData(key) {
-  const project = projects.find(p => p.key === key);
-  const values = project.parts || project.actualParts;
-  const labels = project.parts ? referenceLabels : actualLabels;
+  const project = projects.find(p=>p.key===key);
   return {
-    name: project.name, actual: !!project.actualParts,
-    rows: values.flatMap((v,i) => v ? [[t(labels[i]), money(v)]] : []),
-    total: money(project.total), detail: detailUrl(project)
+    name:project.name,detail:detailUrl(project),total:total(project),
+    rows:project.parts.map(([label,band])=>[t(label),money(band)])
   };
 }
 
 export function ProjectCostOverview() {
   return `<aside class="project-costs-overview" aria-labelledby="project-costs-overview-title">
-    <h3 id="project-costs-overview-title">${t({ hu: 'Három költségpélda', en: 'Three budget examples' })}</h3>
-    <ul>${projects.map(project => `<li><a href="${detailUrl(project)}"><span>${project.name}</span><strong>${money(project.total)}</strong><small>${project.parts ? t({ hu: 'Bruttó irányár', en: 'Gross estimate' }) : t({ hu: 'Bruttó végösszeg', en: 'Gross final cost' })}</small></a></li>`).join('')}</ul>
+    <h3 id="project-costs-overview-title">${t({hu:'Három költségpélda',en:'Three budget examples'})}</h3>
+    <ul>${projects.map(project=>`<li><a href="${detailUrl(project)}"><span>${project.name}</span><strong>${total(project)}</strong><small>${t({hu:'Bruttó irányár',en:'Gross estimate'})}</small></a></li>`).join('')}</ul>
   </aside>`;
 }
 
 export function ProjectCostJump(key) {
-  const project = projects.find(item => item.key === key);
-  if (!project) return '';
+  if (!projects.some(p=>p.key===key)) return '';
   return `\n  <a class="link-arrow mt-md" href="#projekt-koltseg">${t({ hu: 'A felújítás költségei', en: 'Renovation costs' })}</a>`;
 }
 
 function costCard(project, linked) {
-  const values = project.parts ?? project.actualParts;
-  const labels = project.parts ? referenceLabels : actualLabels;
-  const type = project.parts
-    ? t({ hu: 'Bruttó irányár hasonló munkára', en: 'Gross estimate for comparable work' })
-    : t({ hu: 'Megvalósult projekt · bruttó végösszeg', en: 'Completed project · gross final cost' });
-  return `<article class="project-costs__card"${project.parts ? '' : ' id="pecz-samu-ajanlat"'}>
-    <h3>${project.name}</h3>
-    <p class="project-costs__scope">${project.area ? `${project.area} · ` : ''}${t(project.scope)}</p>
-    <p class="project-costs__amount"><span>${type}</span><strong>${money(project.total)}</strong></p>${project.worksOnly ? `
-    <p class="project-costs__scope">${t({ hu: 'Kivitelezés és anyagok, berendezés nélkül', en: 'Construction and materials, excluding furnishing' })} · <strong>${money(project.worksOnly)}</strong></p>` : ''}
-    <details${linked ? '' : ' open'}><summary>${t({ hu: 'Költségbontás', en: 'Cost breakdown' })}</summary>
-    <dl>${labels.map((label, index) => values[index] ? `<div><dt>${t(label)}</dt><dd>${money(values[index])}</dd></div>` : '').join('')}</dl></details>${linked ? `
-    <a class="link-arrow" href="${detailUrl(project)}">${project.parts ? t({ hu: 'A projekt részletei', en: 'Project details' }) : t({ hu: 'A lakás tervei és költségei', en: 'Apartment design and costs' })}</a>` : ''}
+  const {name,rows,total:budget,detail}=guideCostData(project.key);
+  return `<article class="project-costs__card"${project.key==='pecz-samu' ? ' id="pecz-samu-ajanlat"' : ''}>
+    <h3>${name}</h3>
+    <p class="project-costs__scope">${project.area} · ${t(project.scope)}</p>
+    <p class="project-costs__amount"><span>${t({hu:'Bruttó irányár hasonló munkára',en:'Gross estimate for comparable work'})}</span><strong>${budget}</strong></p>
+    <details${linked?'':' open'}><summary>${t({hu:'Költségbontás',en:'Cost breakdown'})}</summary>
+    <dl>${rows.map(([label,price])=>`<div><dt>${label}</dt><dd>${price}</dd></div>`).join('')}</dl></details>${linked?`
+    <a class="link-arrow" href="${detail}">${t({hu:'A projekt részletei',en:'Project details'})}</a>`:''}
   </article>`;
 }
 
 export function ProjectCosts(key, { showCalculator = true } = {}) {
   const selected = key ? projects.find(project => project.key === key) : null;
   if (key && !selected) return '';
-  const intro = t({
-    hu: 'A megvalósult munkák irányárait a projektelszámolásokból vezettük le. A kerekített bruttó összegek a lakáson végzett munkákra és a berendezésre vonatkoznak. A Pecz Samu utcánál a megvalósult munka bruttó végösszege szerepel.',
-    en: 'Estimates for completed projects are based on their cost records. Rounded gross figures cover renovation and furnishing. The Pecz Samu example shows the final gross cost of the completed work.',
+  const intro=t({
+    hu:'Mekkora keret kellene ma egy hasonló otthonhoz? A megvalósult munkák alapján bruttó irányárakat mutatunk, berendezéssel együtt. A pontos ajánlathoz felmérjük a lakást és egyeztetjük a műszaki tartalmat.',
+    en:'These gross budgets include furnishing and reflect what similar work could cost today. A detailed quote follows a site visit and an agreed scope.'
   });
-  const selectedIntro = selected?.parts ? t({
-    hu: 'Kerekített bruttó irányár a megvalósult felújítás és berendezés alapján. Az Ön lakására helyszíni felmérés után adunk tételes ajánlatot.',
-    en: 'Rounded gross estimate based on this completed renovation and furnishing. We prepare an itemised quote for your apartment after a site survey.',
-  }) : t({
-    hu: 'A Pecz Samu utcai lakásfrissítés, a két fürdőszoba felújítása és a berendezés bruttó végösszege.',
-    en: 'The final gross cost of the Pecz Samu apartment refresh, two bathroom renovations and furnishing.',
+  const selectedIntro=t({
+    hu:'Az ársáv egy hasonló felújítás és berendezés mai bruttó irányárát mutatja. Az Ön lakására helyszíni felmérés után adunk tételes ajánlatot.',
+    en:'This gross budget is for a comparable renovation and furnishing project today. We provide an itemised quote after a site survey.'
   });
-  const selectedTitle = selected?.parts
-    ? t({ hu: 'A felújítás költségei', en: 'Renovation costs' })
-    : t({ hu: 'A Pecz Samu utcai felújítás költségei', en: 'Pecz Samu utca renovation costs' });
-  const furnishingProject = selected && !selected.parts;
+  const furnishingProject = selected?.key==='pecz-samu';
+  const selectedTitle = furnishingProject
+    ? t({hu:'A Pecz Samu utcai felújítás költségei',en:'Pecz Samu utca renovation costs'})
+    : t({hu:'A felújítás költségei',en:'Renovation costs'});
   const calculator = furnishingProject ? href('interior') + '#kalkulator'
     : lang === 'hu' ? '/lakasfelujitas-budapest/kalkulator/' : href('renovation') + '#kalkulator';
   const calculatorLabel = furnishingProject ? t({ hu: 'Lakberendezési árak és kalkulátor', en: 'Interior design prices and calculator' })

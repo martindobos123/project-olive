@@ -75,8 +75,8 @@ export const guides = [
 ['felujitas-idotartama','renovation-timeline','gozmozdony-utca/gallery/konyha-bejarat','Gőzmozdony utca',[
 'Mennyi ideig tart egy teljes lakásfelújítás?',
 'How long does a full renovation take?',
-'A Gőzmozdony utcai 55 m²-es panelt és a Balázs Béla utcai 60 m²-es lakást is három hónap alatt újítottuk fel. A Vámház körúton négy hónapig dolgoztunk. Ott egy új lakószintet is építettünk.',
-'Our 55 m² Gőzmozdony utca panel flat and the 60 m² Balázs Béla utca apartment each took three months. At Vámház körút we spent four months on a project that included building a new mezzanine.',
+'Az 55 m²-es Gőzmozdony utcai panel és a 60 m²-es Balázs Béla utcai lakás három hónap alatt készült el. A Vámház körúton 3+1 hónap alatt a teljes felújítás mellett egy új lakószintet is kialakítottunk.',
+'Our 55 m² Gőzmozdony utca panel flat and 60 m² Balázs Béla utca apartment each took three months. At Vámház körút we completed a full renovation and added a new level in 3+1 months.',
 'Egy 12 hetes ütemterv első két hete',
 'Weeks 1 and 2 of a sample 12-week schedule',
 'A következő ütemezés példa egy olyan lakásra, ahol nincs új galéria. Az első két hétre bontást és a feltárt vezetékek ellenőrzését tervezzük. A Gőzmozdony utcaihoz hasonló konyhához ekkorra már jó, ha megvan a sütő típusa és a mosogató helye. Ha csak a frissen festett fal előtt derül ki, hogy máshová kell a csatlakozás, visszahívhatjuk a festőt is.',
@@ -103,10 +103,10 @@ export const guides = [
 'Where will the washing machine go?',
 'A fürdőben a kád és a mosdópult mellett a mosógépnek is helyet hagytunk. A gép adatlapján szereplő mélységhez mérje hozzá a csövek helyét, elöl pedig próbálja ki, mennyi hely kell a nyitott ajtónak és a ruháskosárnak.',
 'In the bathroom we left space for a washing machine alongside the bath and vanity. Allow for pipes behind the appliance. In front, check that you have room for the open door and a laundry basket.',
-'Mi fér bele a konyha árába?',
-'What does the kitchen price include?',
-'Az ablak alatt radiátor van, ezért a magas szekrényt a sarokba húztuk. A sütő, a főzőlap és a mosogató az ablakkal szemközti oldalra került. Egy hasonló lakásban a konyha, a bútorok és az összes többi berendezés együtt ma bruttó 3,7–3,9 millió Ft-os tétel az irányáraink szerint. Ha csak a konyhát újítja fel, kérjen rá külön bontást.',
-'A radiator sits under the window, with a tall unit tucked into the corner. The oven, hob and sink face the window. We currently estimate HUF 3.7–3.9 million gross for the kitchen and all furnishings in a similar home. For a kitchen-only job, ask for a separate itemisation.'
+'Miért ide került a mosogató?',
+'Why put the sink here?',
+'Az ablak alatt radiátor van, ezért a magas szekrényt a sarokba húztuk. A sütő, a főzőlap és a mosogató az ablakkal szembe került. Így a hátsó pultszakaszon maradt egy üres felület a főzéshez. Mielőtt megrendeli a bútort, rajzolja be a kávéfőzőt és az edényszárítót is. A terven üresnek látszó pult könnyen megtelik.',
+'We tucked a tall cabinet into the corner beside the radiator and placed the oven, hob and sink opposite the window. That left a clear run of worktop at the back. Mark the coffee machine and dish rack on the plan before ordering the cabinets. A counter that looks empty on paper fills up quickly.'
 ]],
 ['nagypolgari-lakas','period-apartments','vamhaz-korut/gallery/nappali-ablakok','Vámház körút',[
 'Nagypolgári lakás felújítása. Mit érdemes megőrizni?',
@@ -147,8 +147,8 @@ export const guides = [
 ['felujitas-erteknoveles','renovation-resale-value','balazs-bela-utca/gallery/nappali','Balázs Béla utca',[
 'Mennyivel növeli a felújítás a lakás értékét?',
 'How much resale value could renovation add?',
-'Tegyük fel, hogy felújítva 12 millió forinttal többet adnának a lakásáért. A Gőzmozdony utcaihoz hasonló teljes felújításra ez a különbség már bútorok nélkül is kevés lenne.',
-'Suppose buyers would pay HUF 12 million more for your renovated flat. That difference would fall short of a full renovation like Gőzmozdony utca even before furnishing.',
+'Ha valaki többet adna a lakásáért felújítva, abból mennyi maradna ténylegesen Önnél? A Balázs Béla utcai loggián megmutatjuk, mit lehet érzékeltetni egy jól berendezett térrel, és mit érdemes külön kiszámolni.',
+'If a buyer paid more for your flat after renovation, how much would you keep? The loggia at Balázs Béla utca shows what furnishing can communicate in a photograph and what still needs to be calculated.',
 'Először a jelenlegi állapotot árazza be',
 'Value the apartment as it stands',
 'Azonos mikrokörnyékről, hasonló házból, emeletről és méretből gyűjtsön példákat. Jegyezze fel, melyikhez tartozik lift, erkély vagy utcai kilátás. A hirdetési ár támpont, a végleges vételár ettől eltérhet.',
@@ -205,12 +205,12 @@ export const guides = [
 'Pick a vanity from a contractor’s portfolio and ask what the price included. The answer can tell you more than comparing two totals.',
 'Mit jelent a fürdőszoba ára?',
 'What is included in a bathroom price?',
-'A Pecz Samu utcai két fürdőhöz összesen bruttó 2 698 000 Ft volt az anyagok és felszerelések ára. A kivitelezést a lakás többi munkájával együtt, külön soron számoltuk el. Ha a fenti összeget elosztaná kettővel, még mindig hiányozna a munkadíj a fürdőnkénti árból.',
-'For two bathrooms on Pecz Samu utca, materials and fittings came to HUF 2,698,000 gross. Labour was recorded separately with the rest of the construction work. Dividing the figure by two would still leave labour out of the cost per bathroom.',
-'Mikor kerül többe a 14 milliós ajánlat?',
-'When is a HUF 14 million quote more expensive?',
-'Vegyünk két mintaajánlatot. Az egyik 14 millió, a másik 14,6 millió forint. Az elsőből hiányzik a szállítás és a bontási hulladék elszállítása. Ha ez együtt 800 ezer forintba kerül, már a második ajánlattal jár jobban, 200 ezer forinttal.',
-'Take two sample quotes, HUF 14 million and HUF 14.6 million. The first leaves out delivery and debris removal. If those add up to HUF 800,000, the second quote costs HUF 200,000 less.',
+'A Pecz Samu utcában két fürdőt újítottunk fel. Az egyik sorban a burkolatok és a szaniterek szerepeltek, a kivitelezés külön tétel volt. Ha az egyik ajánlat végösszegében benne van a mosdó és a csaptelep, a másikban pedig csak a felszerelésük, kérje el mindkét csapattól a terméklistát is.',
+'On Pecz Samu utca we renovated two bathrooms. Materials and fittings were priced separately from installation. If one quote covers the basin and tap while the other only covers fitting them, ask both teams for the product schedule.',
+'Ki viszi le a bontott csempét?',
+'Who takes the old tiles downstairs?',
+'A „bontás” sor mellett nézze meg, ki zsákolja be a törmeléket, ki viszi le az emeletről, és ki gondoskodik az elszállításáról. Egy lift nélküli házban ez annyi külön munkát jelenthet, hogy az elsőre kedvezőbb ajánlat kerül végül többe.',
+'When the estimate says strip-out, check who bags the rubble, brings it downstairs and arranges disposal. In a building without a lift, this can be enough work to change which quote costs less.',
 'Mi történik pótmunkánál?',
 'How are variations handled?',
 'Kérjen egy rövid mintát egy korábbi, személyes adatok nélküli módosításról. Legyen benne a feladat, az ár, a határidőre gyakorolt hatás és a jóváhagyás módja. Beszéljék meg azt is, ki érhető el a helyszínen, ha döntésre van szükség.',
@@ -240,11 +240,11 @@ export const guides = [
 for(const [hu,en,ref,copy] of [
 ['panel-55-m2-arak','55-sqm-panel-budget',5,[
 'Mire elég a keret egy 55 m²-es panelben?','Budgeting for a 55 m² panel flat',
-'18 millió forintból kijön egy 55 m²-es panel teljes felújítása bútorokkal együtt? A Gőzmozdony utcaihoz hasonló lakásra ma bruttó 15,9–16,6 millió Ft-tal számolunk. Mutatjuk, mi fér ebbe bele.','Could HUF 18 million cover a 55 m² panel flat, including furnishing? Our current gross estimate for a project like Gőzmozdony utca is HUF 15.9–16.6 million. Here is what that includes.',
-'Mennyi marad a 18 millióból?','How much of the HUF 18 million is left?',
-'A Gőzmozdony utcában három hónap alatt újítottuk fel és rendeztük be a lakást. Hasonló munkánál a kivitelezést anyagokkal együtt bruttó 12,1–12,7 millió Ft-ra becsüljük. Az alábbi teljes összeg már a konyhát és a berendezést is tartalmazza. A példában 1,4–2,1 millió Ft marad tartalékra vagy további tételekre.','We renovated and furnished this flat in three months. For a similar scope we estimate HUF 12.1–12.7 million gross for works including materials. The total below includes the kitchen and furnishings, leaving HUF 1.4–2.1 million for contingencies or extras.',
+'Mire elég 18 millió forint egy 55 m²-es panelben? A Gőzmozdony utcai lakáson megmutatjuk, mi tartozik a teljes felújításhoz, és mit érdemes külön félretenni az új konyhára és a berendezésre.','What does HUF 18 million cover in a 55 m² panel flat? Our Gőzmozdony utca project shows what goes into a full renovation and what to set aside for the kitchen and furnishings.',
+'Marad tartalék a berendezés után?','Is there room for a contingency after furnishing?',
+'A Gőzmozdony utcai lakást három hónap alatt újítottuk fel és rendeztük be. Ha 18 millió forint a teljes keret, egy hasonló munka ma már a sáv alján lekötné az egészet. Az első egyeztetésen ezért azt is megnéznénk, megtartható-e az ablak, és melyik bútorát hozná magával.','We renovated and furnished this flat in three months. Today, even the low end of the range for a similar project would absorb an entire HUF 18 million budget. At the first visit we would check whether you can keep the windows and what furniture you plan to bring.',
 'Miért kisebb a kalkulátor első összege?','Why is the first calculator estimate lower?',
-'A kalkulátorban válassza az alap teljes felújítást és a panelt. Ennél a lakástípusnál a kivitelezést 25%-kal alacsonyabb négyzetméterárral becsüljük. A konyhabútort és a berendezést külön kell hozzáadni. A fenti teljes irányárhoz viszont már ne adja hozzá még egyszer.','Choose standard full renovation and panel construction. Our calculator reduces the base rate for this building type by 25%. Add cabinets and furnishing to the works estimate. They are already included in the project total above.',
+'A kalkulátorban az alap teljes felújítást és a panelt kiválasztva a kivitelezésre kap becslést. A Gőzmozdony utcában ablakot is cseréltünk, és az ágy mellé egyedi üvegfal készült. Ezek a fenti kivitelezési sávban már benne vannak. A konyha és a berendezés a második sorban szerepel.','The standard panel renovation estimate covers the basic works. At Gőzmozdony utca we also replaced windows and added a bespoke glass partition beside the bed. These are included in the first row above. The kitchen and furnishing are in the second row.',
 'A fürdő mellett a WC is számít','Include the separate WC',
 'A Gőzmozdony utcai WC-ben a vezetékek takarást kaptak. A tartály fölött két kis fehér szerelőajtót látni. Ha a költségvetésben csak burkolás szerepel, kérdezzen rá a takarófal és a nyílások kialakítására is.','The pipes in the separate WC were boxed in. Look for two small white access panels above the cistern. If the estimate only lists tiling, ask about the enclosure and access openings too.']],
 ['35-m2-berendezes','35-sqm-layout',7,[
@@ -262,18 +262,18 @@ for(const [hu,en,ref,copy] of [
 '10 millióból mi legyen az első?','Where to start with 10 million',
 'A 9 millió forintos munkakeretből egy átlagos fürdő és konyha kivitelezésére együtt bruttó 3,9–5,6 milliót számolunk, ha a helyükön maradnak. Így 3,4–5,1 millió marad többek között konyhabútorra, gépekre és a többi szobára. Az egész lakás alapfelújítása 14,5 milliótól indulna.','Allow HUF 3.9–5.6 million gross from the HUF 9 million for work on a typical bathroom and kitchen in their current positions. That leaves HUF 3.4–5.1 million for cabinetry, appliances and the other rooms. A standard full renovation starts at HUF 14.5 million.',
 '20 milliónál hol a határ?','What fits into 20 million?',
-'Az alap teljes felújítás bruttó 14,5–16,5 millió Ft. A 18 milliós keretből így 1,5–3,5 millió marad. Összehasonlításul a Gőzmozdony utcai 55 m²-es panelhez hasonló lakásban a konyhára és a teljes berendezésre együtt ma 3,7–3,9 millió Ft-tal számolunk. Itt már érdemes listát írni a megtartható bútorokról.','Standard work costs an estimated HUF 14.5–16.5 million gross, leaving HUF 1.5–3.5 million of the HUF 18 million. For context, our current allowance for the kitchen and all furnishings in a home like the 55 m² Gőzmozdony panel flat is HUF 3.7–3.9 million. Make a list of what you can keep.',
+'Az alap teljes felújítás bruttó 14,5–16,5 millió Ft. A 18 milliós keretből így 1,5–3,5 millió marad. A Gőzmozdony utcaihoz hasonló, teljesen berendezett otthonhoz ebből már szűkös lenne a keret. Melyik bútort tartaná meg, ha az ablakokat is cserélni kellene?','Standard work costs an estimated HUF 14.5–16.5 million gross, leaving HUF 1.5–3.5 million. That would be tight for a kitchen and full furnishing like Gőzmozdony utca. Which furniture would you keep if the windows needed replacing too?',
 '30 millióból belefér a prémium kivitel?','Does HUF 30 million cover a premium renovation?',
 'A prémium kivitelezés 50 m²-en bruttó 25–32,5 millió Ft. A tartalék után megmaradó 27 millióból az alsó áron 2 millió marad, a felső áron 5,5 millió hiányzik. Ha egyedi konyhát szeretne, előbb kérjen rá árat, és azután válasszon burkolatot a fennmaradó összegből.','For 50 m², premium work comes to HUF 25–32.5 million gross. With HUF 27 million available after contingency, that leaves HUF 2 million at the low end or a HUF 5.5 million shortfall at the top. Price any bespoke kitchen before choosing finishes from the balance.']],
 ['berendezes-butorokkal','furnishing-costs',10,[
 'Mennyibe kerül egy lakás berendezése bútorokkal együtt?','What does furnishing a flat cost including furniture?',
-'A 126 m²-es Pecz Samu utcai lakásban 7 747 000 Ft volt az összes egyedi bútor beépítéssel együtt. Megmutatjuk a gardrób rajzát és azt is, mi került még a 24 930 500 Ft-os végösszegbe.','Bespoke joinery and installation for our 126 m² Pecz Samu utca project cost HUF 7,747,000. See the wardrobe drawing and the other items that made up the HUF 24,930,500 final cost.',
-'A Pecz Samu utcai lakás tényleges költségei','Final costs for Pecz Samu utca',
-'A lakást felfrissítettük, két fürdőt újítottunk fel és egyedi bútorokat építettünk be. Az utolsó sorban a lámpák és a bútorok mellett az ajtók és a takarítás is szerepelnek. Ezt a teljes sort hiba lenne bútorvásárlásként számolni.','The work included refreshing the flat, renovating two bathrooms and fitting bespoke furniture. The last cost category includes doors and cleaning as well as lighting and furniture. Counting that entire amount as furniture would overstate the purchase cost.',
+'A 126 m²-es Pecz Samu utcai lakásban a hat tükrös ajtó mögötti gardróbtól a nappali világításáig megterveztük a berendezést. A rajzon megmutatjuk, miért kaphat két eltérő árat akár ugyanakkora szekrényre is.','In the 126 m² Pecz Samu utca apartment, we planned everything from the wardrobe behind six mirrored doors to the living room lighting. The drawing shows why two units of the same size can carry different prices.',
+'Mekkora kerettel érdemes ma számolni?','What budget would a similar home need today?',
+'Itt a bútorok mellett két fürdőt is felújítottunk, parkettát javítottunk és ajtókat cseréltünk. Ha az Ön lakásában ezekhez nem kell hozzányúlni, a második sor ad jobb támpontot. Abban az egyedi bútorok beépítése, a többi bútor és a világítás is szerepel.','This project included two bathrooms, parquet work and replacement doors. If you are keeping those items, the second row is a better guide. It covers installed joinery, other furniture and lighting.',
 'Miért kell belülről is lerajzolni egy gardróbot?','Why draw the inside of a wardrobe?',
-'A Pecz Samu utcai terven hat tükrös ajtó látszik. A második rajzon az is kiderül, hogy a 3 méter széles, 2,7 méter magas szekrénybe hat polcot, három ruharudat és három belső fiókot terveztünk. Ugyanerre a méretre egészen más árat kaphat, ha csak polcokat kér. A 7 747 000 Ft az összes egyedi bútorra vonatkozik.','The front elevation shows six mirrored doors. The interior view specifies six shelves, three rails and three internal drawers in a unit 3 m wide and 2.7 m high. An all-shelf cabinet of the same size would be a different quote. The HUF 7,747,000 line covers all bespoke pieces in the flat.',
-'Külön példa egy 54 m²-es lakás berendezésére','A separate furnishing example for 54 m²',
-'Ha a lakás már elkészült, a berendezés díjához adja hozzá a kiválasztott termékeket. Az alábbi mintában 3 millió forintot szánunk vásárlásra. A berendezési díjban a szokásos szállítás és az összeszerelés már benne van. Az egyedi asztalosmunkát és az építési munkákat külön kell beárazni.','For a finished flat, add the cost of the selected products to the furnishing fee. This illustration allows HUF 3 million for purchases. Standard delivery and assembly are included in the service fee. Bespoke joinery and building work are priced separately.']],
+'Az első rajzon hat tükrös ajtó látszik. A másodikon az is kiderül, hogy a 3 méter széles, 2,7 méter magas szekrénybe hat polcot, három ruharudat és három belső fiókot terveztünk. Ugyanerre a méretre egészen más árat kaphat, ha csak polcokat kér.','The front elevation shows six mirrored doors. The interior view specifies six shelves, three rails and three internal drawers in a unit 3 m wide and 2.7 m high. An all-shelf cabinet of the same size would be a different quote.',
+'Önnek mit kell külön megrendelnie?','What do you need to order separately?',
+'Érdemes egyetlen szobával végigpróbálni az ajánlatot. Ha a gardrób elkészült, ki szereli fel a világítását? Ki hozza a matracot, és ki rakja össze az ágyat? A kulcsrakész berendezési díjunkban a szokásos szállítás és az összeszerelés már benne van. A bútorok vételárát és az egyedi asztalosmunkát külön árazzuk.','Walk through one room with the quote in hand. Who fits the wardrobe lighting? Who brings the mattress and assembles the bed? Our turnkey furnishing fee includes standard delivery and assembly. Furniture purchases and bespoke joinery are priced separately.']],
 ['tiz-felujitasi-hiba','ten-renovation-checks',3,[
 'Tíz felújítási hiba, amit még a terven kiszúrhat','Ten renovation mistakes to catch on paper',
 'Nyissa meg az alaprajzot, és pipálja ki, amit már ellenőrzött. A Gőzmozdony utcai konyhától a Balázs Béla utcai hálóig saját munkáinkon mutatjuk meg, hol érdemes újra mérni.','Take out your floor plan and tick off what you have checked. From the Gőzmozdony kitchen to the Balázs Béla bedroom, our projects show where a second measurement helps.',
@@ -293,7 +293,7 @@ guides.push(
 'Balázs Béla utca · két étkező egy lakáshoz','Balázs Béla utca · two places for meals',
 'A konyha mellett kerek étkezőasztal áll. A loggiára kisebb étkezősarok és függőfotel került. Az alaprajzon a két asztalt a teraszajtóval együtt nézze meg. A konyhából egy tálcával is kényelmesen ki kell jutni.','A round table sits beside the kitchen. The loggia has a second dining spot and hanging chair. Look at both tables in relation to the balcony door. Could you carry a tray outside comfortably?',
 'Egy hónap különbség','One month apart',
-'A Balázs Béla utcában három hónap alatt elkészültünk a konyha, a fürdő és a burkolatok cseréjével, a berendezéssel együtt. A Vámház körúton négy hónapig tartott a munka. Ott az új acélszerkezethez a csigalépcsőt, a konyhát és a felső szint vizes kiállásait is egymáshoz kellett igazítanunk.','The new kitchen, bathroom, finishes and furnishing took three months at Balázs Béla utca. Vámház körút took four months. There the new steel structure had to work with the spiral stair, the kitchen and the service points upstairs.']],
+'A Balázs Béla utcában három hónap alatt elkészültünk a konyha, a fürdő és a burkolatok cseréjével, a berendezéssel együtt. A Vámház körúton 3+1 hónapig tartott a munka. Ott az új acélszerkezethez a csigalépcsőt, a konyhát és a felső szint vizes kiállásait is egymáshoz kellett igazítanunk.','The new kitchen, bathroom, finishes and furnishing took three months at Balázs Béla utca. Vámház körút took 3+1 months. The new steel structure had to work with the spiral stair, the kitchen and the service points upstairs.']],
 ['kobanya-panel-felujitas','district-x-panel-renovation',guides[11][2],'Gőzmozdony utca',[
 'Panelfelújítás Kőbányán – a Gőzmozdony utcai lakás','A panel renovation in Kőbánya, District X',
 'Három hónap alatt készültünk el az 55 m²-es Gőzmozdony utcai panellel. Az ablak alatt maradt a radiátor, a nappaliból leválasztott ágyhoz pedig a kanapé mellől érkezik a fény.','We finished this 55 m² panel flat in three months. The radiator stayed beneath the kitchen window. The screened bed borrows daylight from the living room.',
@@ -301,8 +301,8 @@ guides.push(
 'Húzza el a csúszkát, és figyelje a bal oldali falat. Az ablak és a radiátor előtt szabadon hagytuk a helyet. Jobbra került a sütő, a főzőlap és a mosogató. A pult a hátsó falon befordul, így ott is maradt egy szabad felület, ahová főzés közben le lehet pakolni.','Move the slider and watch the wall on the left. We left the window and radiator clear and put the oven, hob and sink on the right. The worktop turns the corner along the back wall, leaving a second surface for food preparation.',
 'Az üvegfal két oldala','On either side of the glass',
 'A kanapé mellett egy átlátszó üveglap választja el az ágyat a nappalitól. A függönyt nappal kétoldalt kikötjük. Így az ágyig is eljut a hármas ablak fénye, este pedig a szoba többi részétől függetlenül el lehet húzni a függönyt.','A glass screen beside the sofa separates the bed from the lounge. The curtains tie back during the day to let light from the three windows reach the bed. At night the sleeping area can be screened off independently.',
-'Mennyibe kerülne ma egy hasonló kőbányai panel?','What would a comparable Kőbánya project cost today?',
-'A kivitelezésre anyagokkal együtt bruttó 12,1–12,7 millió forintot becsülünk. Az új konyhával és a teljes berendezéssel együtt 15,9–16,6 millió Ft az irányár. A külön WC-ben például a burkoláson túl a strang takarását és a hozzáférést is meg kellett oldani.','We estimate HUF 12.1–12.7 million gross for comparable work with materials, or HUF 15.9–16.6 million including the new kitchen and furnishing. Even the separate WC required an accessible enclosure around the riser as well as tiling.']]);
+'Mi kerüljön bele a saját ajánlatába?','What should your quote cover?',
+'A konyhánál a bútorokat és a gépeket, a hálónál az üvegfalat, az ablaknál a cserét is jelölje meg, ha ezekre szüksége van. A külön WC-ben nálunk a burkoláson túl a strang takarását és a hozzáférést is meg kellett oldani. A projektoldalon együtt mutatjuk meg a felújítás és a berendezés irányárát.','List any kitchen cabinets and appliances, the glass screen and any replacement windows you need. Even our separate WC required an accessible enclosure around the riser as well as tiling. The project page shows a combined budget for works and furnishing.']]);
 
 guides.push(
 ['felujitott-lakas-eladas-kiadas-megterules','renovated-apartment-sale-rental-payback','gozmozdony-utca/gallery/nappali','Gőzmozdony utca',[
@@ -316,8 +316,8 @@ guides.push(
 'Buyers can see the condition they would move into and have fewer unknown costs to estimate during the viewing. In ingatlan.com’s October 2026 Budapest figures, asking prices per square metre were 23% higher for renovated, good-condition and nearly new flats than for average-condition flats and those needing work. The groups can differ in other ways. Compare homes of similar size and type in the same neighbourhood and allow for negotiation.',
 'Mikor térül meg eladásnál?',
 'When does the work pay back on a sale?',
-'A Gőzmozdony utcában a konyhán túl a fürdőt, a külön WC-t és a szobákat is felújítottuk. Hasonló munka új konyhával és teljes berendezéssel ma bruttó 15,9–16,6 millió Ft lenne az irányáraink szerint. Ha az Ön lakásánál csak 8 millió forint a várható árkülönbség, előbb kérjen árat a vevőt leginkább zavaró hibák javítására.',
-'On Gőzmozdony utca we also renovated the bathroom, separate WC and living spaces. Our indicative gross cost for a similar project including kitchen and furnishing is HUF 15.9–16.6 million today. If the likely sale price difference on your own flat is only HUF 8 million, price the defects most likely to put buyers off first.',
+'A Gőzmozdony utcai lakásban a konyha mellett a fürdőt, a külön WC-t és a szobákat is felújítottuk. Ha az Ön lakásánál a vevőnek elsősorban az elhasználódott konyha jelent gondot, kérjen külön árat arra is. Így az eladás előtt mindkét változatnál össze tudja vetni a ráfordítást a várható ártöbblettel.',
+'At Gőzmozdony utca we renovated the bathroom, separate WC and rooms as well as the kitchen. If the kitchen is the main obstacle for buyers of your flat, get a separate price for that work. Compare the likely extra proceeds for each scope before deciding.',
 'Kiadásnál a hónapok számítanak',
 'For letting, count the months',
 'A konyha képein látszik, hol fér el a sütő, és mennyi pult marad mellette. Kiadás előtt azt is érdemes végiggondolni, hogy egy meghibásodott gép külön cserélhető-e. A számoláshoz két hasonló környékbeli lakás bérleti díjával induljon. A kalkulátor a hirdetés feladásától számol, a munkák időtartamát kihagyja.',
@@ -340,4 +340,23 @@ guides.push(
 'For letting, furnish for the tenant you want',
 'A Gőzmozdony utcai lakásban az erkélyajtós szobában az ágy és a komód mellé íróasztal került. Egy otthonról dolgozó bérlőnek ezt a nézetet is megmutatnánk. Ha a bérlő saját ágyat hozna, inkább a szabad falfelület méretét érdemes megadni. A kalkulátorban csak azoknak a bútoroknak a vételárával és szállításával számoljon, amelyeket valóban megvenne.',
 'In the room with the balcony door on Gőzmozdony utca, a desk fits alongside the bed and chest of drawers. We would include this view for a tenant who works from home. If they have their own bed, the available wall length is more useful. Enter purchase and delivery costs only for pieces you would actually buy.'
+]]);
+
+guides.push(['vamhaz-korut-felujitas-3-plusz-1-honap','vamhaz-korut-renovation-timeline','vamhaz-korut/gallery/nappali-konyha','Vámház körút',[
+'Hogyan készült el a Vámház körúti lakás 3+1 hónap alatt?',
+'How we renovated Vámház körút in 3+1 months',
+'Az 58 m²-es lakásból 79 m²-es, kéthálós otthon lett. Új acélgalériát építettünk, kicseréltük a vezetékeket, és a régi ajtó helyére került a konyha. Hogy fért ez bele 3+1 hónapba? Szerintem rengeteget számított, hogy szinte folyton ott voltam.',
+'We turned a 58 m² flat into a 79 m² home with two bedrooms. We built a steel mezzanine, renewed the services and put the kitchen where a doorway used to be. How did that fit into 3+1 months? Being there almost every day made a huge difference.',
+'Ha hiányzott egy szelep, elmentem érte az OBI-ba',
+'If a valve was missing, I went to OBI',
+'El lehet tölteni egy fél napot azzal, hogy telefonálgatunk, ki tud elmenni egy alkatrészért. A Vámház körúton, ha épp egy szelep hiányzott, még aznap el tudtam menni érte az OBI-ba. Ő addig haladhatott a többi dolgával.',
+'It is easy to lose half a day calling around to see who can pick up a part. I was on site most of the time at Vámház körút. If a valve was missing, I could get it from OBI that day while the plumber got on with other jobs.',
+'„Ezt még meg kell kérdezni a tulajdonostól.”',
+'“We need to ask the owner first.”',
+'Ez az a mondat, ami után könnyen megáll egy felújítás. A tulajdonos dolgozik, este ér rá megnézni a fotót. Akkor derül ki, hogy nem egészen érti, mit lát rajta. Másnap újra telefonálunk. Mire megszületik a döntés, a szakember már máshol dolgozik.',
+'That sentence can bring work to a halt. The owner is busy and looks at the photo that evening. Only then do they realise they cannot quite see what the question is. We speak again the next day. By the time there is an answer, the person who needs it is on another job.',
+'Mikor kell megrendelni a csempét?',
+'We work backwards from the day the tiler starts',
+'A burkoló érkezésétől számolok visszafelé. Ha a kiválasztott csempe szállítása 2–3 hét, a burkolás előtt két héttel már késő lehet megrendelni. Addigra a mennyiséget is tudnunk kell. A kiosztástól függ, hol vágjuk a lapot, mennyi lesz a veszteség, és hány dobozt kell a végén megrendelni.',
+'With a two to three week lead time, placing the order a fortnight before tiling can already be too late. We need the quantity before we order. The layout determines where to cut, how much to allow for offcuts and how many boxes to buy.'
 ]]);
