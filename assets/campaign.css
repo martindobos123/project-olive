@@ -207,3 +207,14 @@
 /* Keep the offer's footprint until we know if a prior request is still valid. */
 .campaign .lp-next[hidden]{display:inline-block;visibility:hidden;pointer-events:none}
 @media(min-width:751px){.campaign .lp-next[hidden]{display:block}}
+
+/* Reserve both halves and the instruction while the comparison control starts.
+   Without scripting, keep the full pair of photos side by side. */
+@media (scripting:enabled){
+ .campaign .ba[data-mode="slider"]:not(.ba--slider) .ba__pair{position:relative;display:block;overflow:hidden}
+ .campaign .ba[data-mode="slider"]:not(.ba--slider) .ba__item{position:absolute;inset:0;aspect-ratio:auto}
+ .campaign .ba[data-mode="slider"]:not(.ba--slider) .ba__item--after{clip-path:inset(0 0 0 50%)}
+ .campaign .ba[data-mode="slider"]:not(.ba--slider) .ba__item--after .ba__label{left:auto;right:0}
+ .campaign .ba[data-mode="slider"]:not(.ba--slider)::after{content:"Húzza el a csúszkát az összehasonlításhoz";visibility:hidden;display:block;font-size:.8rem;margin-top:.38rem}
+}
+
