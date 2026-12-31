@@ -45,7 +45,7 @@ const highlights = {
       ['Ami maradhat', 'A meglévő bútorokból indulunk ki. Átrendezzük a teret, hogy a vevő lássa, hol fér el egy étkezőasztal vagy egy kényelmes kanapé.'],
       ['Ami a fotóhoz hiányzik', 'A világítást, a textileket és a kiegészítőket a fotózás előtt hangoljuk össze. Az üres lakásnál a legfontosabb funkciókat emeljük ki.']
     ],
-    evidence:project(balazs, 'gallery/olvasosarok', 'Egy sarok, aminek már látszik a szerepe', 'A Balázs Béla utcai teljes felújítás után egy fotel és egy lámpa is segít megmutatni, hogyan használható az ablak melletti tér.'),
+    evidence:project(balazs, 'gallery/olvasosarok', 'Egy sarok, aminek már látszik a szerepe', 'A Balázs Béla utcában az ablak mellé egy fotelt és egy állólámpát tettünk. Így lett a szabad sarokból olvasóhely.'),
     cta:'Felkészítési javaslatot kérek', questions:[status,['Milyen most a berendezés?', 'berendezes', ['Üres lakás', 'Régi bútorok', 'Részben berendezett', 'Teljesen berendezett']]],
     formTitle:'Mikor szeretné meghirdetni?', formNote:'A városrész és a jelenlegi állapot alapján indulunk el. Ha már hirdeti, a linket is csatolhatja.', listing:true
   },
@@ -56,7 +56,7 @@ const highlights = {
       ['Ami zavaró', 'Kevés a fény az asztalnál? Nincs hely a könyveknek? Először a mindennapokban érezhető gondokra keresünk megoldást.'],
       ['Ami együtt működik', 'A fal színét, a lámpákat és a bútorokat egymás mellett mutatjuk meg. Így még vásárlás előtt összeáll a kép.']
     ],
-    evidence:project(balazs, 'gallery/nappali-kanape', 'Színek és fények a Balázs Béla utcában', 'A teljes felújításból itt a nappali részleteit érdemes megnézni. A kanapé, a függöny és a világítás színei egymáshoz igazodnak.'),
+    evidence:project(balazs, 'gallery/nappali-kanape', 'Színek és fények a Balázs Béla utcában', 'A részleges felújítás során a nappaliban a falak a helyükön maradtak. A kanapé, a függöny és a világítás színei egymáshoz igazodnak.'),
     cta:'Egyeztetek a frissítésről', questions:[rooms,['Mire lenne szüksége?', 'feladat', ['Színek és világítás', 'Tárolás és bútorok', 'Festés vagy burkolat', 'Többféle változtatás']]],
     formTitle:'Mi az, amin elsőként változtatna?', formNote:'Kezdjük azzal a helyiséggel, amelyikben a legtöbb időt tölti.'
   },

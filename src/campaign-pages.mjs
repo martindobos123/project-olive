@@ -21,7 +21,7 @@ const configs = [
       ['Mi fér bele a felkészítésbe?', 'Átbeszéljük, segíthet-e egy célzott festés, kisebb javítás, jobb világítás vagy rendezettebb berendezés.'],
       ['Mit hagyjunk a vevőre?', 'Ha a fürdőnek, a konyhának vagy a gépészetnek nagyobb beavatkozás kell, megbeszéljük, érdemes-e ezt még az eladás előtt vállalni.']
     ],
-    evidence:`<section class="campaign-evidence" aria-labelledby="campaign-ref"><div><h2 id="campaign-ref">Ugyanaz a nappali előtte és utána</h2><p>A Balázs Béla utcai lakás teljes felújítást kapott. A képpár azt mutatja meg, mennyit számítanak az összehangolt felületek, a világítás és a berendezés.</p><a href="/projektek/balazs-bela-utca/">Megnézem a projektet →</a></div>
+    evidence:`<section class="campaign-evidence" aria-labelledby="campaign-ref"><div><h2 id="campaign-ref">Ugyanaz a nappali előtte és utána</h2><p>A Balázs Béla utcában a részleges felújítás során a nappali falai a helyükön maradtak. A képpár azt mutatja meg, mennyit számítanak az összehangolt felületek, a világítás és a berendezés.</p><a href="/projektek/balazs-bela-utca/">Megnézem a projektet →</a></div>
       <div class="campaign-pair">${[['before','Előtte'],['after','Utána']].map(([stage,label])=>`<figure>${Picture('balazs-bela-utca/'+stage+'/nappali',{alt:'Balázs Béla utcai nappali · '+label,sizes:'(min-width: 860px) 25vw, 50vw'})}<figcaption>${label}</figcaption></figure>`).join('')}</div></section>`,
     formTitle:'Küldje el a lakáshirdetést',
     formNote:'Az első egyeztetésen átbeszéljük, milyen felkészítés jöhet szóba. Ha komolyabb felújítás indokolt, arra külön tudunk ajánlatot adni.',
@@ -87,7 +87,7 @@ const followupCampaigns = [
       ['Hirdetésre kész lakás','Az átrendezés, a világítás és az egységes berendezés segít, hogy a helyiségek használata a fotókon is érthető legyen.']
     ],
     evidenceTitle:'Milyen egy átgondolt étkező?',
-    evidenceText:'A Balázs Béla utcai teljes felújításnál a konyha és az étkező kialakítását egyben kezeltük. Az étkezőasztal helye és a munkafelületek használata együtt dőlt el.',
+    evidenceText:'A Balázs Béla utcai részleges felújításnál a konyha és az étkező kialakítását egyben kezeltük. Az étkezőasztal helye és a munkafelületek használata együtt dőlt el.',
     evidenceLink:'/projektek/balazs-bela-utca/', evidenceImage:'balazs-bela-utca/gallery/etkezo',
     formTitle:'Mutassa meg, mi vár frissítésre', cta:'Egyeztetek a kiadás előtt',
     formNote:'Írja meg a kerületet, és röviden azt, mi maradt a korábbi bérlő után. Ha van hirdetése, belinkelheti.'

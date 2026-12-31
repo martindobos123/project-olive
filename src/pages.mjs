@@ -211,6 +211,7 @@ ${guideLinks()}
     <div>
       <h2 id="h-${s.slug}">${esc(t(s.title))}</h2>
       <p class="copy">${esc(t(s.text))}</p>
+      ${s.slug==='reszleges-felujitas' ? `<p class="mt-md"><a class="link-arrow" href="${href('project:balazs-bela-utca')}">${t({hu:'Balázs Béla utca · képek és költségek',en:'Balázs Béla utca · photos and costs'})}</a></p>` : ''}
       ${s.note ? `<p class="sblock__note">${esc(t(s.note))}</p>` : ''}${s.pageKey ? `
       <p class="mt-md"><a class="btn btn--solid" href="${href(s.pageKey)}">${esc(t(s.cta))}</a></p>` : ''}
     </div>
@@ -349,7 +350,9 @@ ${p.slug==='vamhaz-korut'?press():''}
   </div>
 </div></section>
 
-${p.slug === 'vamhaz-korut' || p.slug === 'gozmozdony-utca' ? `${ProjectCosts(p.slug)}\n\n` : ''}<section class="section section--alt" aria-labelledby="galeria"><div class="wrap">
+${ProjectCosts(p.slug)}
+
+<section class="section section--alt" aria-labelledby="galeria"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Galéria', en: 'Gallery' }), title: t({ hu: 'A kész lakás', en: 'The finished apartment' }), id: 'galeria' })}
   ${ProjectGallery(p.gallery, { id: `g-${p.slug}` })}
 </div></section>

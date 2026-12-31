@@ -68,9 +68,16 @@
 .project-costs__card dl div{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;padding:.45rem 0;border-bottom:var(--border)}
 .project-costs__card dd{margin:0;text-align:right;white-space:nowrap;font-weight:600}
 .project-costs__card .link-arrow{justify-self:start}
+.project-costs__card details p{margin:0 0 .75rem;line-height:1.55}
+@media(max-width:480px){
+  .project-costs__card dl div{display:grid;gap:.2rem}
+  .project-costs__card dd{text-align:left}
+}
 @media(min-width:850px){
-  .project-costs__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .project-costs__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .project-costs__grid--single{grid-template-columns:minmax(0,38rem)}
+  .project-costs__grid:not(.project-costs__grid--single) .project-costs__card > .project-costs__scope{min-height:2lh}
+  .project-costs__grid:not(.project-costs__grid--single) .project-costs__card{grid-template-rows:auto auto auto 1fr auto}
 }
 
 .project-costs-overview{
@@ -106,5 +113,8 @@
 .project-costs + .uf-rooms{margin-top:clamp(2rem,4vw,3.5rem)}
 .campaign .project-costs{margin-top:clamp(2rem,4vw,3.5rem);padding-block:clamp(1rem,3vw,2rem)}
 @media(min-width:650px){
-  .project-costs-overview ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .project-costs-overview ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1050px){
+  .project-costs-overview ul{grid-template-columns:repeat(4,minmax(0,1fr))}
 }

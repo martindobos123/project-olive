@@ -68,6 +68,9 @@ const assetSrc = {
 };
 const assetVersion = content => createHash('sha1').update(content).digest('hex').slice(0, 8);
 assetSrc['quick.js'] = assetSrc['quick.js'].replace(
+  './project-match.js',
+  './project-match.js?v=' + assetVersion(assetSrc['project-match.js']),
+).replace(
   './renovation-prices.js',
   './renovation-prices.js?v=' + assetVersion(assetSrc['renovation-prices.js']),
 );

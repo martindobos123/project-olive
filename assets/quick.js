@@ -1,4 +1,4 @@
-import {projectMatch} from './project-match.js';
+import {projectMatch} from './project-match.js?v=aa56ed72';
 import {estimateRenovation,largeRefreshThreshold,renovationOptions} from './renovation-prices.js?v=123f482d';
 import {priceBreakdown,packageNames,visualisationRate} from './interior.js?v=6cf3e9b1';
 (()=>{
@@ -7,7 +7,7 @@ if(!root)return;
 const demo=root.hasAttribute('data-demo');
 const types=[
  ['Lakásfrissítés','Festés, padló és kisebb javítások','balazs-bela-utca/gallery/nappali-kanape'],
- ['Részleges felújítás','Egy vagy több helyiség átépítése','vamhaz-korut/gallery/furdo-mosdo'],
+ ['Részleges felújítás','Új konyha, fürdőszoba vagy mindkettő','balazs-bela-utca/after/konyha'],
  ['Teljes felújítás','Bontás, új gépészet és burkolatok','vamhaz-korut/gallery/nappali-konyha']
 ];
 const homes=['Panel','Csúsztatott zsalus','Téglalakás','Nagypolgári lakás','Új építésű lakás','Egyéb / nem tudom'];
@@ -150,7 +150,7 @@ function draw(){
  designPanel();
  $('#qsend').onclick=follow;
  }else{
- const project=projectMatch(home,states[2]==='Megújul',states[3]==='Megújul');
+ const project=projectMatch(home,states[2]==='Megújul',states[3]==='Megújul',['refresh','partial','full'][type]);
  const photo=(url,label)=>`<figure><img src="${url}" loading="lazy" alt="${project.title} – ${label.toLowerCase()}"><figcaption>${label}</figcaption></figure>`;
  body.innerHTML=`<p>${demo?'Az előnézetben nem küldtünk el adatokat.':'Az összesítőt elküldtük az e-mail-címére.'}</p>
  <section class="qproject" aria-labelledby="qproject-title">

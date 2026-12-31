@@ -65,7 +65,7 @@ export function valueEnhancementPage() {
       <ul class="value-promises"><li><strong>${tx('Mi fizetjük','We pay upfront')}</strong><span>${tx('az egyeztetett felkészítést','for the agreed preparation')}</span></li><li><strong>${tx('Eladás után','Pay after selling')}</strong><span>${tx('fizet jutalékot','commission from the proceeds')}</span></li><li><strong>${tx('Az Ön lakása','Your apartment')}</strong><span>${tx('végig az Ön tulajdona marad','stays in your ownership')}</span></li></ul>
       <div class="btn-row">${cta()}<a class="btn btn--line" href="#tartalom-csomag">${tx('Mit tartalmaz?','What is included?')}</a></div>
       <div class="value-comparison">${BeforeAfterSlider(project.beforeAfter[0],{eager:true,sizes:'(min-width: 1280px) 1180px, 100vw'})}</div>
-      <p class="caption">${tx('Balázs Béla utca · saját teljes felújításunk előtte és utána. A képek a munkánkat mutatják; az eladásra felkészítés feladatait lakásonként választjuk ki.','Balázs Béla utca · before and after our own full renovation. These images show our work; the sale-preparation scope is chosen for each apartment.')}</p>
+      <p class="caption">${tx('Balázs Béla utca · részleges felújítás és lakberendezés előtt és után. Az eladásra felkészítés feladatait lakásonként választjuk ki.','Balázs Béla utca · before and after a partial renovation and furnishing. We tailor the work to each property before sale.')}</p>
     </div></section>
 
     <section class="section section--alt" id="tartalom-csomag" aria-labelledby="value-tasks-title"><div class="wrap">

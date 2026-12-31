@@ -230,14 +230,14 @@ function projectExamples(i,n){
  const vam='vamhaz-korut', g='gozmozdony-utca', bb='balazs-bela-utca', ps='pecz-samu';
  const fullKitchen=()=>articleComparison(g,'kitchen-01');
  const glass=()=>guideDetail(g+'/gallery/nappali',tx('Gőzmozdony utca · Az ágyat a kanapé mellől látni, a függöny az üveg teljes szélességét takarhatja.','Gőzmozdony utca · The curtain can screen the bed from the sofa across the full width of the glass.'));
- const costLink=key=>`<p class="guide-ref">${link(guideCostData(key).detail,guideCostData(key).name+tx(' · Költségbontás',' · Cost breakdown'))}</p>`;
+ const costLink=key=>`<p class="guide-ref">${link(guideCostData(key).detail,guideCostData(key).name+tx(' · Mit tartalmaz az ár?',' · What is included?'))}</p>`;
  const plans=()=>`<p class="guide-ref">${link(href('interior')+'#tervek',tx('Kárpát utca · Tervlapok és tételes bútorlista','Kárpát utca · Plans and itemised schedule'))}</p>`;
  switch(i){
   case 0:
    if(n===2) return articleComparison(vam,'living-room-00');
    break;
   case 1:
-   if(n===6) return articleComparison(bb,'kitchen-01');
+   if(n===6) return articleComparison(bb,'kitchen-01')+costLink(bb);
    break;
   case 2:
    if(n===4) return guideDrawing('sockets');
@@ -292,7 +292,7 @@ function projectExamples(i,n){
    if(n===6) return glass();
    break;
   case 15:
-   if(n===2) return fullKitchen();
+   if(n===2) return articleComparison(bb,'kitchen-01')+costLink(bb);
    if(n===4) return costLink(g);
    if(n===6) return `<p class="guide-ref">${link(url(1),tx('50 m² költségei tételenként','Itemised budget for 50 m²'))}</p>`;
    break;
@@ -413,11 +413,11 @@ function report(){
  <h2>${tx('Hogyan hasonlítsa össze a két csomagot?','What changes between packages?')}</h2>
  <p>${tx('Az Alap csomag a bontástól a gépészeti és villamos munkákon át a fürdőig, burkolásig, festésig és beltéri ajtókig számol. A Prémium magasabb kategóriájú burkolatokat, szanitereket és összetettebb világítást is feltételez. A tervezést, a szerkezeti munkákat, az ablakcserét, a konyhabútort, a gépeket és a berendezést mindkét esetben külön árazzuk.','Standard covers strip-out, plumbing, electrical work, bathroom, finishes, paint and internal doors. Premium allows for higher-spec finishes, sanitary fittings and more complex lighting. Both exclude design, structural work, replacement windows, cabinetry, appliances and furnishing.')}</p>
  <p>${tx('A költségtervhez a táblázat összegén felül érdemes tartalékot is félretenni.','These are studio estimates for planning. They do not represent a citywide survey or historical invoices. Contingency is excluded.')}</p>
- <h2>${tx('Panel vagy nagypolgári lakás?','Panel flat or period apartment?')}</h2>
- <p>${tx('Mindkét lakást be is rendeztük. A Gőzmozdony utcai panelben 55 m²-en dolgoztunk. A Vámház körúton az új acélszerkezettel és a lépcsővel együtt 58 m²-ről 79 m²-re bővült az otthon. A teljes ársávok a konyhát és a bútorokat is tartalmazzák.','Both homes were fully furnished. Gőzmozdony utca covered 55 m². A new steel level and staircase brought Vámház körút from 58 to 79 m². The gross estimates below include the kitchen and furnishings.')}</p>
- ${table([tx('Hasonló munka','Similar project'),tx('Bruttó irányár','Gross estimate')],['gozmozdony-utca','vamhaz-korut'].map(key=>{
+ <h2>${tx('Új konyha és fürdő vagy teljes felújítás?','New kitchen and bathroom or a full renovation?')}</h2>
+ <p>${tx('A Balázs Béla utcában a 60 m²-es lakás alaprajza maradt. Új konyhát és fürdőt építettünk, a többi helyiséget felfrissítettük és berendeztük. Az 55 m²-es Kökinél az ablakokat is cseréltük. A Vámház körúton az új acélgalériával 58 m²-ről 79 m²-re nőtt a lakótér.','We kept the layout of the 60 m² Balázs Béla utca flat, replaced the kitchen and bathroom and refreshed and furnished the other rooms. At the 55 m² Köki flat we also replaced the windows. The new steel mezzanine at Vámház körút increased the living space from 58 to 79 m².')}</p>
+ ${table([tx('Munka és helyszín','Project and scope'),tx('Bruttó irányár','Gross estimate')],['balazs-bela-utca','gozmozdony-utca','vamhaz-korut'].map(key=>{
    const cost=guideCostData(key);
-   return [link(cost.detail,cost.name),cost.total];
+   return ['<strong>'+link(cost.detail,cost.name)+'</strong><br><span style="font-weight:400">'+cost.short+'</span>','<strong>'+cost.total+'</strong>'];
  }))}
  <div class="uf-links">${link(url(13),tx('55 m²-es panel részletesen','55 m² panel in detail'))}${link(url(1),tx('Tételes példa 50 m²-re','50 m² cost breakdown'))}${link(url(4),tx('Ütemezés','Timeline'))}</div>`;
 }

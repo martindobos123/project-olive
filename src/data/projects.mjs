@@ -289,10 +289,10 @@ export const projects = [
     subtitle: null,
     location: { hu: 'Balázs Béla utca, Budapest', en: 'Balázs Béla utca, Budapest' },
     shortLocation: BUDAPEST,
-    summary: { hu: 'Teljes körű lakásfelújítás és enteriőrtervezés a Balázs Béla utcában.', en: 'A full-scope apartment renovation and interior design on Balázs Béla utca.' },
-    cardText: { hu: 'Teljes körű lakásfelújítás és enteriőrtervezés a Balázs Béla utcában.', en: 'A full-scope apartment renovation and interior design on Balázs Béla utca.' },
-    tags: [{ hu: 'Teljes körű felújítás', en: 'Full renovation' }, { hu: 'Enteriőrtervezés', en: 'Interior design' }],
-    serviceSlugs: ['felujitas', 'tervezes', 'lakberendezes'],
+    summary: { hu: 'Részleges felújítás és lakberendezés a Balázs Béla utcában. Az alaprajz maradt, a konyha és a fürdőszoba teljesen megújult.', en: 'A partial renovation and interior design project on Balázs Béla utca. We kept the layout and replaced the kitchen and bathroom.' },
+    cardText: { hu: 'Részleges felújítás és lakberendezés a Balázs Béla utcában. Az alaprajz maradt, a konyha és a fürdőszoba teljesen megújult.', en: 'A partial renovation and interior design project on Balázs Béla utca. We kept the layout and replaced the kitchen and bathroom.' },
+    tags: [{ hu: 'Részleges felújítás', en: 'Partial renovation' }, { hu: 'Lakberendezés', en: 'Interior design' }],
+    serviceSlugs: ['reszleges-felujitas', 'tervezes', 'lakberendezes'],
     hero: 'balazs-bela-utca/gallery/nappali',
     heroAlt: {
       hu: 'A Balázs Béla utcai lakás nappalija bouclé kanapéval, mintás szőnyeggel és falpanelekkel',
@@ -300,7 +300,7 @@ export const projects = [
     },
     facts: [
       { label: { hu: 'Helyszín', en: 'Location' }, value: { hu: 'Balázs Béla utca, Budapest', en: 'Balázs Béla utca, Budapest' } },
-      { label: { hu: 'Munka', en: 'Scope' }, value: { hu: 'Teljes körű felújítás és enteriőrtervezés', en: 'Full renovation and interior design' } },
+      { label: { hu: 'Munka', en: 'Scope' }, value: { hu: 'Részleges felújítás és lakberendezés', en: 'Partial renovation and interior design' } },
       { label: { hu: 'Alapterület', en: 'Floor area' }, value: { hu: '60 m² + 15 m² loggia', en: '60 m² + 15 m² loggia' } }, // tulajdonos, 2026-10-06
       BUILD_TIME,
     ],
@@ -311,8 +311,8 @@ export const projects = [
       },
     ],
     goal: {
-      hu: 'Az alaprajzot megtartottuk, a konyhát, a fürdőszobát, a burkolatokat és a bútorokat lecseréltük. Világosabb, melegebb hangulatú lakást szerettünk volna.',
-      en: 'We kept the layout and replaced the kitchen, bathroom, flooring and furniture. The aim was a brighter home with warmer colours.',
+      hu: 'Világosabb, melegebb hangulatú lakást szerettünk volna. A sötét konyha helyére világosat terveztünk, a narancssárga csempét a fürdőben natúr színekre cseréltük. A többi helyiségben elég volt egy ráncfelvarrás és az új berendezés.',
+      en: 'We wanted a brighter, warmer home. We chose light cabinets for the kitchen and neutral tiles for the bathroom. The rest of the flat only needed a refresh and new furnishings.',
     },
     solutions: [
       { title: { hu: 'Világos alapok', en: 'A light base' }, text: { hu: 'Világos falak, dekoratív falpanelek és fa hatású padló adják az új alapot.', en: 'Light walls, decorative wall panelling and wood-effect flooring form the new base.' } },
