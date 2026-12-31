@@ -135,3 +135,5 @@ main:has(#ufquick) .page-head .lead{font-size:14px}
 }
 #ufquick .qcontact{display:inline-flex;align-items:center;font-size:.94rem;min-height:44px;margin-top:12px;line-height:1.5;color:var(--olive-deep);text-underline-offset:4px}
 
+
+#ufquick [data-uf-opt][hidden]{display:none}

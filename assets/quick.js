@@ -120,7 +120,8 @@ function draw(){
  }else if(step<4){
  body.innerHTML='<p>'+[area+' m²',types[type][0],step>=2?homes[home]:'',step===3?goals[goal]:''].filter(Boolean).join(' · ')+'</p><div class="qchoices">'+(step===1?homes:step===2?goals:designs).map((x,i)=>'<button data-pick="'+i+'">'+x+'<b>→</b></button>').join('')+'</div>';
  }else if(step===4){
- body.innerHTML='<p>'+[area+' m²',option().label,homes[home],goals[goal],'Lakberendezés: '+designs[design]].join(' · ')+'</p><p>Az eredményt itt is rögtön megmutatjuk. A tervezést, a bútorokat és a gépeket külön árazzuk.</p><form><div class="qrow"><input type="email" name="email" autocomplete="email" aria-label="E-mail-címe" placeholder="E-mail-címe" required><button class="qsubmit">Kérem a kalkulációt →</button></div><label><input type="checkbox" required> Hozzájárulok, hogy az Urban Flip Studio megkapja a válaszaimat, és e-mailben elküldje a kalkulációt. <a href="/adatkezeles/" target="_blank" rel="noopener">Adatkezelés</a></label><input type="text" name="_gotcha" tabindex="-1" hidden><small role="status">'+(demo?'Előnézet · Próbálja ki egy minta e-mail-címmel. Nincs valódi küldés.':'')+'</small></form>';
+ body.innerHTML='<p>'+[area+' m²',option().label,homes[home],goals[goal],'Lakberendezés: '+designs[design]].join(' · ')+'</p><p>Az eredményt itt is rögtön megmutatjuk. A tervezést, a bútorokat és a gépeket külön árazzuk.</p><form><div class="qrow"><input type="email" name="email" autocomplete="email" aria-label="E-mail-címe" placeholder="E-mail-címe" required><button class="qsubmit">Kérem a kalkulációt →</button></div><label><input type="checkbox" required> Hozzájárulok, hogy az Urban Flip Studio megkapja a válaszaimat, és e-mailben elküldje a kalkulációt. <a href="/adatkezeles/" target="_blank" rel="noopener">Adatkezelés</a></label><label data-uf-opt hidden><input type="checkbox"> Hozzájárulok, hogy a stúdió a kattintási azonosítóval 90 napon belül jelezze a Google Adsnek, ha megkeresésemből komoly érdeklődés vagy szerződés lesz. Nevet, e-mail-címet és telefonszámot nem adnak át. (Nem kötelező.)</label><input type="text" name="_gotcha" tabindex="-1" hidden><small role="status">'+(demo?'Előnézet · Próbálja ki egy minta e-mail-címmel. Nincs valódi küldés.':'')+'</small></form>';
+ document.dispatchEvent(new Event('ufs:calculator-email'));
  $('input[type=email]').value=email;
  $('form').onsubmit=e=>{e.preventDefault();const value=e.target.elements.email.value.trim();if(!id||value!==email)id=crypto.randomUUID();email=value;send(new FormData(e.target),5)};
  }else if(step===5){
@@ -216,6 +217,7 @@ async function send(data,next){
  pending=true;
  const status=$('[role=status]');
  const payload={id,area,type,scope,home,goal,design,email,trap:data.get('_gotcha')||'',phase:next===5?'estimate':'details',details:details().join('\n'),furnishing:next===7?furnishing:null,version:5};
+ if(!demo)document.dispatchEvent(new CustomEvent('ufs:calculator-send',{detail:payload}));
  const controls=root.querySelectorAll('button,input');
  controls.forEach(b=>b.disabled=true);
  status.textContent='Küldés…';
