@@ -43,6 +43,18 @@ const money = (value) => {
 const title = { hu: 'Megvalósult projektköltségek', en: 'Completed project costs' };
 const detailUrl = project => (project.parts ? href('project:' + project.key) : href('interior')) + '#projekt-koltseg';
 
+// Keep article breakdowns on the same figures as the project pages.
+export function guideCostData(key) {
+  const project = projects.find(p => p.key === key);
+  const values = project.parts || project.actualParts;
+  const labels = project.parts ? referenceLabels : actualLabels;
+  return {
+    name: project.name, actual: !!project.actualParts,
+    rows: values.flatMap((v,i) => v ? [[t(labels[i]), money(v)]] : []),
+    total: money(project.total), detail: detailUrl(project)
+  };
+}
+
 export function ProjectCostOverview() {
   return `<aside class="project-costs-overview" aria-labelledby="project-costs-overview-title">
     <h3 id="project-costs-overview-title">${t({ hu: 'Három költségpélda', en: 'Three budget examples' })}</h3>

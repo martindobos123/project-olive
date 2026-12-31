@@ -200,8 +200,8 @@ export const projects = [
     serviceSlugs: ['felujitas', 'lakberendezes'],
     hero: 'gozmozdony-utca/gallery/nappali',
     heroAlt: {
-      hu: 'A Gőzmozdony utcai lakás nappalija világos kanapéval, puffal és a tükrös gardróbbal elválasztott hálórésszel',
-      en: 'The living room of the Gőzmozdony utca apartment with a light sofa, a pouf and the sleeping area separated by a mirrored wardrobe',
+      hu: 'A Gőzmozdony utcai lakás nappalija világos kanapéval, puffal és a üvegfallal és függönnyel leválasztott hálórésszel',
+      en: 'The living room of the Gőzmozdony utca apartment with a light sofa, a pouf and the sleeping area screened by glass and curtains',
     },
     facts: [
       { label: { hu: 'Helyszín', en: 'Location' }, value: { hu: 'Gőzmozdony utca, Budapest', en: 'Gőzmozdony utca, Budapest' } },
@@ -220,7 +220,7 @@ export const projects = [
       en: 'We wanted a brighter apartment with a new kitchen, bathroom and WC. We chose warm colours for the finishes and furniture.',
     },
     solutions: [
-      { title: { hu: 'Új konyha', en: 'New kitchen' }, text: { hu: 'Világos frontok, fa munkalap, beépített gépek — az ablakos konyhafal teljes hosszában.', en: 'Light fronts, a wooden worktop and integrated appliances — along the full length of the kitchen wall with the window.' } },
+      { title: { hu: 'Új konyha', en: 'New kitchen' }, text: { hu: 'Az ablakkal szemben és a hátsó falon világos frontokkal, fa munkalappal és beépített gépekkel alakítottuk ki az L alakú konyhát.', en: 'The L-shaped kitchen runs opposite the window and along the back wall, with light fronts, a timber worktop and built-in appliances.' } },
       { title: { hu: 'Fürdőszoba és WC', en: 'Bathroom and WC' }, text: { hu: 'Új burkolat, kád, mosdópult és a gépészeti strang eltakarása a WC-ben.', en: 'New tiling, bathtub and vanity, and the service riser concealed in the WC.' } },
       { title: { hu: 'Lakóterek', en: 'Living spaces' }, text: { hu: 'A szobák azonos padlót, frissen festett falakat és meleg színű bútorokat kaptak.', en: 'Continuous flooring, fresh walls and restrained, warm-toned furnishings.' } },
     ],
@@ -263,7 +263,7 @@ export const projects = [
     ],
     beforeGallery: [],
     gallery: [
-      { image: 'gozmozdony-utca/gallery/nappali', alt: { hu: 'Nappali kanapéval és puffal, a háttérben tükrös gardróbbal elválasztott hálórész', en: 'Living room with sofa and pouf, the sleeping area behind a mirrored wardrobe in the background' } },
+      { image: 'gozmozdony-utca/gallery/nappali', alt: { hu: 'Nappali kanapéval és puffal, a háttérben üvegfallal és függönnyel leválasztott hálórész', en: 'Living room with sofa and pouf, the sleeping area behind a glass partition and curtains in the background' } },
       { image: 'gozmozdony-utca/gallery/nappali-ablakok', alt: { hu: 'A nappali az ablakok felől, kanapé és tévéállvány', en: 'The living room from the windows, sofa and TV stand' } },
       { image: 'gozmozdony-utca/after/nappali', alt: { hu: 'Nappali a hármas ablakkal, szőnyeggel és puffal', en: 'Living room with the triple window, rug and pouf' } },
       { image: 'gozmozdony-utca/gallery/haloszoba-uvegfal', alt: { hu: 'Hálórész üvegfallal és függönnyel', en: 'Sleeping area with a glass partition and curtain' } },

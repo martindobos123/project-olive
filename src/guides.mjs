@@ -1,15 +1,40 @@
-import {largeRefreshThreshold,renovationOptions} from './assets/renovation-prices.mjs';
+import {guideCostData} from './project-costs.mjs';
+import {estimateRenovation,largeRefreshThreshold,renovationOptions} from './assets/renovation-prices.mjs';
 import {guides} from './data/guides.mjs';
 import {lang,href} from './i18n.mjs';
 import {site} from './data/site.mjs';
-import {Picture,PageHead,ContactCTA,BeforeAfterSlider,imgUrl,esc} from './components.mjs';
+import {Picture,PageHead,ContactCTA,BeforeAfterSlider,largest,imgUrl,esc} from './components.mjs';
 import {bands} from './assets/renovation.mjs';
 const tx=(hu,en)=>lang==='hu'?hu:en;
 const name=()=>tx('Tudástár','Guides');
 const reno=()=>tx('Lakásfelújítás Budapesten','Apartment renovation in Budapest');
 const str=(i,n)=>guides[i][4][n*2+(lang==='hu'?0:1)];
 const url=i=>href('guide:'+i);
-const photo=(i,eager=false)=>Picture(guides[i][2],{alt:guides[i][3]+' · '+tx('Urban Flip Studio, felújítás után','Urban Flip Studio, after renovation'),sizes:'(max-width: 760px) 100vw, 460px',eager});
+function cover(i){
+ if([9,16].includes(i))return {src:'/images/projects/pecz-samu/butorok/gardrob-komandor.webp',w:936,h:1050,alt:tx('Pecz Samu utca · Gardrób belső kiosztása','Pecz Samu utca · Wardrobe interior'),label:'Pecz Samu utca',to:href('interior')+'#projekt-koltseg'};
+ if(i===2)return {src:'/images/interior/plans/karpat/mood.webp',w:1400,h:1001,alt:tx('Kárpát utca · Nappali koncepció és anyagválasztás','Kárpát utca · Living room concept and materials'),label:'Kárpát utca',to:href('interior')+'#tervek'};
+ const custom={
+  3: 'vamhaz-korut/gallery/nappali-konyha',
+  10:'gozmozdony-utca/gallery/konyha-reszlet',
+  11:'balazs-bela-utca/after/furdo',
+  14:'gozmozdony-utca/gallery/haloszoba-uvegfal',
+  17:'balazs-bela-utca/gallery/etkezo',
+  21:'balazs-bela-utca/after/loggia'
+ };
+ const id=custom[i]||guides[i][2];
+ const project=projects.find(p=>p.slug===id.split('/')[0]);
+ return {id,src:imgUrl(id),alt:project.gallery.find(p=>p.image===id).alt,label:t(project.title),to:href('project:'+project.slug)};
+}
+function photo(i,eager=false){
+ const c=cover(i);
+ const size='(max-width: 850px) 95vw, 460px';
+ return c.id?Picture(c.id,{alt:c.alt,sizes:size,eager}):`<picture class="guide-plan"><img width="${c.w}" height="${c.h}" src="${c.src}" alt="${esc(c.alt)}" loading="${eager?'eager':'lazy'}"></picture>`;
+}
+function coverLink(i){
+ const c=cover(i);
+ const title=c.id?tx('Előtte és utána','Before and after'):i===2?tx('Tervlapok','Design plans'):tx('A lakás költségei','Project costs');
+ return link(c.to,c.label+' · '+title);
+}
 const link=(to,label)=>`<a href="${to}">${esc(label)} →</a>`;
 export const press=()=>`<div class="uf-bar"><div class="wrap"><a href="${url(12)}"><img src="https://www.lakaskultura.hu/wp-content/themes/lakaskultura/siteBuild/build/images/laku_logo.png" width="245" height="38" alt="Lakáskultúra" referrerpolicy="no-referrer"><span>${tx('A Vámház körúti lakás a Lakáskultúra 2027. márciusi számában lesz látható.','Our Vámház körút home is scheduled for the March 2027 issue of Lakáskultúra.')}</span><strong>${tx('A projekt története','Read the story')} →</strong></a></div></div>`;
 export const guideLinks=()=>`<div class="wrap"><div class="uf-links">${link(href('renovation'),reno())}${link((lang==='hu'?'/lakasfelujitas-budapest/kalkulator/':href('renovation')+'#kalkulator'),tx('Felújítási kalkulátor','Renovation calculator'))}${link(url(0),tx('Felújítási árriport 2027','2027 renovation budgets'))}${link(href('guides'),tx('Tudástár és esettanulmányok','Guides and case studies'))}</div></div>`;
@@ -17,18 +42,16 @@ const source=()=>tx('Az Urban Flip Studio budapesti bruttó irányáraival szám
 const rateLabel=i=>bands[i].map(x=>x.toLocaleString(lang==='hu'?'hu-HU':'en-GB')).join('–')+' Ft/m²';
 const table=(heads,rows)=>`<table><thead><tr>${heads.map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table>`;
 const cash=v=>v.toLocaleString(lang==='hu'?'hu-HU':'en-GB')+' Ft';
+function furnishingExample(){const fee=quotePrice(54,2,true);return table([tx('Tétel','Item'),tx('Összeg','Cost')],[[tx('Kulcsrakész csomag 3D-vel','Turnkey with 3D'),cash(fee)],[tx('Bútorok és kiegészítők','Furniture and accessories'),cash(3000000)],[tx('Összesen','Total'),cash(fee+3000000)]]);}
 function extra(i){
- if(i===18)return '<p>'+link(href('project:balazs-bela-utca'),'Balázs Béla utca · '+tx('Képek és alaprajz','Photos and floor plan'))+'</p>';
-
- if(i===13)return sample(55,null);
  if(i===15)return '<p>'+source()+'</p>';
- if(i===16){const fee=quotePrice(54,2,true);return table([tx('Tétel','Item'),tx('Összeg','Cost')],[[tx('Kulcsrakész csomag 3D-vel','Turnkey with 3D'),cash(fee)],[tx('Bútorok és kiegészítők','Furniture and accessories'),cash(3000000)],[tx('Összesen','Total'),cash(fee+3000000)]]);}
- if(i===12)return '<h2>'+tx('Hogyan lett két hálószoba?','Where did the second bedroom go?')+'</h2><p>'+tx('Az egyik háló az alsó szinten maradt. A másikat a konyha fölé emeltük, zárható üvegfallal. A csigalépcső helyét úgy választottuk meg, hogy a konyhából az étkezőhöz vezető út szabad maradjon. A két szint használatát a projekt alaprajzain lehet összevetni.','One bedroom stayed downstairs. The second sits above the kitchen behind a closable glass partition. The spiral stair leaves the route to the dining table clear. Compare both levels on the project plans.')+'</p>';
+
+ if(i===12)return '<h2>'+tx('Hogyan lett két hálószoba?','How did we make space for a second bedroom?')+'</h2><p>'+tx('Az egyik háló az alsó szinten maradt. A másikat a konyha fölé emeltük, zárható üvegfallal. A csigalépcső helyét úgy választottuk meg, hogy a konyhából az étkezőhöz vezető út szabad maradjon. A két szint használatát a projekt alaprajzain lehet összevetni.','One bedroom stayed downstairs. The second sits above the kitchen behind a closable glass partition. The spiral stair leaves the route to the dining table clear. Compare both levels on the project plans.')+'</p>';
 
  if(i===0)return report();
  if(i===1)return table([tx('Munkarész','Work'),tx('Bruttó példa','Gross example')],[
  [tx('Bontás és elszállítás','Strip-out and disposal'),950000],[tx('Villamos hálózat','Electrical work'),1950000],[tx('Víz, fűtés, szerelés','Plumbing and heating'),2750000],[tx('Falak, aljzat, javítások','Walls and floor preparation'),1550000],[tx('Fürdő, szaniterek, vízszigetelés','Bathroom fittings and waterproofing'),1850000],[tx('Burkolatok és padló','Tiling and flooring'),2650000],[tx('Glettelés és festés','Skimming and painting'),1850000],[tx('Beltéri ajtók','Internal doors'),950000],[tx('Takarítás és anyagmozgatás','Cleaning and handling'),500000],[tx('Kivitelezés összesen','Works total'),15000000]].map(([k,v])=>[k,cash(v)]))+`<p>${source()}</p>`;
- if(i===2)return table([tx('Számítás','Calculation'),tx('Díj','Fee')],[['35 × 19 190 Ft',cash(671650)],['19 × 15 990 Ft',cash(303810)],['3D · 54 × 5 500 Ft',cash(297000)],[tx('Összesen','Total'),cash(1272460)]]);
+ if(i===2)return table([tx('Számítás','Calculation'),tx('Díj','Fee')],[['35 × 19 190 Ft',cash(671650)],['19 × 15 990 Ft',cash(303810)],['3D · 54 × 5 500 Ft',cash(297000)],[tx('Összesen','Total'),cash(quotePrice(54,1,true))]]);
  return '';
 }
 function calc(){
@@ -52,10 +75,10 @@ function page(key,title,description,content,i){
  const published=i>=20?'2026-12-30':'2026-12-17';
  const crumbs=[{href:href('home'),label:tx('Kezdőlap','Home')},...(article?[{href:href('guides'),label:name()}]:[]),{href:path,label:title}];
  const entity={'@context':'https://schema.org','@type':article?'Article':key==='guides'?'CollectionPage':'Service',name:title,url:site.url+path,description,inLanguage:lang};
- if(article)Object.assign(entity,{headline:title,datePublished:published,author:{'@type':'Organization',name:site.name,url:site.url},image:site.url+imgUrl(guides[i][2])});
+ if(article)Object.assign(entity,{headline:title,datePublished:published,dateModified:'2026-12-31',author:{'@type':'Organization',name:site.name,url:site.url},image:site.url+cover(i).src});
  if(key==='renovation')Object.assign(entity,{offers:offerLd(),provider:{'@id':site.url+'/#business',name:site.name,'@type':'ProfessionalService'},areaServed:'Budapest'});
  const trail={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map((c,j)=>({'@type':'ListItem',position:j+1,name:c.label,item:site.url+c.href}))};
- return {key,title:title+' | '+site.name,description,ogImage:site.defaultOgImage,...(article?{ogImagePath:imgUrl(guides[i][2]),article:true}:{}),jsonLd:[entity,trail],body:`<main id="tartalom" tabindex="-1">${PageHead({title,intro:description,crumbs,eyebrow:article?'Urban Flip Studio · '+published.replaceAll('-','. ')+'.':'Urban Flip Studio'})}${i===0&&lang==='hu'?'<div class="wrap"><a class="btn btn--solid" href="/lakasfelujitas-budapest/kalkulator/">Kiszámolom a felújítás költségét →</a></div>':''}${content}${closing()}</main>`};
+ return {key,title:title+' | '+site.name,description,ogImage:site.defaultOgImage,...(article?{ogImagePath:cover(i).src,article:true}:{}),jsonLd:[entity,trail],body:`<main id="tartalom" tabindex="-1">${PageHead({title,intro:description,crumbs,eyebrow:article?'Urban Flip Studio · '+tx('Frissítve 2026. december 31.','Updated 31 December 2026'):'Urban Flip Studio'})}${i===0&&lang==='hu'?'<div class="wrap"><a class="btn btn--solid" href="/lakasfelujitas-budapest/kalkulator/">Kiszámolom a felújítás költségét →</a></div>':''}${content}${closing()}</main>`};
 }
 const saleGuide = 20;
 const furnishingGuide = 21;
@@ -88,11 +111,11 @@ function articleActions(i) {
    <div class="guide-actions__links"><a class="btn btn--solid" href="${to}">${calculator}</a>${secondary}${rental}</div></section>`;
 }
 
-function articleComparison(slug, pairId) {
+function articleComparison(slug, pairId, caption='') {
  const project = projects.find(p=>p.slug===slug);
  const pair = project.beforeAfter.find(p=>p.pairId===pairId);
  const figure = BeforeAfterSlider(pair,{sizes:'(max-width: 850px) 95vw, 52vw'}).replace(/^[ \t]+$/gm,'');
- return `<div class="guide-visual">${figure}
+ return `<div class="guide-visual"><span class="eyebrow">${esc(t(project.title))}</span>${figure}${caption?`<p>${caption}</p>`:''}
   <p>${link(href('project:'+slug),tx('A projekt képei és részletei','Project photos and details'))}</p></div>`;
 }
 
@@ -134,7 +157,7 @@ function paybackForm(furnishing) {
    <fieldset class="guide-payback__fields">
      <legend>${tx('Idő a hirdetés kezdetétől','Time from listing')}</legend>
      ${field('daysAfter',tx('Felújított vagy felkészített állapotban (nap)','In renovated or prepared condition (days)'),30)}
-     <p class="guide-payback__note">${tx('Ugyanarra a lakásra régi állapotban a megadott idő 2,5-szeresével számolunk.', 'For the same flat in its original condition, we use 2.5 times the number of days entered.')}</p>
+     <p class="guide-payback__note">${tx('Régi állapotban a megadott idő 2,5-szeresével számolunk, például 30 helyett 75 nappal. Ez feltételezés. A munkák ideje kimarad.', 'For example, 30 days becomes 75 in the original condition. The 2.5× factor is an assumption. Preparation time is excluded.')}</p>
    </fieldset>
    <dl class="guide-payback__results" aria-live="polite">
      <div><dt>${tx('Hirdetési idő régi állapotban','Listing time in original condition')}</dt><dd><output name="oldTime"></output></dd></div>
@@ -146,7 +169,7 @@ function paybackForm(furnishing) {
  </form>`;
 }
 
-function newArticleExtra(i,n) {
+function roiExtras(i,n) {
  if(i===saleGuide){
   if(n===2)return `<p class="guide-source">${link(sources.market,tx('Ingatlan.com · 2026. októberi kínálati adatok','Ingatlan.com · October 2026 asking prices'))} · ${link(sources.mnb,tx('MNB · Lakáspiaci jelentés','MNB · Housing Market Report'))}</p>
     ${articleComparison('gozmozdony-utca','kitchen-01')}`;
@@ -161,17 +184,153 @@ function newArticleExtra(i,n) {
  }
  return '';
 }
+function guideDrawing(kind) {
+ const images = {
+  wardrobe: ['projects/pecz-samu/butorok/gardrob-vazlat',1400,626,tx('Pecz Samu utca · A tükrös gardrób elölről és belülről','Pecz Samu utca · Mirrored doors and internal layout')],
+  sockets: ['interior/plans/karpat/switches',1400,937,tx('Kárpát utca · Kapcsolók és konnektorok a bútorozott alaprajzon','Kárpát utca · Switches and sockets on the furniture plan')],
+
+ };
+ const [file,w,h,label]=images[kind];
+ return `<figure class="guide-detail"><a href="/images/${file}.webp" target="_blank" rel="noopener"><img src="/images/${file}.webp" loading="lazy" decoding="async" width="${w}" height="${h}" alt="${label}"></a><figcaption>${label} · ${tx('Koppintson a nagyításhoz','Open to enlarge')}</figcaption></figure>`;
+}
+function guideDetail(id,caption){
+ const project=projects.find(p=>p.slug===id.split('/')[0]);
+ const shot=project.gallery.find(p=>p.image===id);
+ return `<figure class="guide-detail"><a href="${largest(id)}" target="_blank" rel="noopener">${Picture(id,{alt:shot.alt,sizes:'(max-width:850px) 95vw, 52vw'})}</a><figcaption>${caption}</figcaption></figure>`;
+}
+
+function guideBreakdown(key){
+ const {name,rows,total,actual,detail}=guideCostData(key);
+ const label=actual?tx('Bruttó végösszeg','Final cost incl. VAT'):tx('Bruttó irányár','Gross estimate');
+ const note=actual?'':tx('Hasonló munkára becsült árak, a sorokat külön kerekítettük.','For comparable work. Each line is rounded independently.');
+ return `<div class="guide-budget">${table([name,tx('Bruttó ár','Gross price')],[...rows,[label,total]])}<p>${note} ${link(detail,tx('A projekt költségei','See project costs'))}</p></div>`;
+}
+function checkItems(start,items){
+ return `<ol class="guide-check" start="${start}">${items.map(([hu,en])=>`<li><label><input type="checkbox"><span>${tx(hu,en)}</span></label></li>`).join('')}</ol>`;
+}
+
+function projectExamples(i,n){
+ const vam='vamhaz-korut', g='gozmozdony-utca', bb='balazs-bela-utca', ps='pecz-samu';
+ const fullKitchen=()=>articleComparison(g,'kitchen-01');
+ const glass=()=>guideDetail(g+'/gallery/nappali',tx('Gőzmozdony utca · Az ágyat a kanapé mellől látni, a függöny az üveg teljes szélességét takarhatja.','Gőzmozdony utca · The curtain can screen the bed from the sofa across the full width of the glass.'));
+ const costLink=key=>`<p class="guide-ref">${link(guideCostData(key).detail,guideCostData(key).name+tx(' · Költségbontás',' · Cost breakdown'))}</p>`;
+ const plans=()=>`<p class="guide-ref">${link(href('interior')+'#tervek',tx('Kárpát utca · Tervlapok és tételes bútorlista','Kárpát utca · Plans and itemised schedule'))}</p>`;
+ switch(i){
+  case 0:
+   if(n===2) return articleComparison(vam,'living-room-00');
+   break;
+  case 1:
+   if(n===6) return articleComparison(bb,'kitchen-01');
+   break;
+  case 2:
+   if(n===4) return guideDrawing('sockets');
+   if(n===6) return plans();
+   break;
+  case 3:
+   if(n===2) return articleComparison(vam,'living-room-00');
+   if(n===6) return costLink(vam);
+   break;
+  case 4:
+   if(n===2) return fullKitchen();
+   if(n===6) return `<p class="guide-ref">${link(url(12),tx('A négy hónapos Vámház körúti munka képekben','Inside the four-month Vámház körút project'))}</p>`;
+   break;
+  case 5:
+   if(n===2) return glass();
+   if(n===4) return articleComparison(g,'bathroom-01');
+   if(n===6) return costLink(g);
+   break;
+  case 6:
+   if(n===2) return articleComparison(vam,'living-room-01');
+   if(n===6) return guideDetail(vam+'/gallery/galeria-kad',tx('Vámház körút · A felső szintre tervezett kád.','Vámház körút · The bath on the new upper level.'))+costLink(vam);
+   break;
+  case 7:
+   if(n===2) return glass();
+   if(n===4) return guideDetail(g+'/gallery/haloszoba-uvegfal',tx('A másik oldalról látszik, milyen közel van az ágy az üveghez.','From the other side you can see how closely the bed fits against the glass.'));
+   break;
+  case 8:
+   if(n===4) return `<div class="guide-example"><h3>${tx('És ha az egész lakást át kell építeni?','What if the flat needs a full renovation?')}</h3><p>${tx('Az 55 m²-es kőbányai panelhez hasonló felújítás mai irányára anyaggal és munkadíjjal 12,1–12,7 millió Ft. A fenti 12 milliós feltételezett többletből még 100–700 ezer Ft hiányozna, mielőtt bútort vennénk. A példában használt eladási árak feltételezések.','Work and materials for a project like our 55 m² Kőbánya flat are estimated at HUF 12.1–12.7 million today. That would exceed the hypothetical HUF 12 million uplift by HUF 100,000–700,000 before buying furniture. The sale prices above are illustrative.')}</p>${costLink(g)}</div>`;
+   if(n===6) return articleComparison(bb,'loggia-01');
+   break;
+  case 9:
+   if(n===2) return `<p class="guide-ref">${link(href('contact')+'#elso-egyeztetes',tx('Így zajlott az első bejárás','Our first site visit'))}</p>`;
+   if(n===4) return guideDrawing('wardrobe');
+   break;
+  case 10:
+   if(n===2) return fullKitchen();
+   if(n===4) return `<div class="guide-example"><h3>${tx('Gőzmozdony utca · 55 m²','Gőzmozdony utca · 55 m²')}</h3><p>${tx('Hasonló felújítás anyaggal és munkadíjjal ma bruttó 12,1–12,7 millió Ft-ra becsülhető. Új konyhával és teljes berendezéssel együtt az irányár 15,9–16,6 millió Ft.','We currently estimate HUF 12.1–12.7 million gross for similar work including labour and materials. With a new kitchen and furnishing, the total estimate is HUF 15.9–16.6 million.')}</p>${costLink(g)}</div>`;
+   break;
+  case 11:
+   if(n===2) return costLink(ps);
+   if(n===4) return articleComparison(bb,'bathroom-01',tx('Balázs Béla utca · Ennél a mosdónál a fa pultot, a tálat, a csaptelepet és a szerelést is keresse az ajánlatban.','Balázs Béla utca · For this vanity, look for the timber top, basin, tap and fitting in the quote.'));
+   break;
+  case 12:
+   if(n===2) return articleComparison(vam,'living-room-00');
+   if(n===6) return articleComparison(vam,'light-shaft-01')+costLink(vam);
+   break;
+  case 13:
+   if(n===2) return guideBreakdown(g);
+   if(n===4) return `<div class="guide-example"><h3>${tx('55 m² · Alap teljes felújítás panelben','55 m² · Standard panel renovation')}</h3><p>${tx('Kivitelezés anyaggal, bútor nélkül','Labour and materials before furnishing')}<br><strong>${estimateRenovation(renovationOptions[2][0],55,true).map(cash).join(' – ')}</strong></p></div>`;
+   if(n===6) return articleComparison(g,'wc-01');
+   break;
+  case 14:
+   if(n===6) return glass();
+   break;
+  case 15:
+   if(n===2) return fullKitchen();
+   if(n===4) return costLink(g);
+   if(n===6) return `<p class="guide-ref">${link(url(1),tx('50 m² költségei tételenként','Itemised budget for 50 m²'))}</p>`;
+   break;
+  case 16:
+   if(n===2) return guideBreakdown(ps);
+   if(n===4) return guideDrawing('wardrobe');
+   if(n===6) return furnishingExample();
+   break;
+  case 17:
+   if(n===2) return fullKitchen()+checkItems(1,[
+    ['A nyitott sütőajtó mellett is el lehet menni.','There is space to walk past the open oven.'],
+    ['A lenyitott mosogatógép mellett kihúzható az evőeszközös fiók.','The cutlery drawer opens with the dishwasher door down.'],
+    ['A sarokban a fogantyúk nyitáskor sem akadnak össze.','Handles clear each other at corners.'],
+    ['Az étkező lámpája a végleges asztal közepe fölé kerül.','The pendant is centred over the final table position.']
+   ]);
+   if(n===4) return articleComparison(bb,'bedroom-01')+checkItems(5,[
+    ['Az ágykeretet is beleszámoltam a szélességbe.','I included the bed frame in the overall width.'],
+    ['A fejtámla mellett elérem a kapcsolót.','The switch is within reach beside the headboard.'],
+    ['A mosdó fiókja a szifonnal együtt is becsukható.','The vanity drawer closes with the trap in place.']
+   ]);
+   if(n===6) return guideDrawing('sockets')+checkItems(8,[
+    ['A vezetékek helyéről takarás előtt méretezett fotó készült.','The service routes were photographed with measurements before covering.'],
+    ['Félretettem javításhoz azonos gyártási tételből néhány burkolólapot.','I kept spare tiles from the same batch for repairs.'],
+    ['A becsomagolt kanapé befér a liftajtón vagy elfordul a lépcsőházban.','The wrapped sofa fits through the lift door or around the stair landing.']
+   ])+plans();
+   break;
+  case 18:
+   if(n===2) return articleComparison(vam,'living-room-00');
+   if(n===4) return articleComparison(bb,'loggia-01');
+   break;
+  case 19:
+   if(n===2) return fullKitchen();
+   if(n===4) return glass();
+   if(n===6) return costLink(g);
+   break;
+  case 20:
+   if(n===4) return costLink(g);
+   break;
+  case 21:
+   if(n===6) return guideDetail(g+'/gallery/haloszoba-iroasztal',tx('Gőzmozdony utca · Az íróasztal és az erkélyajtó közötti út is látszik a fotón.','Gőzmozdony utca · The view includes the route from the desk to the balcony door.'));
+ }
+ return '';
+}
+
 function article(i){
- const g=guides[i];
  const related=[1,0,10,11,3,7,12,5,saleGuide,4,2,3,6,5,7,0,furnishingGuide,11,12,13,furnishingGuide,saleGuide][i];
  const specialty=[3,4,5,3,6,0,1,2,4,6,3,0,1,0,2,4,3,7,1,0,4,3][i];
  const showDesign=[2,7,10,14,16,furnishingGuide].includes(i);
- return page('guide:'+i,str(i,0),str(i,1),`<article class="wrap uf-story"><div class="uf-text">${[2,4,6].map(n=>`<h2>${str(i,n)}</h2><p>${str(i,n+1)}</p>${n===2?extra(i):''}${newArticleExtra(i,n)}`).join('')}${articleActions(i)}
+ return page('guide:'+i,str(i,0),str(i,1),`<article class="wrap uf-story"><div class="uf-text">${[2,4,6].map(n=>`<h2>${str(i,n)}</h2><p>${str(i,n+1)}</p>${projectExamples(i,n)}${n===2?extra(i):''}${roiExtras(i,n)}`).join('')}${articleActions(i)}
  <div class="uf-links">${showDesign?link(personPath('sugi'),tx('Lakberendezés · Sugi','Design · Sugi')):link(personPath('martin'),tx('Kivitelezés · Martin','Construction · Martin'))}${link(url(related),str(related,0))}${service(specialty)}${link(href('guides'),name())}</div></div>
- <aside>${photo(i,true)}${link(href('project:'+g[2].split('/')[0]),g[3]+' · '+tx('Előtte és utána','Before and after'))}${i===12?link('https://www.lakaskultura.hu/','Lakáskultúra'):''}</aside></article>`,i);
+ <aside>${photo(i,true)}${coverLink(i)}${i===12?link('https://www.lakaskultura.hu/','Lakáskultúra'):''}</aside></article>`,i);
 }
 export function guidePages(){
- const hub=page('guides',tx('Felújítási és lakberendezési tudástár','Budapest renovation and design guides'),tx('Költségvetések, alaprajzi döntések és kivitelezési példák budapesti lakásokból.','Budgets, layout decisions and practical examples from Budapest apartments.'),guideLinks()+`<div class="wrap uf-cards">${[saleGuide,furnishingGuide,...guides.map((_,i)=>i).filter(i=>i<saleGuide)].map(i=>{const g=guides[i];return `<a href="${url(i)}">${photo(i,i===saleGuide)}<span class="eyebrow">${i===12?tx('Sajtó','Press'):g[3]}</span><h2>${str(i,0)}</h2><p>${str(i,1)}</p></a>`;}).join('')}</div>`);
+ const hub=page('guides',tx('Felújítási és lakberendezési tudástár','Budapest renovation and design guides'),tx('Költségvetések, alaprajzi döntések és kivitelezési példák budapesti lakásokból.','Budgets, layout decisions and practical examples from Budapest apartments.'),guideLinks()+`<div class="wrap uf-cards">${[saleGuide,furnishingGuide,...guides.map((_,i)=>i).filter(i=>i<saleGuide)].map(i=>{return `<a href="${url(i)}">${photo(i,i===saleGuide)}<span class="eyebrow">${i===12?tx('Sajtó','Press'):cover(i).label}</span><h2>${str(i,0)}</h2><p>${str(i,1)}</p></a>`;}).join('')}</div>`);
  const work=page('renovation',reno(),tx('A felméréstől a kulcsátadásig vállaljuk a budapesti lakások teljes felújítását. A tervezést, a szakemberek munkáját és igény szerint a berendezést is összehangoljuk.','We manage full apartment renovations across Budapest from survey to handover, coordinating design, trades and optional furnishing.'),`<div class="wrap uf-links">${link(lang==='hu'?'/lakasfelujitas-budapest/kalkulator/':'#kalkulator',tx('Költségbecslés','Estimate costs'))}${link(href('contact'),tx('Ajánlatot kérek','Request a quote'))}</div>
  <div class="wrap uf-story"><div class="uf-text"><h2>${tx('Mit tartana meg a lakásból?','What would you keep?')}</h2><p>${tx('A bejáráson sorra vesszük a megtartandó ablakokat, padlókat és bútorokat. A berendezési tervből indulunk ki, így már a bontás előtt látszik, hol lesz szükség új vezetékre, világításra vagy tárolóra.','We identify windows, floors and furniture worth keeping. Planning the furniture first helps locate services, lighting and storage before strip-out.')}</p><h2>${tx('Mi kerül az ajánlatba?','What goes into the quote?')}</h2><p>${tx('A közösen kiválasztott munkákat tételesen rögzítjük. A Gőzmozdony utcában például új konyhát, fürdőt és külön WC-t alakítottunk ki. A Vámház körúton egyedi acélgaléria is készült. Az ilyen szerkezeti munka külön felmérést és árazást igényel.','We itemise the agreed scope. Gőzmozdony utca needed a kitchen, bathroom and separate WC. At Vámház körút the brief included a steel mezzanine. Structural work like this needs a separate survey and price.')}</p>
  <div class="uf-links">${link(url(1),str(1,0))}${link(url(4),str(4,0))}${link(href('interior'),tx('Lakberendezési csomagok','Interior design packages'))}</div></div><aside>${photo(12,true)}${link(href('project:vamhaz-korut'),'Vámház körút · Project Olive')}</aside></div>${calc()}${answers()}${directory()}${guideLinks()}`);
@@ -189,8 +348,8 @@ export function relatedWork(slug){
  const group=slug==='vamhaz-korut'?[1,5]:slug==='gozmozdony-utca'?[0,2,7]:[3,4,6];
  return `<div class="wrap uf-links">${design()}${link(href('renovation'),reno())}${link(url(group[0]===0?19:18),tx("Felújítás a kerületben","District case study"))}${group.map(service).join('')}</div>`;
 }
-const sample=(area,tier)=>tier===null?
- `<p>${area} m² · ${bands[0].map(rate=>cash(rate*area)).join(' – ')}<br>${tx('Bruttó példa alap kivitelre, anyaggal és munkadíjjal. A konyhabútor, a külső nyílászárók, a berendezés és az egyedi szerkezeti munkák külön tételek.','Gross example for standard work and materials. Kitchen cabinetry, replacement windows, furnishing and bespoke structural work are separate.')}</p><p>${source()}</p>`:
+const sample=(area,tier,panel=false)=>tier===null?
+ `<p>${area} m² · ${estimateRenovation(renovationOptions[2][0],area,panel).map(cash).join(' – ')}<br>${panel?tx('A panelnél alkalmazott 25%-os csökkentéssel. ','Includes the 25% panel reduction. '):''}${tx('Bruttó példa alap kivitelre, anyaggal és munkadíjjal. A konyhabútor, a külső nyílászárók, a berendezés és az egyedi szerkezeti munkák külön tételek.','Gross example for standard work and materials. Kitchen cabinetry, replacement windows, furnishing and bespoke structural work are separate.')}</p><p>${source()}</p>`:
  `<p>${area} m² · ${packageNames(lang==='hu')[tier]}<br>${tx('Tervezési díj','Design fee')} ${cash(quotePrice(area,tier,false))}${tier===1?`<br>${tx('3D látványtervekkel összesen','Total with 3D renders')} ${cash(quotePrice(area,tier,true))}`:''}<br>${tx('A példa a stúdió sávos díjszabásával készült. A bútorok ára és a kivitelezés külön tétel.','Calculated using our sliding scale. Furniture purchases and construction are separate.')}</p>`;
 function specialtyPage(i){
  const [,,g,a,tier]=specialties[i], [title,intro,h,p,h2,p2]=details(i);
@@ -200,7 +359,7 @@ function specialtyPage(i){
  const crumbs=[{href:href('home'),label:tx('Kezdőlap','Home')},{href:parent,label:tx('Szolgáltatások','Services')},{href:path,label:title}];
  const body=`<main id="tartalom" tabindex="-1">${PageHead({title,intro,crumbs,eyebrow:'Urban Flip Studio · Budapest'})}
  <div class="wrap uf-story"><div class="uf-text"><h2>${h}</h2><p>${p}</p><h2>${h2}</h2><p>${p2}</p>
- <h2>${tx('Költségpélda','Example budget')}</h2>${sample(a,tier)}
+ <h2>${tx('Költségpélda','Example budget')}</h2>${sample(a,tier,i===0)}
  <div class="uf-links">${link(href(tier===null?'renovation':'interior')+'#kalkulator',tx('Saját összeg kiszámítása','Calculate your budget'))}${i===4?link(href('valueEnhancement'),tx('Eladásra felkészítés','Sale preparation')):i===5?link(href('interior')+'#tervek',tx('Mintatervek','Sample plans')):design()}${link(url(g),str(g,0))}</div></div>
  <aside>${Picture(shot.image,{alt:t(shot.alt),eager:true,sizes:'(max-width:850px) 95vw, 40vw'})}${link(href('project:'+project.slug),guides[g][3]+' · '+tx('Előtte és utána','Before and after'))}${link(parent+'#szakteruletek',tx('További szolgáltatások','All services'))}</aside></div>${closing()}</main>`;
  return {key:'special:'+i,title:title+' | '+site.name,description:intro,ogImagePath:imgUrl(shot.image),body,jsonLd:[serviceLd(path,title,intro,shot.image),{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map((c,j)=>({'@type':'ListItem',position:j+1,name:c.label,item:site.url+c.href}))}]};
@@ -228,19 +387,21 @@ function answers(){
 }
 function report(){
  const csv=lang==='hu'?'/arak-budapest-2027.csv':'/budapest-costs-2027.csv';
- return `<h2>${tx('Az Urban Flip Studio 2027-es tervezési árriportja','Urban Flip Studio 2027 budget report')}</h2>
- <p>${tx('Budapest. A táblázat a stúdió saját bruttó tervezési irányárait mutatja millió forintban, anyaggal és munkadíjjal. A számításhoz az alapterületet szorozzuk a csomag alsó és felső négyzetméterárával.','Budapest. These are our indicative gross budgets in millions of forints, including materials and labour. Multiply the floor area by each end of the selected rate range.')}<br>${tx('Alap','Standard')} · ${rateLabel(0)}<br>${tx('Prémium','Premium')} · ${rateLabel(1)}</p>
+ return `<h2>${tx('Mennyibe kerül a felújítás 2027-ben?','Urban Flip Studio 2027 budget report')}</h2>
+ <p>${tx('A táblázatokban a saját budapesti bruttó irányárainkkal számolunk, anyaggal és munkadíjjal. A teljes felújításnál az alapterületet szorozzuk a választott csomag alsó és felső négyzetméterárával.','Budapest. These are our indicative gross budgets in millions of forints, including materials and labour. Multiply the floor area by each end of the selected rate range.')}<br>${tx('Alap','Standard')} · ${rateLabel(0)}<br>${tx('Prémium','Premium')} · ${rateLabel(1)}</p>
  <h3>${tx('Lakásfrissítés és részleges felújítás','Refresh and partial renovation')}</h3>
  ${table([tx('Munka','Scope'),tx('Bruttó irányár','Indicative gross price')],renovationOptions.slice(0,2).flat().map(o=>[lang==='hu'?o.label:o.en,o.price.map(n=>n.toLocaleString(lang==='hu'?'hu-HU':'en-GB')).join('–')+' Ft'+(o.unit==='area'?'/m²':'')]))}
  <p>${tx('Az egyszerű frissítés festéssel, kisebb faljavítással és egyszerű padlócserével számol. Az átfogó frissítéshez teljes felület-előkészítés, új burkolatok és beltéri ajtók is tartoznak. Átfogó frissítésnél a kalkulátor '+largeRefreshThreshold+' m² fölött fokozatosan alacsonyabb átlagos négyzetméterárat alkalmaz. A fürdő és a konyha ára átlagos méretű helyiségekre vonatkozik. A fürdő áthelyezése, a konyhabútor és a gépek külön tétel.','A light refresh includes painting, minor wall repairs and basic flooring. An extensive refresh adds full surface preparation, new finishes and internal doors. For extensive refreshes, the calculator gradually reduces the average rate above '+largeRefreshThreshold+' m². Bathroom and kitchen estimates cover typical-sized rooms. Relocating the bathroom, kitchen cabinetry and appliances are priced separately.')}</p>
- <h3>${tx('Teljes felújítás alapterület szerint','Full renovation by floor area')}</h3>
+ <h3>${tx('Teljes felújítás millió forintban, panelkedvezmény nélkül','Full renovation in millions of HUF, before panel adjustment')}</h3>
  ${priceTable()}<p><a download href="${csv}">${tx('Ártáblázat letöltése forintban (CSV)','Download costs in HUF (CSV)')}</a></p>
  <h2>${tx('Hogyan hasonlítsa össze a két csomagot?','What changes between packages?')}</h2>
  <p>${tx('Az Alap csomag a bontástól a gépészeti és villamos munkákon át a fürdőig, burkolásig, festésig és beltéri ajtókig számol. A Prémium magasabb kategóriájú burkolatokat, szanitereket és összetettebb világítást is feltételez. A tervezést, a szerkezeti munkákat, az ablakcserét, a konyhabútort, a gépeket és a berendezést mindkét esetben külön árazzuk.','Standard covers strip-out, plumbing, electrical work, bathroom, finishes, paint and internal doors. Premium allows for higher-spec finishes, sanitary fittings and more complex lighting. Both exclude design, structural work, replacement windows, cabinetry, appliances and furnishing.')}</p>
- <p>${tx('A számok a stúdió ajánlatkérés előtti becslései. Piaci átlag vagy lezárt projektek számlái helyett az aktuális díjsávokkal számoltunk. A táblázat nem tartalmaz tartalékot.','These are studio estimates for planning. They do not represent a citywide survey or historical invoices. Contingency is excluded.')}</p>
+ <p>${tx('A költségtervhez a táblázat összegén felül érdemes tartalékot is félretenni.','These are studio estimates for planning. They do not represent a citywide survey or historical invoices. Contingency is excluded.')}</p>
  <h2>${tx('Panel vagy nagypolgári lakás?','Panel flat or period apartment?')}</h2>
- <p>${tx('A Gőzmozdony utcai panelnél a konyha csatlakozásait és a fürdő melletti külön WC-t érdemes megnézni. A Vámház körúton az acélgaléria és a lépcső önálló szerkezeti feladat volt. Ha azonos a két lakás mérete, az ilyen munkák akkor is különbséget okoznak.','At Gőzmozdony utca, compare the kitchen connections and separate WC. At Vámház körút, the steel mezzanine and stairs were a separate structural project. Those differences matter even for flats of equal area.')}</p>
- <div class="uf-links">${projectLink('gozmozdony-utca','Gőzmozdony utca')}${projectLink('vamhaz-korut','Vámház körút')}${link(url(1),tx('Tételes példa 50 m²-re','50 m² cost breakdown'))}${link(url(4),tx('Ütemezés','Timeline'))}</div>`;
+ <p>${tx('Mindkét lakást be is rendeztük. A Gőzmozdony utcai panelben 55 m²-en dolgoztunk. A Vámház körúton az új acélszerkezettel és a lépcsővel együtt 58 m²-ről 79 m²-re bővült az otthon. Az alábbi bontások hasonló munkák mai bruttó irányárait mutatják.','Both homes were fully furnished. Gőzmozdony utca covered 55 m². A new steel level and staircase brought Vámház körút from 58 to 79 m². These are current gross estimates for comparable projects.')}</p>
+ ${guideBreakdown('gozmozdony-utca')}
+ ${guideBreakdown('vamhaz-korut')}
+ <div class="uf-links">${link(url(13),tx('55 m²-es panel részletesen','55 m² panel in detail'))}${link(url(1),tx('Tételes példa 50 m²-re','50 m² cost breakdown'))}${link(url(4),tx('Ütemezés','Timeline'))}</div>`;
 }
 function profile(id){
  const person=team[id],designer=id==='sugi',key='profile:'+id,path=personPath(id);
@@ -248,7 +409,7 @@ function profile(id){
  const crumbs=[{href:href('home'),label:site.name},{href:href('about'),label:tx('Rólunk','About')},{href:path,label:person.name}];
  const entity={'@context':'https://schema.org','@type':'ProfilePage',url:site.url+path,name:title,mainEntity:{'@type':'Person','@id':site.url+'/rolunk/'+id+'/#person',name:person.name,description:t(person.bio),jobTitle:t(person.role),worksFor:{'@type':'ProfessionalService','@id':site.url+'/#business',name:site.name}}};
  const [question,example,what,brief]=designer?
- [tx('Mi kerül először a tervre?','What goes into the first plan?'),tx('A Gőzmozdony utcai lakásban a háló elválasztását egy tükrös gardrób oldja meg. A nappali felől a bútor hátát is látni lehet, ezért a felületét a kanapéval és a padlóval együtt érdemes kiválasztani.','At Gőzmozdony utca a mirrored wardrobe separates the bed from the lounge. The rear of the unit is visible from the sofa, so its finish needs to work with the upholstery and the floor.'),tx('Mit hozzon a tervezéshez?','Preparing for a design meeting'),tx('A megtartandó bútorok méretei mellett gondolja végig, hol dolgozik, hányan ülnek le vacsorázni és mit szeretne elrejteni szem elől. Ezekből indul ki a berendezési terv.','Bring the dimensions of furniture you want to keep. Think about where you work, how many people sit down for dinner and what needs to stay out of sight.')]
+ [tx('Mi kerül először a tervre?','What goes into the first plan?'),tx('A Gőzmozdony utcában az ablak és az ágy közé került a kanapé. Az ágyat üvegfallal választottuk le, így napközben odáig is eljut a fény. Este a függöny ad takarást.','At Gőzmozdony utca the sofa sits between the windows and the bed. We used a glass partition to borrow daylight from the lounge and curtains for privacy at night.'),tx('Mit hozzon a tervezéshez?','Preparing for a design meeting'),tx('A megtartandó bútorok méretei mellett gondolja végig, hol dolgozik, hányan ülnek le vacsorázni és mit szeretne elrejteni szem elől. Ezekből indul ki a berendezési terv.','Bring the dimensions of furniture you want to keep. Think about where you work, how many people sit down for dinner and what needs to stay out of sight.')]
  :[tx('Miért kell együtt tervezni a munkákat?','Why coordinate the trades early?'),tx('A Vámház körúton a konyha fölé került a galéria. A tartószerkezet, a lépcső és a konyha helyigénye összefüggött. Ilyen helyzetben a szakembereknek ugyanazt a méretezett rajzot kell látniuk a gyártás előtt.','At Vámház körút the mezzanine sits over the kitchen. The structure, stairs and cabinets share limited space. Each trade needs the same measured drawing before fabrication.'),tx('Hogyan indul a felmérés?','Planning the first visit'),tx('A bejáráson érdemes végigvenni a megtartandó elemeket, a gépészeti kiállásokat és a szállítási útvonalat. Az ajánlatban így külön kezelhetők a szükséges és a választható tételek.','Walk through existing finishes, service points and delivery routes. The quote can then distinguish necessary work from optional improvements.')];
  return {key,title:title+' | '+site.name,description:t(person.bio),ogImage:site.defaultOgImage,jsonLd:[entity],body:`<main id="tartalom" tabindex="-1">${PageHead({title,intro:t(person.bio),crumbs,eyebrow:site.name})}<div class="wrap uf-story"><div class="uf-text"><h2>${question}</h2><p>${example}</p><h2>${what}</h2><p>${brief}</p><div class="uf-links">${designer?design():link(href('renovation'),reno())}${[...(designer?[2,7,16]:[0,4,11])].map(i=>link(url(i),str(i,0))).join('')}</div></div><aside>${Picture('site/rolunk',{eager:true,alt:tx('Sugi és Martin, az Urban Flip Studio alapítói','Sugi and Martin, founders of Urban Flip Studio')})}${projectLink(designer?'gozmozdony-utca':'vamhaz-korut',designer?'Gőzmozdony utca':'Vámház körút')}</aside></div>${closing()}</main>`};
 }
