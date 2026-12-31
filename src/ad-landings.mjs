@@ -185,7 +185,7 @@ const landings = [
   ['F11','vamhaz-galerias-otthon','period','Hogyan lett 58 m²-ből 79 m²?','A Vámház körúton a nagy belmagasság adott helyet a hálónak. Nézze meg a galériát, az alatta kialakított konyhát és az egyedi lépcsőt.',vam,'gallery/nappali-konyha','Vámház körút · konyha, lépcső és galéria']
 ];
 
-function questionFields(config) {
+export function questionFields(config) {
   const steps = config.questions.map(([title, name, options], index) => {
     const answers = options.map(option => `<label class="campaign-choice"><input type="radio" name="${name}" value="${esc(option)}" required><span>${esc(option)}</span></label>`).join('');
     return `<fieldset class="campaign-step"${config.house?' data-house':''}><legend tabindex="-1">${index+1}. ${title}</legend><div class="campaign-options">${answers}</div></fieldset>`;

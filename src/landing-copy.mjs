@@ -174,7 +174,7 @@ export const intro = {
     "Ablakcsere, új konyha és üvegfal a hálónál. Egy 55 m²-es panel példáján megmutatjuk, mi tartozik a kivitelezéshez, és mennyi marad a berendezésre."
   ],
   "G02": [
-    "Most vett lakást Budapesten? Sugi megtervezi, mi hová kerüljön, Martin összehangolja a szakembereket. A kulcsátadástól az utolsó lámpáig velünk egyeztet.",
+    "Most vett lakást Budapesten, és már tudja, mikor költözne? Sugi a bútorok és a világítás helyét is megtervezi, Martin a helyszínen egyeztet a szakemberekkel. A költözéstől visszafelé tervezzük meg az ütemezést.",
     "A tervező, a villanyszerelő és az asztalos egyeztetését mi intézzük. A konyha terve már a bontás előtt megmutatja, hová kell víz és áram."
   ],
   "G03": [
@@ -194,7 +194,7 @@ export const intro = {
     "A kedvenc kanapéja maradhat. Megtervezzük köré a világítást, a tárolást és a textileket. A többi helyiséggel később is foglalkozhatunk."
   ],
   "G07": [
-    "Még gyártás előtt megmutatjuk, mi fér el a szekrényben, merre nyílnak az ajtók és hová kell világítás. A terveket az asztalossal is egyeztetjük.",
+    "Az egész otthont együtt tervezzük meg, a fürdő világításától a gardrób belső kiosztásáig. Nézze meg, hogyan dolgoztunk a 126 m²-es Pecz Samu utcai lakáson.",
     "Két fürdő, új fények és egyedi tárolók a meglévő alaprajzon. Nézze meg a Pecz Samu utcai gardrób terveit és egy hasonló otthon irányárát."
   ],
   "G08": [

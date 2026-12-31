@@ -218,3 +218,9 @@
  .campaign .ba[data-mode="slider"]:not(.ba--slider)::after{content:"Húzza el a csúszkát az összehasonlításhoz";visibility:hidden;display:block;font-size:.8rem;margin-top:.38rem}
 }
 
+
+.campaign-step:has([name="keret"]) .lp-note{margin:0 0 1rem}
+.campaign-step:has([name="keret"]) .campaign-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.campaign-step:has([name="keret"]) .campaign-choice{font-size:.94rem;padding:.65rem .5rem;min-height:48px;line-height:1.35;gap:.45rem}
+.campaign-step:has([name="keret"]) .campaign-choice:last-child{grid-column:1/-1}
+.campaign-contact .field--check[hidden]{display:none}

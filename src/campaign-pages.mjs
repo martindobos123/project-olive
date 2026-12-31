@@ -1,3 +1,4 @@
+import {questionFields} from './ad-landings.mjs';
 import { landing } from './landing-sections.mjs';
 export const calculatorEndpoint = 'https://script.google.com/macros/s/AKfycbxmcDnuzKoEGyiYmCoV6bJ_Rwmcbj2emNMmRIcvzF0UX4YXhJR2Ps6WFatNu65OQB0/exec';
 export const quickCalculator = `<section id="ufquick" data-endpoint="${calculatorEndpoint}"></section>`;
@@ -132,7 +133,22 @@ function campaignTeam(cta) {
   </section>`;
 }
 
+function premiumCampaign(c) {
+  const premium=c.house||['G02','G07','G08','G09','G10','F01','F03','F07','F11'].includes(c.id);
+  if(!premium) return c;
+  const area=c.house?c.questions[0]:['Mekkora a lakás?', 'alapterulet', ['60 m² alatt','60–89 m²','90–124 m²','125–159 m²','160 m² vagy több']];
+  const scope=['Miben segíthetünk?', 'feladat', ['Teljes felújítás és lakberendezés','Több helyiség felújítása','Lakberendezés és egyedi bútorok','Csak tervezés','Együtt döntenénk el']];
+  const budget=['Mekkora a teljes keret?', 'keret', ['5 M Ft alatt', '5–10 M Ft', '10–20 M Ft', '20–25 M Ft', '25–40 M Ft', '40–50 M Ft', '50–75 M Ft', '75–100 M Ft', '100–150 M Ft', '150 M Ft-tól', 'Még nincs keret']];
+  const cfg={...c,premium:true,questions:[area,scope,budget],campaign:/^[FG]\d{2}/.test(c.campaign)?c.campaign:c.id+' · '+c.campaign,
+    formTitle:c.house?'Beszéljük át, mi változzon a házban':'Mit szeretne megváltoztatni az otthonában?',
+    formNote:'Három választ kérünk, majd egy elérhetőséget. E-mailben egyeztetünk arról, mit érdemes elsőként felmérni. Ha szeretné, egy rövid videóhívásban is átbeszélhetjük a terveit.'};
+  cfg.fields=questionFields(cfg).replace('Mekkora a teljes keret?</legend>','Mekkora a teljes keret?</legend><p class="lp-note">Az alsó határ már az adott sávba tartozik. Ha még bizonytalan, az utolsó választ jelölje.</p>')+`
+    <div class="field"><label for="uf-start">Mikor kezdene?</label><select name="kezdes" id="uf-start"><option>Még egyeztetnénk</option><option>3 hónapon belül</option><option>3–6 hónap múlva</option><option>Fél évnél később</option></select></div>
+    <div class="field field--check"><input id="uf-meet" type="checkbox" name="videohivas" value="Igen"><label for="uf-meet">Kérek időpontjavaslatot egy 20 perces online egyeztetésre.</label></div>`;
+  return cfg;
+}
 function renderCampaign(config) {
+  config=premiumCampaign(config);
   return {
     path:config.path, campaignId:config.id, landing:true, campaignAssets:true, noindex:true, jsonLd:[],
     title:config.title+' | Urban Flip Studio', description:config.description,

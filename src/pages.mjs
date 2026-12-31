@@ -1,3 +1,4 @@
+import {psPage,psCard} from './ps3.mjs';
 import { ProjectCosts, ProjectCostJump, ProjectCostOverview } from './project-costs.mjs';
 import {directory,relatedWork,specialtyPages,guidePages,guideLinks,press} from './guides.mjs';
 import { interiorPage } from './interior-page.mjs';
@@ -151,11 +152,11 @@ ${lang === 'hu' ? `    ${studioStatement(true, `
 <section class="section" aria-labelledby="proj-title"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Projektek', en: 'Projects' }), title: t({ hu: 'Válogatott munkáink', en: 'Selected work' }), id: 'proj-title' })}
   <div class="featured-design">
-    <a class="featured-design__picture" href="${href('interior')}#pecz-360" aria-label="${t({hu:'Pecz Samu utca · 360°-os látványterv',en:'Pecz Samu utca · 360° design preview'})}"><img loading="lazy" decoding="async" src="/images/interior/preview/nappali-800.webp" width="800" height="1000" alt="${t({hu:'A Pecz Samu utcai nappali hangulattáblája',en:'Living room moodboard for Pecz Samu utca'})}"></a>
+    <a class="featured-design__picture" href="${href('project:pecz-samu-utca')}" aria-label="${t({hu:'Pecz Samu utca · a projekt története',en:'Pecz Samu utca · project story'})}"><img loading="lazy" decoding="async" src="/images/interior/preview/nappali-800.webp" width="800" height="1000" alt="${t({hu:'A Pecz Samu utcai nappali hangulattáblája',en:'Living room moodboard for Pecz Samu utca'})}"></a>
     <div><p class="eyebrow">Pecz Samu utca · 126 m²</p>
     <h3>${t({hu:'Két új fürdőszoba és egyedi bútorok',en:'Two new bathrooms and bespoke furniture'})}</h3>
     <p>${t({hu:'A lakás elrendezése bevált. A fürdőket megújítottuk, a beépített szekrényeket a helyükre terveztük, a világítást az új bútorokhoz igazítottuk.',en:'The layout worked well. We updated both bathrooms, designed built-in storage to fit the space and planned the lighting around the new furniture.'})}</p>
-    <a class="link-arrow" href="${href('interior')}#pecz-360">${t({hu:'Körülnézek a nappali 360°-os tervén',en:'Explore the 360° living room design'})}</a>
+    <a class="link-arrow" href="${href('project:pecz-samu-utca')}">${t({hu:'Megnézem a terveket és a költségeket',en:'See the designs and costs'})}</a>
     </div>
   </div>
   ${ProjectCostOverview()}
@@ -308,7 +309,7 @@ ${PageHead({
 ${press()}
 <section class="section" style="padding-top:clamp(1.75rem,4vw,3rem)"><div class="wrap">
   <p class="mb-md"><a class="link-arrow" href="#projekt-koltseg">${t({ hu: 'Megnézem a projektköltségeket', en: 'See project costs' })}</a></p>
-  <ul class="projects">${projects.map((p) => ProjectCard(p, { headingLevel: 2 })).join('')}</ul>
+  <ul class="projects">${psCard()}${projects.map((p) => ProjectCard(p, { headingLevel: 2 })).join('')}</ul>
 </div></section>
 ${ProjectCosts()}
 ${roomGallery()}
@@ -583,7 +584,7 @@ ${PageHead({ eyebrow: '404', title: 'Ezt az oldalt nem találjuk', intro: 'Lehet
 
 export function allPages() {
   resetMidCta();
-  const pages = [home(), servicesPage(), projectsIndex(), ...projects.map(projectPage), about(), contact(), ...legalPages(), investorPage(), investorPage(true), ...projects.map(investorProjectPage), valueEnhancementPage(), interiorPage(), ...guidePages(),...specialtyPages()];
+  const pages = [home(), servicesPage(), projectsIndex(), psPage(), ...projects.map(projectPage), about(), contact(), ...legalPages(), investorPage(), investorPage(true), ...projects.map(investorProjectPage), valueEnhancementPage(), interiorPage(), ...guidePages(),...specialtyPages()];
   for (const p of pages) p.path = href(p.key);
   if (lang === 'hu') pages.push(notFound());
   return pages;

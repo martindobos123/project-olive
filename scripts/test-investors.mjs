@@ -43,7 +43,7 @@ test('two-project reinvestment retains its real duration and compound assumption
 test('routes, integer controls, SEO and separation of financial references',()=>{
  const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
  assert.match(read('index.html'),/href="\/befektetoknek\/">Befektetőként csatlakoznék/);
- assert.match(read('index.html'),/Lakásfelújítás A–Z-ig, a tervezéstől a lakberendezésig\./);
+ assert.match(read('index.html').replace(/<[^>]*>/g,''),/Lakásfelújítás A–Z-ig, a tervezéstől a lakberendezésig\./);
  const sitemap=read('sitemap.xml');
  for(const [route,landing]of[['befektetoknek',false],['befektetoi-egyuttmukodes',true],['en/investors',false],['en/investor-partnership',true]]){
   const html=read(route+'/index.html');assert.equal((html.match(/<h1>/g)||[]).length,1);assert.match(html,/data-invest-calculator/);assert.match(html,/data-invest-form/);assert.match(html,/data-result="annualized"/);

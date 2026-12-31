@@ -255,7 +255,7 @@
         return;
       }
       var href = draftUrl(data);
-      status.textContent = T.mailto(to);
+      status.textContent = T.mailto(form.getAttribute('data-mailto'));
       if (window.ufsMeasurement) window.ufsMeasurement.track('email_draft_open', { form_id: form.hasAttribute('data-subject') ? 'interior' : 'contact' });
       window.location.href = href;
     });

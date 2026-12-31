@@ -138,7 +138,7 @@ function draw(){
  $('#qnext').onclick=()=>move(6);
  }else if(step===6){
  const groups=[['Milyen kivitelben?', 'Praktikus','Igényes','Prémium'],['Mikor kezdené a munkát?', '3 hónapon belül','Később','Még nem tudom']];
- groups.push(['Hol található?', 'Buda','Pest','Agglomeráció','Egyéb'],['Milyen állapotban van?', 'Jó állapotú','Elavult','Erősen felújítandó'],['Lakott lesz a munkák alatt?', 'Igen','Nem','Még nem tudom'],['Mekkora a teljes keret?', '5 M Ft alatt','5–10 M Ft','10–20 M Ft','20–40 M Ft','40 M Ft felett','Még nincs keret']);
+ groups.push(['Hol található?', 'Buda','Pest','Agglomeráció','Egyéb'],['Milyen állapotban van?', 'Jó állapotú','Elavult','Erősen felújítandó'],['Lakott lesz a munkák alatt?', 'Igen','Nem','Még nem tudom'],['Mekkora a teljes keret?', '5 M Ft alatt', '5–10 M Ft', '10–20 M Ft', '20–25 M Ft', '25–40 M Ft', '40–50 M Ft', '50–75 M Ft', '75–100 M Ft', '100–150 M Ft', '150 M Ft-tól', 'Még nincs keret']);
  if(design!==0)groups.push(['Milyen berendezést szeretne?','Meglévő bútorokkal','Kész bútorok','Egyedi bútorok','Vegyesen']);
  if(type!==0){
  for(const name of ['Villanyhálózat','Vízvezetékek','Fűtés','Ablakok','Beltéri ajtók','Padlóburkolat'])groups.push([name,'Marad','Részleges csere','Teljes csere','Felmérés kell']);
@@ -149,7 +149,7 @@ function draw(){
  if(type!==0&&states[2]==='Megújul')groups.push(['Kell új konyhabútor?', 'Igen','Nem','Még kérdéses']);
  if(type!==0)groups.push(['Szükség van szellőztetésre?', 'Igen','Nem','Szakemberre bízom']);
  else groups.push(['Mi frissüljön?', 'Festés','Padló','Mindkettő']);
- body.innerHTML='<p>Csak arra válaszoljon, amiről már döntött. A lap alján kérheti a részletes összesítőt.</p>'+groups.map(([q,...opts])=>'<div class="qextra"><p>'+q+'</p>'+opts.map(x=>'<button aria-pressed="'+(extras[q]===x)+'">'+x+'</button>').join('')+'</div>').join('')+'<div id="qdesign"></div>'+button('qsend','Kérem a részletes összesítőt e-mailben');
+ body.innerHTML='<p>Csak arra válaszoljon, amiről már döntött. A lap alján kérheti a részletes összesítőt.</p>'+groups.map(([q,...opts])=>'<div class="qextra"><p>'+q+'</p>'+opts.map(x=>'<button aria-pressed="'+(extras[q]===x)+'">'+x+'</button>').join('')+'</div>').join('')+'<small>A keretsávok alsó határa már az adott sávba tartozik.</small><div id="qdesign"></div>'+button('qsend','Kérem a részletes összesítőt e-mailben');
  root.querySelectorAll('.qextra button').forEach(b=>b.onclick=()=>{
  const q=b.parentElement.firstChild.textContent;
  if(extras[q]===b.textContent)delete extras[q];else extras[q]=b.textContent;

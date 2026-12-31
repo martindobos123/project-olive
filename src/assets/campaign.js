@@ -83,7 +83,7 @@
       const expired=requested&&!active();
       claim.hidden=!!requested;
       contact.hidden=!active();
-      teaser.hidden=!!expired;
+      if(teaser)teaser.hidden=!!expired;
       if(expired){offer.querySelector('h2').textContent='A korábbi kedvezmény igénylése';offer.querySelector('[data-offer-terms]').hidden=true}
       confirmation.hidden=!!expired;
       if(!requested){

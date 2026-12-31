@@ -342,7 +342,7 @@ function article(i){
  const specialty=[3,4,5,3,6,0,1,2,4,6,3,0,1,0,2,4,3,7,1,0,4,3,1][i];
  const showDesign=[2,7,10,14,16,furnishingGuide].includes(i);
  return page('guide:'+i,str(i,0),str(i,1),`<article class="wrap uf-story"><div class="uf-text">${[2,4,6].map(n=>`<h2>${str(i,n)}</h2><p>${str(i,n+1)}</p>${projectExamples(i,n)}${n===2?extra(i):''}${roiExtras(i,n)}`).join('')}${articleActions(i)}
- <div class="uf-links">${showDesign?link(personPath('sugi'),tx('Lakberendezés · Sugi','Design · Sugi')):link(personPath('martin'),tx('Kivitelezés · Martin','Construction · Martin'))}${link(url(related),str(related,0))}${service(specialty)}${link(href('guides'),name())}</div></div>
+ <div class="uf-links">${i===16?link(href('project:pecz-samu-utca'),tx('126 m² a Pecz Samu utcában','126 m² in Pecz Samu utca')):''}${showDesign?link(personPath('sugi'),tx('Lakberendezés · Sugi','Design · Sugi')):link(personPath('martin'),tx('Kivitelezés · Martin','Construction · Martin'))}${link(url(related),str(related,0))}${service(specialty)}${link(href('guides'),name())}</div></div>
  <aside>${photo(i,true)}${coverLink(i)}${i===12?link('https://www.lakaskultura.hu/','Lakáskultúra'):''}</aside></article>`,i);
 }
 export function guidePages(){

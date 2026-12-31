@@ -49,7 +49,7 @@ const money=([low,high])=>{
   return `${value} ${t({hu:'millió Ft',en:'million HUF'})}`;
 };
 const title = { hu: 'Megvalósult projektköltségek', en: 'Completed project costs' };
-const detailUrl = project => (project.key==='pecz-samu' ? href('interior') : href('project:' + project.key)) + '#projekt-koltseg';
+const detailUrl = project => (project.key==='pecz-samu' ? href('project:pecz-samu-utca') : href('project:' + project.key)) + '#projekt-koltseg';
 const total = project => money(project.estimate ?? [0,1].map(i=>project.parts.reduce((sum,[,band])=>sum+band[i],0)));
 
 export function guideCostData(key) {
