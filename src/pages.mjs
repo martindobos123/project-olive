@@ -538,6 +538,7 @@ ${PageHead({
       <li><span>Instagram</span><a href="${site.instagram}" target="_blank" rel="noopener">@urbanflipstudio<span class="visually-hidden"> (${t({ hu: 'új lapon nyílik', en: 'opens in a new tab' })})</span></a></li>
     </ul>
     <p class="copy mt-md" style="font-size:var(--fs-small)">${t({ hu: 'Budapesti lakásokkal dolgozunk.', en: 'We work on apartments in Budapest.' })}</p>
+    ${lang==='hu'?`<p class="mt-md"><a class="link-arrow" href="/vetel-elotti-felujitasi-attekintes/">Vétel előtt áll? Nézzük át a hirdetést</a></p><p class="mt-md"><a class="link-arrow" href="/ugyfelportal/#minta">Így követheti projektjét az ügyfélportálon</a></p><p class="mt-md"><a class="link-arrow" href="/ugyfelportal/#mintaajanlat">Háromváltozatos mintaajánlat</a></p>`:''}
     <a class="link-arrow" href="#elso-egyeztetes">${t({ hu: 'Mi történik az első egyeztetésen?', en: 'What happens at the first consultation?' })}</a>
   </aside>
 </div></section>

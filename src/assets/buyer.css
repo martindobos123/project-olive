@@ -1,0 +1,8 @@
+.buyer-info{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(20px,4vw,70px);border-block:1px solid var(--line,#d6d3c7);padding-block:clamp(28px,5vw,60px);margin-top:42px}
+.buyer-info h2{font-size:clamp(30px,3.8vw,54px);max-width:16ch}
+.buyer-info p{margin-bottom:1em}.campaign-step-summary{background:#f1ece2;color:#23271f;padding:clamp(18px,3vw,32px);max-width:100%;margin-bottom:12px}
+.campaign-step-summary h3{font-size:clamp(22px,2.4vw,30px);margin:0}.campaign-step-summary ol{padding-left:22px;list-style:decimal;margin-block:1.2em}
+.campaign-step-summary li{font-size:1rem;line-height:1.55;margin-bottom:12px}.campaign-step-summary li::marker{font-weight:600;color:#3b4a32}
+#listing-help{line-height:1.5;display:block;margin-top:8px;color:#4a4e43}.campaign-enquiry input[type=url]{min-width:0;width:100%}
+@media(min-width:861px){#buyer-receipt{grid-column:2}}
+@media(max-width:780px){.buyer-info{grid-template-columns:1fr}.campaign-step-summary .btn{font-size:.92rem;padding:11px 12px}}

@@ -41,7 +41,7 @@ export const headlines = {
     "b": "Galéria a Vámház körúton"
   },
   "G11": {
-    "a": "Felújítandó lakást venne?",
+    "a": "Megvenné ezt a lakást, de mennyibe kerülne a felújítás?",
     "b": "Mire kérdezzen rá vétel előtt?"
   },
   "G12": {
@@ -210,7 +210,7 @@ export const intro = {
     "A Vámház körúton 58 m²-ből 79 m² használható tér lett. A konyha fölé hálót terveztünk. Húzza el a csúszkát, és nézze meg ugyanazt a teret bontáskor és készen."
   ],
   "G11": [
-    "Mielőtt ajánlatot tesz, küldje el a hirdetés linkjét. Összeírjuk, mire kérdezzen rá a bejáráson, és mely munkákkal érdemes már a vételár mellett számolni.",
+    "Küldje el a hirdetést még a vételi ajánlat előtt. Átnézzük, mi maradhat, mely munkákra érdemes félretenni, és mi az, amit csak a helyszínen tudunk ellenőrizni.",
     "A hirdetés alapján megmutatjuk, mit nézzen meg a konyhában, a fürdőben és a vezetékeknél. Így a következő bejárásra konkrét kérdésekkel érkezhet."
   ],
   "G12": [

@@ -101,8 +101,10 @@ const highlights = {
       ['A következő döntés', 'Különválasztjuk a beköltözéshez fontos munkákat és a későbbi lehetőségeket. Pontos műszaki állapotot helyszíni vizsgálattal lehet megállapítani.']
     ],
     evidence:project(panel, 'before/konyha', 'Ebből a konyhából indultunk', 'A Gőzmozdony utcai lakás képpárjain végigkövetheti, hogyan változott meg a konyha, a fürdőszoba és a nappali a felújítás során.'),
-    cta:'Elküldöm a hirdetést', questions:[['Mire készül?', 'cel', ['Saját otthon', 'Kiadás', 'Továbbértékesítés', 'Még mérlegelek']]],
-    formTitle:'Melyik lakást nézte ki?', formNote:'Küldje el a nyilvános hirdetés linkjét, és írja meg, mi a legfontosabb kérdése. Az átnézés részleteit előre egyeztetjük.', listing:true, requireListing:true
+    buyer:true, heroCta:'Megnézem, mire kérdezzek rá', cta:'Kérem a hirdetés átnézését', questions:[
+      ['Mit tervez az ingatlannal?', 'cel', ['Saját otthon', 'Kiadás', 'Továbbértékesítés', 'Még mérlegelek']],
+      ['Mi befolyásolja leginkább a döntését?', 'fo_kerdes', ['A teljes felújítás költsége','Az alaprajz átalakítása','Konyha és fürdő','Beköltözés időpontja']]],
+    formTitle:'Melyik ingatlant nézte ki?', formNote:'Másolja be a nyilvános hirdetés linkjét, majd válaszoljon két rövid kérdésre. A bejárási kérdéslistát azonnal lementheti. Ha elküldi a hirdetést, mi személyesen nézzük át, és e-mailben egyeztetjük a következő lépést.', listing:true, requireListing:true
   },
   prices: {
     method:'Mit tartalmaz a becslés?',
@@ -188,9 +190,14 @@ const landings = [
 export function questionFields(config) {
   const steps = config.questions.map(([title, name, options], index) => {
     const answers = options.map(option => `<label class="campaign-choice"><input type="radio" name="${name}" value="${esc(option)}" required><span>${esc(option)}</span></label>`).join('');
-    return `<fieldset class="campaign-step"${config.house?' data-house':''}><legend tabindex="-1">${index+1}. ${title}</legend><div class="campaign-options">${answers}</div></fieldset>`;
+    return `<fieldset class="campaign-step"${config.house?' data-house':''}><legend tabindex="-1">${index+(config.buyer?2:1)}. ${title}</legend><div class="campaign-options">${answers}</div></fieldset>`;
   });
   const url = config.listing ? `<div class="field"><label for="campaign-listing">Hirdetés linkje${config.requireListing ? '' : ' (nem kötelező)'}</label><input id="campaign-listing" type="url" name="hirdetes_link" placeholder="https://…" pattern="https://.+" ${config.requireListing ? 'required' : ''}></div>` : '';
+  if(config.buyer)return `<fieldset class="campaign-step"><legend tabindex="-1">1. A hirdetés linkje</legend><div class="field"><label for="campaign-listing">Nyilvános ingatlanhirdetés</label><input id="campaign-listing" type="url" name="hirdetes_link" maxlength="1600" placeholder="https://ingatlan.com/…" required autocomplete="off" aria-describedby="listing-help"><small id="listing-help">Ingatlan.com, Facebook vagy más, bejelentkezés nélkül megnyitható oldal. A címet csak elküldéskor kapjuk meg.</small></div></fieldset>${steps}
+    <section id="buyer-list" aria-live="polite" class="campaign-step-summary"><h3>Vigye magával a bejárásra</h3><ol></ol><button class="btn btn--line" type="button" id="buyer-save">Kérdéslista mentése ↓</button><p class="lp-note">A lista a választásai alapján készült. Az ingatlan műszaki állapotát csak helyszíni vizsgálattal lehet megítélni.</p></section>
+    <div class="field"><label for="campaign-location">Kerület vagy település</label><input id="campaign-location" name="helyszin" maxlength="100" required></div>
+    <div class="field"><label for="buyer-budget">Felújítási keret a vételáron felül (opcionális)</label><select name="keret" id="buyer-budget">${['Még nincs keret','5 M Ft alatt', '5–10 M Ft', '10–20 M Ft', '20–25 M Ft', '25–40 M Ft', '40–50 M Ft', '50–75 M Ft', '75–100 M Ft', '100–150 M Ft', '150 M Ft-tól'].map(v=>'<option>'+v+'</option>').join('')}</select></div>
+    <div class="field"><label for="campaign-detail">Mikor nézi meg, és mit szeretne még tudni? (opcionális)</label><textarea id="campaign-detail" name="leiras" rows="2" maxlength="1200"></textarea></div>`;
   const place = config.location ? ` value="${esc(config.location)}"` : '';
   return steps.join('') + url + `<div class="field"><label for="campaign-location">${config.house?'Kerület vagy település':'Kerület vagy városrész'}</label><input id="campaign-location" name="helyszin" type="text" required maxlength="100"${place}></div>
     <div class="field"><label for="campaign-detail">Amit még fontosnak tart (nem kötelező)</label><textarea id="campaign-detail" name="leiras" rows="2" maxlength="1200"></textarea></div>`;
