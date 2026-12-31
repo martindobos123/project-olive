@@ -30,14 +30,14 @@ const configs = [
     ogImagePath:'/images/projects/balazs-bela-utca/gallery/nappali-960.jpg'
   },
   {
-    id:'F01', path:'/lakasfrissites-2000-2015/',
+    id:'F01', panorama, path:'/lakasfrissites-2000-2015/',
     campaign:'Lakásfrissítés · 2000–2015',
     title:'Frissítsük fel a 2000 és 2015 között épült lakását',
     description:'Ha az alaprajz bevált, de a világítás, a színek vagy a berendezés már idejétmúltnak hat, először nézzük meg, mit érdemes megtartani.',
     cta:'Egyeztetek a frissítésről',
     hero:`<img class="campaign-board" src="${boards}nappali.jpeg" width="1600" height="2000" fetchpriority="high" alt="A Pecz Samu nappalijához tervezett színek, textilek és anyagok hangulattáblája">`,
     caption:'Pecz Samu · nappali hangulattábla',
-    method:'Három hely, ahol érdemes kezdeni',
+    method:'Mi maradhat a régi otthonból?',
     points:[
       ['Világítás', 'Külön fényt tervezünk az étkezőhöz, a kanapéhoz és az esti hangulathoz. A meglévő kiállásokkal is számolunk.'],
       ['Színek és felületek', 'A megtartott padlóhoz, ajtókhoz és burkolatokhoz választunk hozzáillő színeket, anyagokat és textileket.'],
@@ -61,7 +61,7 @@ const followupCampaigns = [
     title:'Teljes panelfelújítás Budapesten',
     description:'Új fürdő, konyha és vezetékek egy budapesti panelben. Nézze meg, mekkora kerettel érdemes elindulni.',
     heroImage:'gozmozdony-utca/gallery/nappali', heroAlt:'A felújított Gőzmozdony utcai panellakás nappalija', caption:'Gőzmozdony utca · megvalósult panelfelújítás',
-    heroLink:'/lakasfelujitas-budapest/kalkulator/', heroCta:'Kiszámolom a saját panelomra',
+    heroLink:'/lakasfelujitas-budapest/kalkulator/', heroCta:'Kiszámolom a felújítás árát',
     method:'Három döntés a bontás előtt',
     points:[
       ['Vezetékek és kiállások','Felmérjük a villany- és vízhálózatot, valamint a konyhai gépek és a mosógép helyét.'],
@@ -89,7 +89,7 @@ const followupCampaigns = [
     evidenceTitle:'Milyen egy átgondolt étkező?',
     evidenceText:'A Balázs Béla utcai teljes felújításnál a konyha és az étkező kialakítását egyben kezeltük. Az étkezőasztal helye és a munkafelületek használata együtt dőlt el.',
     evidenceLink:'/projektek/balazs-bela-utca/', evidenceImage:'balazs-bela-utca/gallery/etkezo',
-    formTitle:'Mutassa meg, mi vár frissítésre', cta:'Elküldöm a lakás adatait',
+    formTitle:'Mutassa meg, mi vár frissítésre', cta:'Egyeztetek a kiadás előtt',
     formNote:'Írja meg a kerületet, és röviden azt, mi maradt a korábbi bérlő után. Ha van hirdetése, belinkelheti.'
   },
   {

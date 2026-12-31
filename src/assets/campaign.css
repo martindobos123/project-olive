@@ -191,3 +191,15 @@
 .campaign .lp-calc #ufquick .qsubmit{min-height:44px}
 @media(min-width:751px){.campaign .uf-bar span{flex:1}}
 @media(max-width:750px){.campaign .lp-change>div{order:0}.campaign .lp-change .ba{order:-1}}
+
+.campaign .lp-next{display:inline-block;margin-top:.85rem;font-size:.92rem;font-weight:550;line-height:1.45;text-decoration-thickness:1px;text-underline-offset:4px;color:var(--olive-deep)}
+.campaign .lp-offer{display:grid;align-items:center;gap:18px;padding:clamp(20px,3vw,42px);margin:26px 0 0;background:#e8ecdf;border-top:2px solid var(--olive-deep);scroll-margin-top:90px}
+.campaign .lp-offer h2 span{white-space:nowrap}.campaign .lp-offer p{margin:0 0 14px}
+.campaign .lp-offer h2{max-width:22ch;margin:0 0 12px}
+.campaign .lp-offer .btn{width:100%}
+.campaign .lp-confirmation{border-left:3px solid var(--olive-deep);padding-left:12px;font-weight:500;margin-top:1rem}
+.campaign .lp-offer [hidden],.campaign .lp-offer[hidden],.campaign .lp-next[hidden],.campaign .lp-confirmation[hidden]{display:none}
+.campaign h1{overflow-wrap:break-word;text-wrap:balance}
+@media(min-width:751px){.campaign .lp-offer{grid-template-columns:1.1fr 1fr;gap:8%}.campaign .lp-next{display:block;max-width:42ch}}
+@media(max-width:750px){.campaign h1{font-size:clamp(1.76rem,8.35vw,2.55rem)}.campaign .campaign-lead{line-height:1.47}.campaign .lp-next{font-size:.865rem}}
+@media(max-width:365px){.campaign .btn{padding-inline:10px;font-size:.91rem}}

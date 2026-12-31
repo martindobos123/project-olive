@@ -35,7 +35,7 @@ const highlights = {
       ['A vállalható ráfordítás', 'A várható eladási ár, a költségek és az Ön határideje alapján beszéljük át, melyik változat jöhet szóba.']
     ],
     evidence:project(panel, 'after/konyha', 'Mi került a Köki költségvetésébe?', 'Az 55 m²-es lakásnál külön látható, mennyit jelentett a kivitelezés, és mennyit tett hozzá a konyha, a bútor és a berendezés.'),
-    projectCosts:panel, cta:'Átbeszélem a lehetőségeket', questions:[status,areas,timing],
+    projectCosts:panel, cta:'Javaslatot kérek eladás előtt', questions:[status,areas,timing],
     formTitle:'Nézzük meg, mi éri meg ennél a lakásnál', formNote:'Ha van hirdetése, a linket is elküldheti. A helyszín és az állapot alapján beszéljük át a lehetőségeket.', listing:true
   },
   stage: {
@@ -101,7 +101,7 @@ const highlights = {
       ['A következő döntés', 'Különválasztjuk a beköltözéshez fontos munkákat és a későbbi lehetőségeket. Pontos műszaki állapotot helyszíni vizsgálattal lehet megállapítani.']
     ],
     evidence:project(panel, 'before/konyha', 'Ebből a konyhából indultunk', 'A Gőzmozdony utcai lakás képpárjain végigkövetheti, hogyan változott meg a konyha, a fürdőszoba és a nappali a felújítás során.'),
-    cta:'Elküldöm a kiszemelt lakást', questions:[['Mire készül?', 'cel', ['Saját otthon', 'Kiadás', 'Továbbértékesítés', 'Még mérlegelek']]],
+    cta:'Elküldöm a hirdetést', questions:[['Mire készül?', 'cel', ['Saját otthon', 'Kiadás', 'Továbbértékesítés', 'Még mérlegelek']]],
     formTitle:'Melyik lakást nézte ki?', formNote:'Küldje el a nyilvános hirdetés linkjét, és írja meg, mi a legfontosabb kérdése. Az átnézés részleteit előre egyeztetjük.', listing:true, requireListing:true
   },
   prices: {
@@ -134,7 +134,7 @@ const highlights = {
       ['A bútorok', 'A hálószobában dolgozóhelyet is kialakítottunk. A konyha és a bútorozás költségét külön is megmutatjuk.']
     ],
     evidence:project(panel,'after/nappali','Az 55 m²-es panel teljes története','A Gőzmozdony utcai képpárokon megnézheti a bontás előtti állapotot és a kész helyiségeket.'),
-    projectCosts:panel, heroLink:'#projekt-koltseg', heroCta:'Megnézem a költségeket', cta:'Beszéljük át a lakásomat', questions:[areas,scope],
+    projectCosts:panel, heroLink:'#projekt-koltseg', heroCta:'Megnézem a költségeket', cta:'Egyeztetést kérek a panelről', questions:[areas,scope],
     formTitle:'Milyen panelt szeretne felújítani?', formNote:'A kalkuláció mellett személyesen is átbeszélhetjük a tervezett munkákat.'
   },
   small: {
@@ -145,7 +145,7 @@ const highlights = {
       ['Tárolás', 'A holttereket és a mennyezetig használható felületeket is felmérjük, mielőtt egyedi bútort tervezünk.']
     ],
     evidence:project(panel,'gallery/haloszoba-uvegfal','Fény az üvegfal mögött','Az 55 m²-es Gőzmozdony utcai otthonból az üvegfal és a hálóba tervezett munkahely mutatja meg, hogyan férhet el több funkció egy lakásban.'),
-    cta:'Elrendezési egyeztetést kérek', questions:[['Mi hiányzik leginkább?', 'feladat', ['Külön hálórész', 'Dolgozósarok', 'Tárolóhely', 'Étkező']],areas],
+    cta:'Segítséget kérek a tervezéshez', questions:[['Mi hiányzik leginkább?', 'feladat', ['Külön hálórész', 'Dolgozósarok', 'Tárolóhely', 'Étkező']],areas],
     formTitle:'Mi férjen el még a lakásban?', formNote:'Kezdjük a legfontosabb helyigénnyel. A beszélgetéshez egy egyszerű alaprajz is elég.'
   }
 };
@@ -178,8 +178,8 @@ const landings = [
   ['F03','bontastol-a-kesz-otthonig','home','Az ajtó helyén ma a konyha áll','A Vámház körúton a bontás előtt már tudnunk kellett, hogyan fér el egymás mellett a konyha és a galériára vezető lépcső. Így tervezünk meg egy teljes otthont.',vam,'gallery/nappali-galeria','Vámház körút · a konyha fölé épített galéria'],
   ['F04','eladas-elotti-koltsegek','resale','Mennyit költsön a lakásra eladás előtt?','Az 55 m²-es Gőzmozdony utcai panellakás költségein mutatjuk meg, milyen tételeken érdemes végigmenni, mielőtt belevágna a teljes felújításba.',panel,'gallery/konyha-bejarat','Konyha a Gőzmozdony utcai panelben'],
   ['F05','ket-berlo-kozott','rental','Két bérlő között újulna meg a lakás?','A következő beköltözéshez igazítjuk a javításokat és a berendezést. Segítünk eldönteni, mit érdemes most rendbe tenni és mi várhat későbbre.',balazs,'gallery/etkezo','Balázs Béla utca · berendezett étkező'],
-  ['F06','egy-szoba-frissitese','refresh','Kezdjük azzal a szobával, ahol a legtöbbet van','Lehet, hogy a kanapé marad, és új fényekre, jobb tárolásra vagy más elrendezésre van szükség. Nézzük meg együtt, mi hiányzik.',balazs,'gallery/olvasosarok','Balázs Béla utca · olvasósarok'],
-  ['F07','kulcsatadas-utan','move','Megvan a kulcs. Mi hová kerül?','Kezdjük az alaprajzzal és azokkal a bútorokkal, amelyeket magával hoz. Megtervezzük az új helyüket, a világítást és az esetleges műszaki munkákat.',panel,'gallery/etkezo','Gőzmozdony utca · étkező'],
+  ['F06','egy-szoba-frissitese','refresh','Kezdjük azzal a szobával, ahol a legtöbbet van','Lehet, hogy a kanapé marad, és új fényekre, jobb tárolásra vagy más elrendezésre van szükség. Nézzük meg együtt, mi hiányzik.',balazs,'gallery/nappali-kanape','BB21 · a nappali és a kanapé'],
+  ['F07','kulcsatadas-utan','move','Megvan a kulcs. Mi hová kerül?','Kezdjük az alaprajzzal és azokkal a bútorokkal, amelyeket magával hoz. Megtervezzük az új helyüket, a világítást és az esetleges műszaki munkákat.',balazs,'gallery/eloszoba','BB21 · beépített tároló az előszobában'],
   ['F09','panel-koltsegek-55-m2','panel','Mibe került ez az 55 m²-es panel?','A Gőzmozdony utcai lakásnál külön is megnézheti a felújítás és a berendezés bruttó irányárát. Utána a saját lakására is számolhat.',panel,'gallery/nappali','Gőzmozdony utca · a kész nappali'],
   ['F10','hely-egy-dolgozosaroknak','small','Hová fér még egy dolgozósarok?','Egy kisebb lakásban a bútorok néhány centiméteren is múlhatnak. Megmutatjuk, hogyan kaphat helyet a munka, az alvás és a tárolás ugyanabban a térben.',panel,'gallery/haloszoba-iroasztal','Gőzmozdony utca · íróasztal a hálóban'],
   ['F11','vamhaz-galerias-otthon','period','Hogyan lett 58 m²-ből 79 m²?','A Vámház körúton a nagy belmagasság adott helyet a hálónak. Nézze meg a galériát, az alatta kialakított konyhát és az egyedi lépcsőt.',vam,'gallery/nappali-konyha','Vámház körút · konyha, lépcső és galéria']
