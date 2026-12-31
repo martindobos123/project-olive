@@ -18,7 +18,7 @@ function itemList() {
     <summary>${tr(hu, en)} <span>${items.length} ${tr('tétel', 'items')}</span></summary>
     <ul>${items.map(([name, translated, spec, url]) => `<li><strong>${esc(tr(name, translated))}</strong>${spec ? `<span>${esc(spec)}</span>` : ''}${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${tr('Adatlap', 'Product details')}<span class="visually-hidden"> · ${esc(tr(name, translated))}</span></a>` : ''}</li>`).join('')}</ul>
   </details>`).join('');
-  return `<p class="copy">${tr('A Kárpát utcai koncepció tételes kiírása. Ahol a tervből pontosan azonosítható a termék vagy a termékcsalád, a gyártói adatlapot is megnyithatja.', 'The itemised schedule from the Kárpát utca concept. Where the product or range can be identified in the plan, you can open the manufacturer’s details.')}</p><div class="id-items">${groups}</div>`;
+  return `<p class="copy">${tr('A Projekt K01 tételes kiírása. Ahol a tervből pontosan azonosítható a termék vagy a termékcsalád, a gyártói adatlapot is megnyithatja.', 'The itemised schedule from the Projekt K01 concept. Where the product or range can be identified in the plan, you can open the manufacturer’s details.')}</p><div class="id-items">${groups}</div>`;
 }
 
 export function InteriorWalkthrough() {
@@ -27,18 +27,18 @@ export function InteriorWalkthrough() {
       tr('Felmérés és igények', 'Survey and brief'),
       tr('A helyszínen lemérjük a tereket, fotóval és videóval rögzítjük a részleteket, és átbeszéljük, mit szeretne megtartani vagy átalakítani. A tervezéshez elég kiindulás a meglévő alaprajz és néhány inspirációs kép.', 'On site, we take measurements and record details with photos and video. We discuss what you want to keep or change. An existing floor plan and a few inspiration images are enough to get started.'),
       [plan('existing', 1297, 1025, 'Eredeti alaprajz', 'Existing floor plan')],
-      `<a class="link-arrow" href="${href('contact')}#elso-egyeztetes">${tr('Az első egyeztetés a Pecz Samu utcában', 'The first consultation on Pecz Samu utca')}</a>`,
+      `<a class="link-arrow" href="${href('contact')}#elso-egyeztetes">${tr('Az első egyeztetés a Projekt PS3-ban', 'The first consultation in Projekt PS3')}</a>`,
     ],
     [
       tr('Alaprajz és konyhaváltozatok', 'Layout and kitchen options'),
-      tr('Az alaprajzon kipróbáljuk a bútorok helyét és a közlekedést. A Kárpát utcában több elrendezést néztünk meg a konyhához, mielőtt véglegesítettük a berendezett alaprajzot.', 'We test furniture positions and routes through the apartment on the plan. On Kárpát utca, we explored several kitchen layouts before finalising the furnished floor plan.'),
+      tr('Az alaprajzon kipróbáljuk a bútorok helyét és a közlekedést. A Projekt K01-ben több elrendezést néztünk meg a konyhához, mielőtt véglegesítettük a berendezett alaprajzot.', 'We test furniture positions and routes through the apartment on the plan. In Projekt K01, we explored several kitchen layouts before finalising the furnished floor plan.'),
       [plan('layout', 1138, 1050, 'Módosított berendezési alaprajz', 'Revised furnishing layout'), plan('kitchen', 1138, 1050, 'Konyhai elrendezések', 'Kitchen layout options')],
     ],
     [
       tr('Anyagok, színek és látvány', 'Materials, colours and visualisations'),
       tr('A hangulattáblán együtt látja a kiválasztott felületeket, bútorokat és fényeket. Ha 3D-t is kér, a jóváhagyott irányt fotórealisztikus nézeteken és nappali panorámán mutatjuk meg.', 'The moodboard brings finishes, furniture and lighting together. With the optional 3D package, we show the agreed direction in photorealistic views and a living-room panorama.'),
       [plan('mood', 1400, 1001, 'Nappali koncepció és anyagválasztás', 'Living room concept and materials'), plan('bedroom', 1400, 981, 'Hálószoba koncepció és bútorok', 'Bedroom concept and furniture')],
-      `<a class="link-arrow" href="#pecz-360">${tr('Megnézem a Pecz Samu utcai 360°-os látványtervet', 'Explore the Pecz Samu utca 360° visualisation')}</a>`,
+      `<a class="link-arrow" href="#pecz-360">${tr('Megnézem a Projekt PS3 360°-os látványtervét', 'Explore the Projekt PS3 360° visualisation')}</a>`,
     ],
     [
       tr('Falak, villany és víz', 'Walls, electrical and plumbing'),
@@ -67,7 +67,7 @@ export function InteriorWalkthrough() {
   return `<section class="section id-walk" id="tervek" aria-labelledby="id-walk-title"><div class="wrap">
     <span id="folyamat" aria-hidden="true"></span>
     <h2 id="id-walk-title">${tr('Így készül el a lakberendezési terv', 'How an interior design plan comes together')}</h2>
-    <p class="copy">${tr('Nyisson meg egy lépést, és nézze meg, mit kap kézhez. A Kárpát utcai tervlapok és tétellista eredeti dokumentumokból készültek. Enteriőrkoncepció: TimeLessDesign.', 'Open a step to see what you receive. The Kárpát utca drawings and item list come from the original documents. Interior concept by TimeLessDesign.')}</p>
+    <p class="copy">${tr('Nyisson meg egy lépést, és nézze meg, mit kap kézhez. A Projekt K01 tervlapjait és tétellistáját az eredeti dokumentumokból állítottuk össze. Enteriőrkoncepció: TimeLessDesign.', 'Open a step to see what you receive. The Projekt K01 drawings and item list come from the original documents. Interior concept by TimeLessDesign.')}</p>
     <div class="id-walk__steps">${steps.map(([title, description, images, extra], index) => `<details name="design-walkthrough"${index ? '' : ' open'}>
       <summary><span class="id-walk__number">${index + 1}</span><span>${title}</span></summary>
       <div class="id-walk__body"><p class="copy">${description}</p>${images.length ? `<div class="id-walk__plans">${images.join('')}</div>` : ''}${extra || ''}</div>

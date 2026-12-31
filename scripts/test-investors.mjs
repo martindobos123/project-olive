@@ -51,7 +51,11 @@ test('routes, integer controls, SEO and separation of financial references',()=>
   assert.equal(sitemap.includes('<loc>https://urbanflipstudio.com/'+route+'/</loc>'),!landing);
   assert.doesNotMatch(html,/tervezett modell szerint|ez jelenleg nem hozamgarancia|feltételei még véglegesítés/);
  }
- for(const slug of Object.keys(investorResults)){
+ assert.equal(investorResults['vamhaz-korut'].projectReturn,30);
+ for(const original of Object.keys(investorResults)){
+  const slug=({'vamhaz-korut':'v15','gozmozdony-utca':'g14','balazs-bela-utca':'bb21'})[original];
+  assert.ok(slug);
+  assert.match(read('befektetoknek/projektek/'+original+'/index.html'),new RegExp('/befektetoknek/projektek/'+slug+'/'));
   for(const route of [`befektetoknek/projektek/${slug}`,`en/investors/projects/${slug}`]){assert.ok(existsSync(new URL('../'+route+'/index.html',import.meta.url)));assert.match(read(route+'/index.html'),/invest-case__facts/);}
   for(const route of [`projektek/${slug}`,`en/projects/${slug}`])assert.doesNotMatch(read(route+'/index.html'),/full-project return|projekthozam|befektetői projekthozam|investor project return/);
  }

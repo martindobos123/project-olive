@@ -1,1 +1,1 @@
-location.replace('/projektek/vamhaz-korut/' + location.search + location.hash);
+const next = document.querySelector('link[rel="canonical"]'); if (next && new URL(next.href).pathname !== location.pathname) location.replace(new URL(next.href).pathname + location.search + location.hash);

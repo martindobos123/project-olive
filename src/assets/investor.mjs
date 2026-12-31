@@ -78,8 +78,8 @@ if (typeof document !== 'undefined') {
     const formId = form.hasAttribute?.('data-preparation-form') ? 'preparation' : 'investor';
     window.ufsMeasurement?.track('form_submit_attempt', { form_id: formId });
     const labels = en
-      ? {name:'Name',email:'Email',phone:'Phone',budget:'Planned capital',location:'Property location',condition:'Condition',listing:'Listing',message:'Message'}
-      : {name:'Név',email:'E-mail',phone:'Telefonszám',budget:'Tervezett tőke',location:'Ingatlan helye',condition:'Állapot',listing:'Hirdetés',message:'Üzenet'};
+      ? {name:'Name',email:'Email',phone:'Phone',budget:'Planned capital',location:'Property location',area:'Floor area (m²)',purpose:'Purpose',condition:'Condition',listing:'Listing',message:'Message'}
+      : {name:'Név',email:'E-mail',phone:'Telefonszám',budget:'Tervezett tőke',location:'Ingatlan helye',area:'Alapterület (m²)',purpose:'Cél',condition:'Állapot',listing:'Hirdetés',message:'Üzenet'};
     const body = Object.entries(labels).flatMap(([key,label]) => {
       const value = String(data.get(key) || '').trim();
       return value ? [label + ': ' + value] : [];

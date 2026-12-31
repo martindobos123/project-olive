@@ -1,4 +1,4 @@
-import {projectMatch} from './project-match.js?v=aa56ed72';
+import {projectMatch} from './project-match.js?v=37eec220';
 import {estimateRenovation,largeRefreshThreshold,renovationOptions} from './renovation-prices.js?v=123f482d';
 import {priceBreakdown,packageNames,visualisationRate} from './interior.js?v=6cf3e9b1';
 (()=>{
@@ -6,9 +6,9 @@ const root=document.querySelector('#ufquick');
 if(!root)return;
 const demo=root.hasAttribute('data-demo');
 const types=[
- ['Lakásfrissítés','Festés, padló és kisebb javítások','balazs-bela-utca/gallery/nappali-kanape'],
- ['Részleges felújítás','Új konyha, fürdőszoba vagy mindkettő','balazs-bela-utca/after/konyha'],
- ['Teljes felújítás','Bontás, új gépészet és burkolatok','vamhaz-korut/gallery/nappali-konyha']
+ ['Lakásfrissítés','Festés, padló és kisebb javítások','bb21/gallery/nappali-kanape'],
+ ['Részleges felújítás','Új konyha, fürdőszoba vagy mindkettő','bb21/after/konyha'],
+ ['Teljes felújítás','Bontás, új gépészet és burkolatok','v15/gallery/nappali-konyha']
 ];
 const homes=['Panel','Csúsztatott zsalus','Téglalakás','Nagypolgári lakás','Új építésű lakás','Egyéb / nem tudom'];
 const goals=['Saját otthon','Hosszú távú kiadás','Rövid távú kiadás','Eladás előtti értéknövelés','Vásárlás előtt tájékozódom'];

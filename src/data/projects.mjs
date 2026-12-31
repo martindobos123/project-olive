@@ -2,7 +2,7 @@
 //
 // Szabály: ismeretlen adatot NEM találunk ki. Ami nincs ellenőrizve, az `null` / TODO,
 // és a sablon nem jeleníti meg (lásd ProjectFacts). Az album-dátumokat szándékosan nem
-// használjuk projektidőként. A kivitelezési időt (3 hónap) és a Vámház nappali-képpárt a
+// használjuk projektidőként. A kivitelezési időt (3 hónap) és a Projekt V15 nappali-képpárt a
 // tulajdonos erősítette meg (2026-10-05).
 //
 // beforeAfter párosítás (képmanifest):
@@ -16,17 +16,17 @@ const BUILD_TIME = { label: { hu: 'Kivitelezési idő', en: 'Build time' }, valu
 export const projects = [
   {
     slug: 'vamhaz-korut',
-    title: { hu: 'Vámház körút', en: 'Vámház körút' },
-    subtitle: 'Project Olive',
-    location: { hu: 'Vámház körút, Kálvin tér környéke, Budapest', en: 'Vámház körút, near Kálvin tér, Budapest' },
-    shortLocation: { hu: 'Budapest, Kálvin tér környéke', en: 'Budapest, near Kálvin tér' },
+    title: { hu: 'Projekt V15', en: 'Projekt V15' },
+    subtitle: null,
+    location: BUDAPEST,
+    shortLocation: BUDAPEST,
     summary: {
       hu: 'Ezt a belvárosi lakást teljesen felújítottuk. A 4,6 méteres belmagasságot egy új galériával használtuk ki, a lakás így 79 m²-es lett. A nagy ablakokhoz és az épület karakteréhez világos színeket, természetes anyagokat választottunk.',
       en: 'We fully renovated this downtown apartment. A new gallery level made use of the 4.6-metre ceiling height, bringing the floor area to 79 m². We chose light colours and natural materials to suit the large windows and the building\'s character.',
     },
     cardText: {
-      hu: '79 m²-es belvárosi lakás egy Ybl Miklós tervezte műemléki épületben — belső második szinttel és fényaknával.',
-      en: 'A 79 m² downtown apartment in a listed building designed by Miklós Ybl — with an internal second level and a light well.',
+      hu: '79 m²-es belvárosi lakás egy műemléki épületben — belső második szinttel és fényaknával.',
+      en: 'A 79 m² downtown apartment in a listed building — with an internal second level and a light well.',
     },
     tags: [
       { hu: 'Teljes körű felújítás', en: 'Full renovation' },
@@ -36,24 +36,24 @@ export const projects = [
     serviceSlugs: ['felujitas', 'tervezes', 'lakberendezes'],
     hero: 'vamhaz-korut/gallery/nappali-galeria',
     heroAlt: {
-      hu: 'A Vámház körúti lakás világos nappalija a galériaszinttel, gömblámpákkal és a magas ablakokkal',
-      en: 'The bright living room of the Vámház körút apartment with the gallery level, globe pendants and tall windows',
+      hu: 'A Projekt V15 világos nappalija a galériaszinttel, gömblámpákkal és a magas ablakokkal',
+      en: 'The bright living room of the Projekt V15 apartment with the gallery level, globe pendants and tall windows',
     },
     facts: [
-      { label: { hu: 'Helyszín', en: 'Location' }, value: { hu: 'Vámház körút, Budapest', en: 'Vámház körút, Budapest' } },
+      { label: { hu: 'Helyszín', en: 'Location' }, value: { hu: 'Budapest', en: 'Budapest' } },
       // 58 m²-es lakásból egyedi acélszerkezetű második szinttel 79 m² lett (tulajdonos, 2026-10-06)
       { label: { hu: 'Alapterület', en: 'Floor area' }, value: { hu: '79 m² (eredetileg 58 m²)', en: '79 m² (originally 58 m²)' } },
       { label: { hu: 'Hálószobák', en: 'Bedrooms' }, value: '2' },
       { label: { hu: 'Fürdőszobák', en: 'Bathrooms' }, value: '2' },
       { label: { hu: 'Belmagasság', en: 'Ceiling height' }, value: { hu: '4,6 m', en: '4.6 m' } },
-      { label: { hu: 'Épület', en: 'Building' }, value: { hu: 'Ybl Miklós tervezte saroképület', en: 'Corner building designed by Miklós Ybl' } },
+      { label: { hu: 'Épület', en: 'Building' }, value: { hu: 'Belvárosi saroképület', en: 'Corner building' } },
       { label: { hu: 'Munka', en: 'Scope' }, value: { hu: 'Teljes enteriőrtervezés és felújítás', en: 'Complete interior design and renovation' } },
       { label: { hu: 'Kivitelezési idő', en: 'Build time' }, value: { hu: '3+1 hónap', en: '3+1 months' } },
     ],
     starting: [
       {
-        hu: 'A lakás egy Ybl Miklós tervezte saroképületben található, a Kálvin tér közelében. Az adottságok különlegesek voltak: 4,6 méteres belmagasság, nagy, osztott ablakok és egy felülvilágítós fényakna.',
-        en: 'The apartment is in a corner building designed by Miklós Ybl, close to Kálvin tér. Its features were exceptional: 4.6-metre-high ceilings, large divided windows and a skylit light well.',
+        hu: 'A lakás egy belvárosi saroképületben található. Az adottságok különlegesek voltak: 4,6 méteres belmagasság, nagy, osztott ablakok és egy felülvilágítós fényakna.',
+        en: 'The apartment is in a corner building. Its features were exceptional: 4.6-metre-high ceilings, large divided windows and a skylit light well.',
       },
       {
         hu: 'A felújítás előtt a lakás elhanyagolt állapotban volt: elavult gépészet és villamos hálózat, régi konyha és fürdőszoba, valamint egy rögtönzött, létrával megközelíthető galéria.',
@@ -160,9 +160,6 @@ export const projects = [
       { image: 'vamhaz-korut/gallery/furdo-zuhany', alt: { hu: 'Zuhany zöld halpikkely-csempével és márvány hatású mosdó', en: 'Shower with green fish-scale tiles and a marble-effect washbasin' } },
       { image: 'vamhaz-korut/gallery/eloszoba', alt: { hu: 'Előszoba beépített gardróbbal és padkával', en: 'Hallway with a built-in wardrobe and bench' } },
       { image: 'vamhaz-korut/gallery/fenyakna', alt: { hu: 'A fényakna alja konzolasztallal és festménnyel', en: 'The base of the light well with a console table and a painting' } },
-      { image: 'vamhaz-korut/gallery/kilatas', alt: { hu: 'Kilátás az ablakból a Kálvin tér felé', en: 'View from the window towards Kálvin tér' } },
-      { image: 'vamhaz-korut/gallery/uvegfolyoso', alt: { hu: 'Az épület színes üvegablakos függőfolyosója', en: 'The building’s open corridor with stained-glass windows' } },
-      { image: 'vamhaz-korut/gallery/epulet', alt: { hu: 'Az Ybl Miklós tervezte épület homlokzata a Vámház körúton', en: 'The façade of the Miklós Ybl-designed building on Vámház körút' } },
     ],
     floorplans: [
       { image: 'vamhaz-korut/floorplans/fo-szint', alt: { hu: 'A lakás fő szintjének alaprajza: nappali, étkező, konyha, hálószoba, fürdő, bevilágító', en: 'Floor plan of the main level: living room, dining area, kitchen, bedroom, bathroom, light well' }, caption: { hu: 'Fő szint', en: 'Main level' } },
@@ -184,27 +181,27 @@ export const projects = [
       en: 'The project is featured in the December 2026 issue of Lakáskultúra magazine.',
     },
     story: {
-      hu: 'A Project Olive nevet az olajfa ihlette. A lakásban sok fát, zöldet és természetes színt használtunk. Olyan otthont szerettünk volna, amelyben mi is szívesen élnénk.',
-      en: 'The olive tree inspired the name Project Olive. We used wood, green accents and natural colours throughout. We wanted to create a home we would enjoy living in ourselves.',
+      hu: 'A lakásban sok fát, zöldet és természetes színt használtunk. Olyan otthont szerettünk volna, amelyben mi is szívesen élnénk.',
+      en: 'We used wood, green accents and natural colours throughout. We wanted to create a home we would enjoy living in ourselves.',
     },
   },
   {
     slug: 'gozmozdony-utca',
-    title: { hu: 'Gőzmozdony utca', en: 'Gőzmozdony utca' },
+    title: { hu: 'Projekt G14', en: 'Projekt G14' },
     subtitle: null,
-    location: { hu: 'Gőzmozdony utca, Budapest', en: 'Gőzmozdony utca, Budapest' },
+    location: BUDAPEST,
     shortLocation: BUDAPEST,
-    summary: { hu: 'Teljesen felújítottuk és berendeztük ezt a Gőzmozdony utcai lakást.', en: 'A complete apartment renovation and interior fit-out on Gőzmozdony utca.' },
-    cardText: { hu: 'Teljesen felújítottuk és berendeztük ezt a Gőzmozdony utcai lakást.', en: 'A complete apartment renovation and interior fit-out on Gőzmozdony utca.' },
+    summary: { hu: 'Teljesen felújítottuk és berendeztük ezt a Projekt G14 lakást.', en: 'A complete apartment renovation and interior fit-out in Projekt G14.' },
+    cardText: { hu: 'Teljesen felújítottuk és berendeztük ezt a Projekt G14 lakást.', en: 'A complete apartment renovation and interior fit-out in Projekt G14.' },
     tags: [{ hu: 'Teljes körű felújítás', en: 'Full renovation' }, { hu: 'Enteriőr', en: 'Interiors' }],
     serviceSlugs: ['felujitas', 'lakberendezes'],
     hero: 'gozmozdony-utca/gallery/nappali',
     heroAlt: {
-      hu: 'A Gőzmozdony utcai lakás nappalija világos kanapéval, puffal és a üvegfallal és függönnyel leválasztott hálórésszel',
-      en: 'The living room of the Gőzmozdony utca apartment with a light sofa, a pouf and the sleeping area screened by glass and curtains',
+      hu: 'A Projekt G14 nappalija világos kanapéval, puffal, üvegfallal és függönnyel leválasztott hálórésszel',
+      en: 'The living room of the Projekt G14 apartment with a light sofa, a pouf and the sleeping area screened by glass and curtains',
     },
     facts: [
-      { label: { hu: 'Helyszín', en: 'Location' }, value: { hu: 'Gőzmozdony utca, Budapest', en: 'Gőzmozdony utca, Budapest' } },
+      { label: { hu: 'Helyszín', en: 'Location' }, value: { hu: 'Budapest', en: 'Budapest' } },
       { label: { hu: 'Munka', en: 'Scope' }, value: { hu: 'Komplett felújítás és enteriőrkialakítás', en: 'Complete renovation and interior fit-out' } },
       { label: { hu: 'Alapterület', en: 'Floor area' }, value: { hu: '55 m² + 2 m² erkély', en: '55 m² + 2 m² balcony' } }, // tulajdonos, 2026-10-06
       BUILD_TIME,
@@ -285,21 +282,21 @@ export const projects = [
   },
   {
     slug: 'balazs-bela-utca',
-    title: { hu: 'Balázs Béla utca', en: 'Balázs Béla utca' },
+    title: { hu: 'Projekt BB21', en: 'Projekt BB21' },
     subtitle: null,
-    location: { hu: 'Balázs Béla utca, Budapest', en: 'Balázs Béla utca, Budapest' },
+    location: BUDAPEST,
     shortLocation: BUDAPEST,
-    summary: { hu: 'Részleges felújítás és lakberendezés a Balázs Béla utcában. Az alaprajz maradt, a konyha és a fürdőszoba teljesen megújult.', en: 'A partial renovation and interior design project on Balázs Béla utca. We kept the layout and replaced the kitchen and bathroom.' },
-    cardText: { hu: 'Részleges felújítás és lakberendezés a Balázs Béla utcában. Az alaprajz maradt, a konyha és a fürdőszoba teljesen megújult.', en: 'A partial renovation and interior design project on Balázs Béla utca. We kept the layout and replaced the kitchen and bathroom.' },
+    summary: { hu: 'Részleges felújítás és lakberendezés a Projekt BB21-ben. Az alaprajz maradt, a konyha és a fürdőszoba teljesen megújult.', en: 'A partial renovation and interior design project in Projekt BB21. We kept the layout and replaced the kitchen and bathroom.' },
+    cardText: { hu: 'Részleges felújítás és lakberendezés a Projekt BB21-ben. Az alaprajz maradt, a konyha és a fürdőszoba teljesen megújult.', en: 'A partial renovation and interior design project in Projekt BB21. We kept the layout and replaced the kitchen and bathroom.' },
     tags: [{ hu: 'Részleges felújítás', en: 'Partial renovation' }, { hu: 'Lakberendezés', en: 'Interior design' }],
     serviceSlugs: ['reszleges-felujitas', 'tervezes', 'lakberendezes'],
     hero: 'balazs-bela-utca/gallery/nappali',
     heroAlt: {
-      hu: 'A Balázs Béla utcai lakás nappalija bouclé kanapéval, mintás szőnyeggel és falpanelekkel',
-      en: 'The living room of the Balázs Béla utca apartment with a bouclé sofa, patterned rug and wall panelling',
+      hu: 'A Projekt BB21 nappalija bouclé kanapéval, mintás szőnyeggel és falpanelekkel',
+      en: 'The living room of the Projekt BB21 apartment with a bouclé sofa, patterned rug and wall panelling',
     },
     facts: [
-      { label: { hu: 'Helyszín', en: 'Location' }, value: { hu: 'Balázs Béla utca, Budapest', en: 'Balázs Béla utca, Budapest' } },
+      { label: { hu: 'Helyszín', en: 'Location' }, value: { hu: 'Budapest', en: 'Budapest' } },
       { label: { hu: 'Munka', en: 'Scope' }, value: { hu: 'Részleges felújítás és lakberendezés', en: 'Partial renovation and interior design' } },
       { label: { hu: 'Alapterület', en: 'Floor area' }, value: { hu: '60 m² + 15 m² loggia', en: '60 m² + 15 m² loggia' } }, // tulajdonos, 2026-10-06
       BUILD_TIME,

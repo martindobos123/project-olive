@@ -39,7 +39,7 @@ export const services = [
     short: { hu: 'Tervezés', en: 'Design' },
     teaser: { hu: 'Előre megtervezzük az alaprajzot, a világítást és az anyagokat.', en: 'Layout, functions, light and materials — before construction starts.' },
     image: 'vamhaz-korut/floorplans/fo-szint',
-    // a /szolgaltatasok oldalon a kép helyett lapozható tervsorozat (PlanCarousel) — a Vámház körúti projekt tervei
+    // a /szolgaltatasok oldalon a kép helyett lapozható tervsorozat (PlanCarousel) — a Projekt V15 tervei
     plans: 'vamhaz-korut',
     text: {
       hu: 'Felmérjük a lakást, átgondoljuk az elrendezést, és a választott feladathoz elkészítjük a lakberendezési és kiállási terveket. Így a konyha, a világítás, a konnektorok és a vízkiállások helye már a kivitelezés előtt összehangolható.',
@@ -80,13 +80,13 @@ export const services = [
   {
     slug: 'home-staging',
     pageKey: 'valueEnhancement',
-    title: { hu: 'Értéknövelés és eladásra felkészítés', en: 'Sale preparation and home staging' },
-    short: { hu: 'Értéknövelés', en: 'Sale preparation' },
-    teaser: { hu: 'Saját költségen szépítjük meg és készítjük fel lakását az eladásra. Ön az eladás után fizet jutalékot.', en: 'We cover the cost of preparing your apartment for sale. You pay commission afterwards from the sale proceeds.' },
+    title: {hu:'Home Staging',en:'Home Staging'},
+    short: {hu:'Home Staging',en:'Home Staging'},
+    teaser: {hu:'Eladás vagy kiadás előtt felfrissítjük, berendezzük és fotózásra készítjük fel a lakást, előre egyeztetett, fix négyzetméteráron.',en:'We refresh, style and prepare your apartment for sale or rent at an agreed fixed rate per square metre.'},
     image: 'gozmozdony-utca/gallery/nappali',
     text: {
-      hu: 'Saját költségen rendbe tesszük, felfrissítjük és berendezzük a lakást, hogy vonzóbb legyen a vevőknek. Az előre egyeztetett felkészítést mi finanszírozzuk, Ön az eladás után, a vételárból fizet jutalékot.',
-      en: 'We fund the agreed tidying, refresh and furnishing to make your apartment more appealing to buyers. You pay commission after the sale from the proceeds.',
+      hu:'A bejáráson megnézzük, mit érdemes megtartani, felújítani vagy átrendezni. Az egyeztetett munkára fix négyzetméterárat adunk. Így már a kezdés előtt tudja, mennyibe kerül a lakás felkészítése.',
+      en:'We agree what to keep, repair or rearrange during a visit. We quote a fixed rate per square metre for the agreed work so you know the cost before we start.',
     },
     listTitle: { hu: 'Lehetséges elemek', en: 'Possible elements' },
     list: {
@@ -94,10 +94,10 @@ export const services = [
       en: ['decluttering and tidying', 'cleaning', 'fresh paint', 'minor repairs', 'furnishing and rearranging', 'textiles, colour and accessories', 'photography and listing materials'],
     },
     note: {
-      hu: 'A teljes felújítás és a nagyobb korszerűsítés külön, tulajdonos által finanszírozott megrendelés. A felkészítéshez hozott bútorokat a vevő megvásárolhatja, vagy visszavesszük őket.',
-      en: 'Full renovation and substantial upgrades are separate, owner-funded projects. Buyers can purchase the supplied furnishings or we take them back.',
+      hu:'Az ajánlatban pontosan felsoroljuk a munkákat, anyagokat, bútorokat és az esetleges külön tételeket.',
+      en:'Your quote lists the work, materials, furnishings and any extras separately.',
     },
-    cta: { hu: 'Megnézem az Értéknövelés ajánlatot', en: 'Explore sale preparation' },
+    cta: {hu:'Így készítjük fel a lakását',en:'Explore home staging'},
   },
   {
     slug: 'reszleges-felujitas',

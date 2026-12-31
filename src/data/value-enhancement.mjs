@@ -7,12 +7,25 @@ export const preparationTasks = [
   { icon:'camera', title:{hu:'Fotózás és hirdetés',en:'Photography and listing'}, text:{hu:'Fotózásra kész állapotba hozzuk a lakást, megszervezzük a fotózást, és segítünk a hirdetési anyag összeállításában.',en:'We get the apartment photo-ready, arrange photography and help prepare the listing materials.'} },
 ];
 export const preparationFaq = [
-  {q:{hu:'Tényleg az Urban Flip Studio állja a felkészítés költségeit?',en:'Does Urban Flip Studio really cover the preparation costs?'},a:{hu:'Igen. Az előre egyeztetett eladásra felkészítés költségeit mi álljuk. A csomagban vállalt munkákat a jutalék fedezi, ezekre külön előleget nem kérünk. A konkrét munkákról és berendezésről a lakás felmérése után állapodunk meg.',en:'Yes. We cover the agreed sale-preparation work upfront. The commission covers the work included in your package; we do not request a separate deposit for it. We agree the exact work and furnishings after assessing the apartment.'}},
-  {q:{hu:'Mennyi a jutalék, és mikor kell fizetni?',en:'What is the commission and when do I pay?'},a:{hu:'A jutalék a lakás eladási árának 3%-a, de legalább 1,5 millió Ft. Az eladás után, a vételárból fizetendő. A munkák körét és az elszámolás menetét az együttműködés előtt írásban rögzítjük.',en:'The commission is 3% of the apartment sale price, with a minimum of HUF 1.5 million. It is payable after the sale, from the proceeds. We agree the scope and settlement arrangements in writing before starting.'}},
-  {q:{hu:'Meg kell vennem a bútorokat?',en:'Do I have to buy the furniture?'},a:{hu:'Nem kötelező megvásárolni az általunk hozott berendezést. Ha a vevő szeretné, a kiválasztott bútorokat külön megállapodással megveheti. Ha nincs rájuk szükség, visszavesszük őket. A bútorok megvásárlása nem része automatikusan a 3%-os jutaléknak.',en:'You do not have to buy the furnishings we bring. The buyer can purchase selected items by separate agreement. If they are not needed, we take them back. Buying the furniture is not automatically included in the 3% commission.'}},
-  {q:{hu:'Milyen állapotú lakással kereshetem Önöket?',en:'What condition can the apartment be in?'},a:{hu:'Elhanyagolt, üres, régebbi berendezésű, felújítandó vagy félkész lakással is kereshet minket. A felmérésen eldöntjük, mit lehet célzott felfrissítéssel elérni. Ha komolyabb műszaki munka vagy teljes felújítás szükséges, arra külön, tulajdonos által finanszírozott ajánlatot adunk.',en:'We can assess neglected, vacant, dated, unfinished apartments or those needing renovation. We work out what targeted improvements can achieve. Substantial building work or a full renovation is quoted separately and funded by the owner.'}},
-  {q:{hu:'Már hirdetem a lakást. Így is segítenek?',en:'Can you help if the apartment is already listed?'},a:{hu:'Igen. Küldje el a jelenlegi hirdetés linkjét, és átbeszéljük, hogyan lehetne javítani a lakás megjelenésén és a hirdetési anyagon. Az értékesítésben is tudunk segíteni; ennek feladatait előre egyeztetjük.',en:'Yes. Send us the current listing and we will discuss how to improve the apartment presentation and marketing materials. We can also help with selling; we agree those tasks in advance.'}},
-  {q:{hu:'Mennyivel lesz magasabb az ár, és mikor kel el?',en:'How much more will it sell for, and how quickly?'},a:{hu:'A jobb bemutatás célja, hogy több érdeklődőt és jobb ajánlatokat hozzon. A várható árat és a felkészítés idejét az adott lakás és a piaci helyzet alapján beszéljük át. Fix áremelkedést vagy eladási határidőt nem ígérünk.',en:'Better presentation aims to attract more interest and better offers. We discuss price expectations and preparation time based on the apartment and the market. We do not promise a fixed price increase or sale deadline.'}},
-  {q:{hu:'Mi történik, ha mégsem adom el a lakást?',en:'What happens if I decide not to sell?'},a:{hu:'A visszalépés, az elhúzódó értékesítés és a behozott berendezés visszaadásának feltételeit még a munka megkezdése előtt megbeszéljük, és a szerződésben rögzítjük.',en:'Before work starts, we agree and document what happens if you withdraw, the sale takes longer or the furnishings need to be returned.'}},
-];
-
+ ['Hogyan számolják ki a díjat?', 'How is the fee calculated?',
+ 'A felmérés után az egyeztetett munkákra fix négyzetméterárat adunk. Az ajánlatban szereplő alapterületet ezzel szorozzuk meg. A teljes bruttó összeget még a kezdés előtt megkapja.',
+ 'After the visit we quote a fixed rate per square metre for the agreed work. We multiply it by the floor area in the proposal and give you the gross total before starting.'],
+ ['Ki fizeti a felkészítést?', 'Who pays for the work?',
+ 'A tulajdonos rendeli meg és fizeti a munkát az elfogadott ajánlat szerint. A díj független attól, hogy mikor és milyen áron talál vevőt vagy bérlőt.',
+ 'The owner commissions and pays for the agreed work. The fee is independent of the eventual price and date of sale or letting.'],
+ ['Lakott otthont is vállalnak?', 'Can you stage an occupied home?',
+ 'Igen. Először a meglévő bútorokat rendezzük át. Közösen választjuk ki, mit érdemes a fotózás és a megtekintések idejére elpakolni.',
+ 'Yes. We start with the existing furniture and agree what to store for photography and viewings.'],
+ ['Mi történik egy üres lakással?', 'What about an empty apartment?',
+ 'A berendezéssel megmutatjuk, hol fér el egy étkezőasztal, egy kanapé vagy egy teljes méretű ágy. Az ajánlatban rögzítjük, mely bútorok maradnak a lakásban.',
+ 'Furniture shows where a dining table, sofa or full-size bed will fit. The quote specifies which items will remain in the property.'],
+ ['Milyen felújítás fér bele?', 'How much renovation is included?',
+ 'A festéstől a kisebb javításokon át a lámpák cseréjéig mindent tételesen egyeztetünk. Ha a konyha vagy a fürdő teljes cserére szorul, arra külön költségtervet adunk.',
+ 'We list all agreed work, from painting and repairs to replacing lights. If the kitchen or bathroom needs a complete refit, we price that separately.'],
+ ['Mikor lehet fotózni?', 'When can we take photos?',
+ 'A bejárás után a munkákhoz és a bútorok szállításához igazítjuk a fotózás időpontját. A kész lakást a hirdetéshez berendezzük és igény szerint lefotózzuk.',
+ 'After the visit, we plan photography around the work and furniture deliveries. We style the finished apartment and can photograph it for the listing.'],
+ ['Mit küldjek az első egyeztetéshez?', 'What should I send first?',
+ 'A kerület, az alapterület és néhány friss fotó elég a beszélgetéshez. Ha már van hirdetése, annak a linkjét is elküldheti.',
+ 'The district, floor area and a few recent photos are enough to get started. You can also send the listing link.']
+].map(([hu,en,a,b])=>({q:{hu,en},a:{hu:a,en:b}}));

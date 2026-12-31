@@ -26,7 +26,7 @@ function investorResponsibilities() {
   const photo = projects.find(p=>p.slug==='balazs-bela-utca');
   return `<section class="section invest-responsibilities" aria-labelledby="model-title"><div class="wrap">
   <div class="invest-responsibilities__intro"><div><span class="eyebrow">${tx('A napi teendőket mi intézzük', 'Your time stays your own')}</span><h2 id="model-title">${tx('A teljes folyamatot ránk bízhatja.', 'You can leave the full process to us.')}</h2><p class="lead mt-md">${tx('Önnek nem kell hirdetéseket böngésznie, szakembereket hívogatnia vagy a helyszínre járnia.', 'You do not need to browse listings, call contractors or visit the site.')}</p><p class="copy mt-md">${tx('A projekt részeként a tervezést, a teljes generálfelújítást, a lakberendezést és az értékesítést is összefogjuk.', 'Within the project, we coordinate the design, full renovation, interior furnishing and sale.')}</p></div>
-  <figure class="invest-responsibilities__photo">${Picture(photo.hero,{alt:photo.heroAlt,sizes:'(min-width: 900px) 40vw, 100vw'})}<figcaption>${tx('Balázs Béla utca · megvalósult saját projekt', 'Balázs Béla utca · our completed project')}</figcaption></figure></div>
+  <figure class="invest-responsibilities__photo">${Picture(photo.hero,{alt:photo.heroAlt,sizes:'(min-width: 900px) 40vw, 100vw'})}<figcaption>${tx('Projekt BB21 · megvalósult saját projekt', 'Projekt BB21 · our completed project')}</figcaption></figure></div>
   <ol class="invest-benefit-grid">${investorSteps.map((step,i)=>`<li>${investorIcon(['search','plan','tools','home','profit'][i])}<h3>${esc(t(step.title))}</h3><p>${esc(t(step.text))}</p></li>`).join('')}</ol>
   <p class="invest-small mt-lg">${tx('Ön biztosítja a megbeszélt tőkét, és aláírja a szükséges szerződéseket. A többit mi szervezzük.', 'You sign the necessary agreements and provide the agreed funding. Daily coordination does not require your time.')}</p>
   </div></section>`;
@@ -36,9 +36,9 @@ function heroReference() {
   const project = projects.find(p => p.slug === 'vamhaz-korut');
   const result = investorResults[project.slug];
   const overlay = `<div class="invest-reference-overlay"><strong>≈ ${number(result.projectReturn)}%</strong><span>${tx('teljes projekthozam','full-project return')}</span><b>${result.months} ${tx('hónap','months')}</b></div>`;
-  return `<aside class="invest-hero__reference" aria-label="${tx('Vámház körút — saját projektünk előtte és utána','Vámház körút — our project before and after')}">
+  return `<aside class="invest-hero__reference" aria-label="${tx('Projekt V15 — saját projektünk előtte és utána','Projekt V15 — our project before and after')}">
   <div class="invest-hero__comparison">${BeforeAfterSlider(project.beforeAfter[0],{eager:true,sizes:'(min-width: 1280px) 1168px, 100vw',overlay})}</div>
-  <a class="link-arrow" href="${href('investorProject:'+project.slug)}">${tx('Vámház körút · Megnézem a projektet','Vámház körút · View the project')}</a>
+  <a class="link-arrow" href="${href('investorProject:'+project.slug)}">${tx('Projekt V15 · Megnézem a projektet','Projekt V15 · View the project')}</a>
   <p class="invest-small mt-sm">${tx('Saját adataink, adózás előtt. Ez a teljes projekt hozama. Az 50–50-es megosztásban ennek fele jutna a befektetőnek.', 'Owner-reported, before tax. Full-project result; the investor share in the 50–50 model is half of this.')}</p>
   </aside>`;
 }

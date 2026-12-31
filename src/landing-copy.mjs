@@ -26,7 +26,7 @@ export const headlines = {
   },
   "G07": {
     "a": "Lakberendezés egyedi bútorral",
-    "b": "A Pecz Samu utca belülről"
+    "b": "Projekt PS3 belülről"
   },
   "G08": {
     "a": "Tervezés beköltözés előtt",
@@ -38,7 +38,7 @@ export const headlines = {
   },
   "G10": {
     "a": "Polgári lakás felújítása",
-    "b": "Galéria a Vámház körúton"
+    "b": "Galéria a Projekt V15-ben"
   },
   "G11": {
     "a": "Megvenné ezt a lakást, de mennyibe kerülne a felújítás?",
@@ -194,8 +194,8 @@ export const intro = {
     "A kedvenc kanapéja maradhat. Megtervezzük köré a világítást, a tárolást és a textileket. A többi helyiséggel később is foglalkozhatunk."
   ],
   "G07": [
-    "Az egész otthont együtt tervezzük meg, a fürdő világításától a gardrób belső kiosztásáig. Nézze meg, hogyan dolgoztunk a 126 m²-es Pecz Samu utcai lakáson.",
-    "Két fürdő, új fények és egyedi tárolók a meglévő alaprajzon. Nézze meg a Pecz Samu utcai gardrób terveit és egy hasonló otthon irányárát."
+    "Az egész otthont együtt tervezzük meg, a fürdő világításától a gardrób belső kiosztásáig. Nézze meg, hogyan dolgoztunk a Projekt PS3 126 m²-es otthonán.",
+    "Két fürdő, új fények és egyedi tárolók a meglévő alaprajzon. Nézze meg a Projekt PS3 gardróbterveit és egy hasonló otthon irányárát."
   ],
   "G08": [
     "Új lakást vett? A meglévő bútorait berajzoljuk az alaprajzra. Még a festés előtt kiderül, ha a kanapé épp egy konnektort takarna el.",
@@ -207,7 +207,7 @@ export const intro = {
   ],
   "G10": [
     "A nagy belmagasság nálunk egy külön hálónak adott helyet. A bejáráson megnézzük, mit érdemes megőrizni, és milyen átalakítást enged az Ön lakása.",
-    "A Vámház körúton 58 m²-ből 79 m² használható tér lett. A konyha fölé hálót terveztünk. Húzza el a csúszkát, és nézze meg ugyanazt a teret bontáskor és készen."
+    "A Projekt V15-ben 58 m²-ből 79 m² használható tér lett. A konyha fölé hálót terveztünk. Húzza el a csúszkát, és nézze meg ugyanazt a teret bontáskor és készen."
   ],
   "G11": [
     "Küldje el a hirdetést még a vételi ajánlat előtt. Átnézzük, mi maradhat, mely munkákra érdemes félretenni, és mi az, amit csak a helyszínen tudunk ellenőrizni.",
@@ -245,15 +245,15 @@ export const intro = {
     "Budakeszin a bútorok helyéhez igazítjuk a lámpákat és a kapcsolókat. Még festés előtt egyeztetünk a villanyszerelővel, hogy este is kényelmes legyen olvasni."
   ],
   "F01": [
-    "Ha a lakás elrendezése bevált, megtartjuk. A Pecz Samu utcában a fényekkel, a két fürdővel és az egyedi tárolókkal kezdtük. Nézzen körül a nappali 360°-os tervén.",
-    "Egy 2000 és 2015 között épült otthonban sok minden ma is jól működik. Megmutatjuk, mit cseréltünk ki a Pecz Samu utcában, és mi maradhatott a helyén."
+    "Ha a lakás elrendezése bevált, megtartjuk. A Projekt PS3-ban a fényekkel, a két fürdővel és az egyedi tárolókkal kezdtük. Nézzen körül a nappali 360°-os tervén.",
+    "Egy 2000 és 2015 között épült otthonban sok minden ma is jól működik. Megmutatjuk, mit cseréltünk ki a Projekt PS3-ban, és mi maradhatott a helyén."
   ],
   "F02": [
     "Azt a képet keressük, amelyiken a vevő rögtön el tudja képzelni a saját bútorait. Még a fotózás előtt segítünk rendbe tenni és berendezni a lakást.",
     "Egy asztal és néhány szék már megmutatja, hol fér el a család. A fotózás előtt úgy rendezzük be a lakást, hogy a vevő a képeken is értse a szobák arányait."
   ],
   "F03": [
-    "A V15 lakásban a konyha fölé háló is került. Már bontás előtt együtt terveztük meg a berendezést és a műszaki munkákat. Az Ön lakásában is végig mi szervezzük a felújítást.",
+    "A Projekt V15-ben a konyha fölé háló is került. Már bontás előtt együtt terveztük meg a berendezést és a műszaki munkákat. Az Ön lakásában is végig mi szervezzük a felújítást.",
     "Sugi megtervezi a berendezést, Martin összehangolja a szakembereket. A konyha terve már a bontás előtt megmutatja, hová kell víz, áram és világítás."
   ],
   "F04": [
@@ -265,7 +265,7 @@ export const intro = {
     "Két bérlő között a javítással és a festéssel kezdünk. Az átvizsgált bútorok közül csak azokat javasoljuk cserére, amelyek a következő kiadásnál is gondot okoznának."
   ],
   "F06": [
-    "Köré tervezzük a tárolást és a világítást. A BB21 nappaliján megmutatjuk, mit változtatnak a fények és az anyagok egyetlen szobában.",
+    "Köré tervezzük a tárolást és a világítást. A Projekt BB21 nappaliján megmutatjuk, mit változtatnak a fények és az anyagok egyetlen szobában.",
     "Megnézzük, mit oldana meg egy átrendezés, hová férne el tároló, és melyik lámpán érdemes változtatni. Kezdhetjük csak a nappalival."
   ],
   "F07": [
@@ -277,16 +277,16 @@ export const intro = {
     "Mielőtt engedne az árból, nézzük meg a fotókat és az alaprajzot. Megmutatjuk, min változtatnánk a lakásban a következő fotózás előtt."
   ],
   "F09": [
-    "Mekkora keret kell egy 55 m²-es panelhez? A G14 lakásban az ablakcserétől az egyedi üvegfalon át az új konyháig megmutatjuk, mire számítson.",
-    "Mennyibe kerülhet a felújítás bútorokkal együtt? A G14 lakás példáján külön láthatja a kivitelezés és a berendezés bruttó irányárát."
+    "Mekkora keret kell egy 55 m²-es panelhez? A Projekt G14-ben az ablakcserétől az egyedi üvegfalon át az új konyháig megmutatjuk, mire számítson.",
+    "Mennyibe kerülhet a felújítás bútorokkal együtt? A Projekt G14 példáján külön láthatja a kivitelezés és a berendezés bruttó irányárát."
   ],
   "F10": [
     "Ebben az 55 m²-es panelben az ablak mellé került az íróasztal. Az Ön alaprajzán is megnézzük, hol fér el a kihúzott szék a nyitott szekrényajtó mellett.",
     "Egy 55 m²-es panel hálójában találtunk helyet a munkának. Megmutatjuk, hol lehetne az Ön lakásában is saját helye a laptopnak és az iratoknak."
   ],
   "F11": [
-    "A V15 lakásban a konyha fölé acélgalériát építettünk. Így jutott hely egy külön hálónak. Húzza el a csúszkát, és nézze meg, mi változott.",
-    "Megnézzük, elférhet-e a galéria és a lépcső. A V15 lakásban a konyha fölött alakítottuk ki a hálót, így 58 m²-ből 79 m² használható tér lett."
+    "A Projekt V15-ben a konyha fölé acélgalériát építettünk. Így jutott hely egy külön hálónak. Húzza el a csúszkát, és nézze meg, mi változott.",
+    "Megnézzük, elférhet-e a galéria és a lépcső. A Projekt V15-ben a konyha fölött alakítottuk ki a hálót, így 58 m²-ből 79 m² használható tér lett."
   ],
   "F12": [
     "A II. és XII. kerületben felmérjük a megtartandó részleteket, és megtervezzük köréjük az új konyhát, a világítást és a vezetékeket. A munkákat is mi szervezzük.",

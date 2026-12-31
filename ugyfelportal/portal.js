@@ -1,4 +1,4 @@
-import {blank,sample} from './sample.js?v=101';
+import {blank,sample} from './sample.js?v=102';
 const api='https://script.google.com/macros/s/AKfycbwifyvsGWe3bd_iRzRibKfxojSFa9-gpSbmATRdpy4WeDfWoL-Y7QmhFdw5FBu3R2CU/exec', root=document.getElementById('app'), account=document.getElementById('account'), modal=document.getElementById('modal'),status=document.getElementById('status');
 const h=(s='')=>String(s??'').replace(/[<>"'&]/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
 const ft=n=>new Intl.NumberFormat('hu-HU',{useGrouping:'always'}).format(n)+' Ft', diff=n=>(n>0?'+':'')+ft(n);
@@ -8,7 +8,7 @@ const stamp=t=>`<span class="stamp">${h(t)}</span>`;
 const tag=t=>`<div class="kicker">${h(t)}</div>`;
 const btn=(a,t,c='',v='')=>`<button type="button" class="${c}" data-act="${a}" data-v="${h(v)}">${h(t)}</button>`;
 const nav=(v,t,c='')=>btn('tab',t,c,v);
-const pic={nappali:['balazs-bela-utca/gallery/nappali','BB21 · Nappali'],etkezo:['balazs-bela-utca/gallery/etkezo','BB21 · Étkező'],galeria:['vamhaz-korut/gallery/nappali-galeria','V15 · Nappali'],konyha:['vamhaz-korut/gallery/konyha','V15 · Konyha']};
+const pic={nappali:['bb21/gallery/nappali','Projekt BB21 · Nappali'],etkezo:['bb21/gallery/etkezo','Projekt BB21 · Étkező'],galeria:['v15/gallery/nappali-galeria','Projekt V15 · Nappali'],konyha:['v15/gallery/konyha','Projekt V15 · Konyha']};
 const heroPic=k=>{const [key,label]=pic[k]||pic.nappali;return `<figure><img alt="${label}" src="/images/projects/${key}-960.jpg"><figcaption>Stúdióreferencia · ${label}</figcaption></figure>`};
 const pageIntro=(title,body)=>`<div class="block">${tag('Urban Flip Studio  /  Projektkezelő')}<h1>${h(title)}</h1><p>${h(body)}</p></div>`;
 const token=n=>Array.from(crypto.getRandomValues(new Uint8Array(n))).map(v=>v.toString(16).padStart(2,'0')).join('');

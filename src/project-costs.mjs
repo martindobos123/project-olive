@@ -5,7 +5,7 @@ import { SectionHeading } from './components.mjs';
 // The same estimates feed the cards, landing pages, and articles.
 const projects = [
   {
-    key:'vamhaz-korut', name:'Vámház körút', area:'58 → 79 m²',
+    key:'vamhaz-korut', name:'Projekt V15', area:'58 → 79 m²',
     scope:{hu:'Teljes felújítás acélgalériával, konyhabútor és berendezés nélkül',en:'Full renovation with a steel mezzanine, excluding kitchen cabinets and furnishings'},
     short:{hu:'Acélgalériával, konyhabútor és berendezés nélkül',en:'With mezzanine, excluding kitchen cabinets and furnishings'},
     estimate:[52.2,52.2],
@@ -15,7 +15,7 @@ const projects = [
     }
   },
   {
-    key:'gozmozdony-utca', name:'Köki · Gőzmozdony utca', area:'55 m²',
+    key:'gozmozdony-utca', name:'Projekt G14', area:'55 m²',
     short:{hu:'Teljes panelfelújítás berendezéssel',en:'Full panel flat renovation with furnishings'},
     scope:{hu:'Teljes panelfelújítás, új konyha és berendezés',en:'Full panel flat renovation, new kitchen and furnishing'},
     parts:[
@@ -24,7 +24,7 @@ const projects = [
     ]
   },
   {
-    key:'balazs-bela-utca', name:'Balázs Béla utca', area:'60 m² + 15 m² loggia',
+    key:'balazs-bela-utca', name:'Projekt BB21', area:'60 m² + 15 m² loggia',
     scope:{hu:'Részleges felújítás új konyhával, fürdőszobával és lakberendezéssel',en:'Partial renovation with a new kitchen, bathroom and furnishings'},
     short:{hu:'Részleges felújítás berendezéssel',en:'Partial renovation with furnishings'},
     estimate:[11,12],
@@ -35,7 +35,7 @@ const projects = [
   },
   {
     short:{hu:'Lakásfrissítés egyedi bútorokkal',en:'Apartment refresh with bespoke furniture'},
-    key:'pecz-samu', name:'Pecz Samu utca', area:'126 m²',
+    key:'pecz-samu', name:'Projekt PS3', area:'126 m²',
     scope:{hu:'Lakásfrissítés, két fürdőszoba és egyedi bútorok',en:'Apartment refresh, two bathrooms and bespoke joinery'},
     parts:[
       [{hu:'Kivitelezés, két fürdő, beltéri ajtók és takarítás',en:'Works, two bathrooms, internal doors and cleaning'},[14,15]],
@@ -89,8 +89,8 @@ export function ProjectCosts(key, { showCalculator = true } = {}) {
   const selected = key ? projects.find(project => project.key === key) : null;
   if (key && !selected) return '';
   const intro=t({
-    hu:'A Balázs Béla utcában megtartottuk az alaprajzot, a Vámház körúton új lakószintet építettünk. Nézze meg, mit tartalmaz az ár az egyes lakásoknál.',
-    en:'We kept the original layout at Balázs Béla utca and built a new level at Vámház körút. See what each estimate includes.'
+    hu:'A Projekt BB21-ben megtartottuk az alaprajzot, a Projekt V15-ben új lakószintet építettünk. Nézze meg, mit tartalmaz az ár az egyes lakásoknál.',
+    en:'We kept the original layout at Projekt BB21 and built a new level at Projekt V15. See what each estimate includes.'
   });
   const selectedIntro=t({
     hu:'Hasonló munkára ezzel a bruttó összeggel érdemes tervezni. Az Ön lakására helyszíni felmérés után adunk tételes ajánlatot.',
@@ -98,7 +98,7 @@ export function ProjectCosts(key, { showCalculator = true } = {}) {
   });
   const furnishingProject = selected?.key==='pecz-samu';
   const selectedTitle = furnishingProject
-    ? t({hu:'A Pecz Samu utcai felújítás költségei',en:'Pecz Samu utca renovation costs'})
+    ? t({hu:'A Projekt PS3 költségei',en:'Projekt PS3 renovation costs'})
     : t({hu:'A felújítás költségei',en:'Renovation costs'});
   const calculator = furnishingProject ? href('interior') + '#kalkulator'
     : lang === 'hu' ? '/lakasfelujitas-budapest/kalkulator/' : href('renovation') + '#kalkulator';

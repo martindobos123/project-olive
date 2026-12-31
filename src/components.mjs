@@ -64,7 +64,7 @@ function primaryNavigation(path) {
   const services = dropdown('Szolgáltatások', [
     ['Felújítás', href('renovation')],
     ['Lakberendezés', href('interior')],
-    ['Értéknövelés', href('valueEnhancement')],
+    ['Home Staging', href('valueEnhancement')],
     ['Befektetőknek', href('investors')]
   ]);
   const prices = dropdown('Árak', [
@@ -160,13 +160,18 @@ export function ProjectCard(p, { headingLevel = 3 } = {}) {
   const ba = p.beforeAfter[0];
   const url = href(`project:${p.slug}`);
   const h = `h${headingLevel}`;
-  const title = t(p.title);
-  return `<li><article class="pcard" aria-labelledby="pc-${p.slug}">
+  const [code,area,hu,en,copy,copyEn]={
+    'vamhaz-korut':['V15','58 → 79 m²','Teljes felújítás','Full renovation','A régi ajtó helyén ma a konyha áll, fölötte egy új hálószoba. A 4,6 méteres belmagasságot kihasználva acélszerkezetű galériát építettünk.','The old doorway became a kitchen with a new bedroom above it. A steel mezzanine makes use of the 4.6 m ceiling height.'],
+    'gozmozdony-utca':['G14','55 m²','Panelfelújítás','Panel apartment renovation','Új konyha, fürdő és külön WC készült. A keskeny konyhában az ablak alatti radiátor mellett is jutott hely hosszú munkapultnak.','We replaced the bathroom, separate toilet and kitchen, making room for a long worktop in a narrow space with a radiator under the window.'],
+    'balazs-bela-utca':['BB21','60 m²','Részleges felújítás','Partial renovation','Megtartottuk a bevált alaprajzot. Új konyhát és fürdőt építettünk, a szobákat frissítettük és berendeztük.','We kept a layout that worked, fitted a new kitchen and bathroom, and refreshed and furnished the other rooms.']
+  }[p.slug];
+  const title=t({hu,en});
+  return `<li><article class="pcard" aria-labelledby="pc-${code}">
   <a class="pcard__media" href="${url}" tabindex="-1" aria-hidden="true">${Picture(p.hero, { alt: '', sizes: '(min-width: 900px) 58vw, 100vw' })}</a>
   <div>
-    <p class="pcard__meta">${esc(t(p.shortLocation))}</p>
-    <${h} id="pc-${p.slug}"><a href="${url}">${esc(title)}${p.subtitle ? `<span class="pcard__sub">${esc(p.subtitle)}</span>` : ''}</a></${h}>
-    <p>${esc(t(p.cardText))}</p>
+    <p class="pcard__meta"><span class="p-code">${t({hu:'Projekt',en:'Project'})} ${code}</span> · ${area}</p>
+    <${h} class="pcard-title" id="pc-${code}"><a href="${url}">${esc(title)}</a></${h}>
+    <p>${esc(t({hu:copy,en:copyEn}))}</p>
     ${Tags(p.tags)}
     ${ba ? `<div class="pcard__ba" role="group" aria-label="${t({ hu: 'Előtte–utána előnézet', en: 'Before and after preview' })}: ${esc(t(ba.room))}">
       <figure>${Picture(ba.before, { alt: ba.altBefore, sizes: '11rem', objectPosition: ba.objectPositionBefore })}<figcaption>${t(L.before)}</figcaption></figure>

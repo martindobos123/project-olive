@@ -1,5 +1,5 @@
 import {psPage,psCard} from './ps3.mjs';
-import { ProjectCosts, ProjectCostJump, ProjectCostOverview } from './project-costs.mjs';
+import { ProjectCosts, ProjectCostJump } from './project-costs.mjs';
 import {directory,relatedWork,specialtyPages,guidePages,guideLinks,press} from './guides.mjs';
 import { interiorPage } from './interior-page.mjs';
 import { legalPages } from './legal-pages.mjs';
@@ -87,7 +87,7 @@ function home() {
     body: `<main id="tartalom" tabindex="-1">
 ${Hero({
   image: 'vamhaz-korut/gallery/nappali-galeria',
-  alt: { hu: 'Világos, tágas nappali a Vámház körúti projektben: galériaszint, gömblámpák, magas ablakok', en: 'Bright, spacious living room in the Vámház körút project: gallery level, globe pendants, tall windows' },
+  alt: { hu: 'Világos, tágas nappali a Projekt V15-ben: galériaszint, gömblámpák, magas ablakok', en: 'Bright, spacious living room in the Projekt V15: gallery level, globe pendants, tall windows' },
   eyebrow: t({ hu: 'Generálkivitelezés · Enteriőrtervezés · Lakberendezés', en: 'General contracting · Interior design · Furnishing' }),
   title: t({ hu: 'Lakásfelújítás A–Z-ig, a tervezéstől a lakberendezésig.', en: 'Apartment renovation from A to Z, from design to furnishing.' }),
   lead: t({
@@ -110,7 +110,7 @@ ${press()}
     })}</p>
     <p class="mt-md"><a class="link-arrow" href="${href('contact')}">${t({ hu: 'Kérjen konzultációt', en: 'Request a consultation' })}</a></p>
   </div>
-  <div class="ba-list ba-list--single">${BeforeAfterSlider({ ...projectBySlug['vamhaz-korut'].beforeAfter[0], room: { hu: 'Vámház körút — bontás közben és készen', en: 'Vámház körút — mid-demolition and finished' } })}</div>
+  <div class="ba-list ba-list--single">${BeforeAfterSlider({ ...projectBySlug['vamhaz-korut'].beforeAfter[0], room: { hu: 'Projekt V15 — bontás közben és készen', en: 'Projekt V15 — mid-demolition and finished' } })}</div>
 </div></section>
 <section class="section studio-calling" aria-labelledby="studio-calling"><div class="wrap studio-calling__grid">
   <header class="studio-calling__head"><h2 id="studio-calling">${t({ hu: 'Nekünk ez hivatás', en: 'This is our calling' })}</h2></header>
@@ -151,16 +151,7 @@ ${lang === 'hu' ? `    ${studioStatement(true, `
 
 <section class="section" aria-labelledby="proj-title"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Projektek', en: 'Projects' }), title: t({ hu: 'Válogatott munkáink', en: 'Selected work' }), id: 'proj-title' })}
-  <div class="featured-design">
-    <a class="featured-design__picture" href="${href('project:pecz-samu-utca')}" aria-label="${t({hu:'Pecz Samu utca · a projekt története',en:'Pecz Samu utca · project story'})}"><img loading="lazy" decoding="async" src="/images/interior/preview/nappali-800.webp" width="800" height="1000" alt="${t({hu:'A Pecz Samu utcai nappali hangulattáblája',en:'Living room moodboard for Pecz Samu utca'})}"></a>
-    <div><p class="eyebrow">Pecz Samu utca · 126 m²</p>
-    <h3>${t({hu:'Két új fürdőszoba és egyedi bútorok',en:'Two new bathrooms and bespoke furniture'})}</h3>
-    <p>${t({hu:'A lakás elrendezése bevált. A fürdőket megújítottuk, a beépített szekrényeket a helyükre terveztük, a világítást az új bútorokhoz igazítottuk.',en:'The layout worked well. We updated both bathrooms, designed built-in storage to fit the space and planned the lighting around the new furniture.'})}</p>
-    <a class="link-arrow" href="${href('project:pecz-samu-utca')}">${t({hu:'Megnézem a terveket és a költségeket',en:'See the designs and costs'})}</a>
-    </div>
-  </div>
-  ${ProjectCostOverview()}
-  <ul class="projects">${projects.map((p) => ProjectCard(p)).join('')}</ul>
+  <ul class="projects">${projects.map((p) => ProjectCard(p)).join('')}${psCard(3)}</ul>
   ${MidCta({
     text: t({ hu: 'Tetszik, amit lát? Meséljen a saját lakásáról — megnézzük, mit lehet belőle kihozni.', en: 'Like what you see? Tell us about your own apartment — we’ll look at what it could become.' }),
     label: t({ hu: 'Mesélek a lakásomról', en: 'Tell us about my apartment' }), phone: true,
@@ -220,13 +211,13 @@ ${guideLinks()}
     <div>
       <h2 id="h-${s.slug}">${esc(t(s.title))}</h2>
       <p class="copy">${esc(t(s.text))}</p>
-      ${s.slug==='reszleges-felujitas' ? `<p class="mt-md"><a class="link-arrow" href="${href('project:balazs-bela-utca')}">${t({hu:'Balázs Béla utca · képek és költségek',en:'Balázs Béla utca · photos and costs'})}</a></p>` : ''}
+      ${s.slug==='reszleges-felujitas' ? `<p class="mt-md"><a class="link-arrow" href="${href('project:balazs-bela-utca')}">${t({hu:'Projekt BB21 · képek és költségek',en:'Projekt BB21 · photos and costs'})}</a></p>` : ''}
       ${s.note ? `<p class="sblock__note">${esc(t(s.note))}</p>` : ''}${s.pageKey ? `
       <p class="mt-md"><a class="btn btn--solid" href="${href(s.pageKey)}">${esc(t(s.cta))}</a></p>` : ''}
     </div>
     <div class="sblock__aside">
       ${s.plans ? PlanCarousel(projectBySlug[s.plans].plans, { id: `plans-${s.slug}`, sizes: '(min-width: 900px) 55vw, 100vw' }) : s.image ? `<figure class="media">${Picture(s.image, { alt: '', sizes: '(min-width: 900px) 55vw, 100vw', objectPosition: s.imagePosition })}</figure>` : ''}
-      ${s.plans ? `<p class="caption">${t({ hu: 'A Vámház körúti projekt saját tervlapjai: koncepció, falak, galéria, világítás, elszívás, fűtés és víz.', en: 'Our own plan sheets for the Vámház körút project: concept, walls, gallery, lighting, ventilation, heating and plumbing.' })}</p>` : ''}
+      ${s.plans ? `<p class="caption">${t({ hu: 'A Projekt V15 saját tervlapjai: koncepció, falak, galéria, világítás, elszívás, fűtés és víz.', en: 'Our own plan sheets for the Projekt V15: concept, walls, gallery, lighting, ventilation, heating and plumbing.' })}</p>` : ''}
       ${s.list ? `<h3 class="visually-hidden">${esc(t(s.listTitle))}</h3><ul class="sblock__list" aria-label="${esc(t(s.listTitle))}">${t(s.list).map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
     </div>
   </article>`).join('')}
@@ -268,16 +259,16 @@ function furnitureSection() {
   })}</p>
   <div class="furniture__projects">
     <article>
-      <h4>Vámház körút</h4>
+      <h4>Projekt V15</h4>
       <p>${t({ hu: 'Fehér, beépített konyhabútor és fa mosdószekrény a kész lakásban.', en: 'White fitted kitchen cabinets and a wooden vanity in the finished apartment.' })}</p>
       <div class="furniture__pair" data-gallery>
         ${photo('vamhaz-korut/gallery/konyha', { hu: 'Beépített konyhabútor', en: 'Fitted kitchen cabinets' })}
         ${photo('vamhaz-korut/gallery/furdo-mosdo', { hu: 'Dupla mosdó egyedi szekrénnyel', en: 'Double vanity with bespoke cabinetry' })}
       </div>
-      <a class="link-arrow" href="${href('project:vamhaz-korut')}">${t({ hu: 'A Vámház körúti lakás', en: 'The Vámház körút apartment' })}</a>
+      <a class="link-arrow" href="${href('project:vamhaz-korut')}">${t({ hu: 'Projekt V15', en: 'Projekt V15' })}</a>
     </article>
     <article>
-      <h4>Pecz Samu utca</h4>
+      <h4>Projekt PS3</h4>
       <p>${t({ hu: 'A hálószobai tükrös gardrób előnézete és belső kiosztása a tervezési szakaszból.', en: 'The mirrored bedroom wardrobe and its internal layout during the design stage.' })}</p>
       <div class="furniture__pair furniture__pair--plans" data-gallery>
         ${plan('gardrob-vazlat', 1400, 626, { hu: 'A gardrób vázlata és belső kiosztása', en: 'Wardrobe sketch and internal layout' })}
@@ -295,8 +286,8 @@ function projectsIndex() {
     key: 'projects',
     title: t({ hu: 'Projektek és referenciák — lakásfelújítás előtte–utána', en: 'Projects — apartment renovations before and after' }) + BRAND,
     description: t({
-      hu: 'Budapesti lakásfelújítási és enteriőrtervezési referenciáink előtte–utána képekkel: Vámház körút (Project Olive), Gőzmozdony utca, Balázs Béla utca.',
-      en: 'Our apartment renovation and interior design projects in Budapest with before-and-after photos: Vámház körút (Project Olive), Gőzmozdony utca, Balázs Béla utca.',
+      hu: 'Budapesti lakásfelújítási és enteriőrtervezési referenciáink előtte–utána képekkel: Projekt V15, Projekt G14, Projekt BB21 és Projekt PS3.',
+      en: 'Our apartment renovation and interior design projects in Budapest with before-and-after photos: Project V15, Project G14, Project BB21 and Project PS3.',
     }),
     ogImage: 'balazs-bela-utca/gallery/nappali',
     jsonLd: [breadcrumbLd(crumbs)],
@@ -309,7 +300,7 @@ ${PageHead({
 ${press()}
 <section class="section" style="padding-top:clamp(1.75rem,4vw,3rem)"><div class="wrap">
   <p class="mb-md"><a class="link-arrow" href="#projekt-koltseg">${t({ hu: 'Megnézem a projektköltségeket', en: 'See project costs' })}</a></p>
-  <ul class="projects">${psCard()}${projects.map((p) => ProjectCard(p, { headingLevel: 2 })).join('')}</ul>
+  <ul class="projects">${projects.map((p) => ProjectCard(p, { headingLevel: 2 })).join('')}${psCard()}</ul>
 </div></section>
 ${ProjectCosts()}
 ${roomGallery()}
@@ -444,7 +435,7 @@ ${PageHead({
   title: t({ hu: 'Szeretünk lakásokat felújítani.', en: 'We enjoy renovating apartments.' }),
   intro: t({ hu: 'Házaspár vagyunk, és együtt vezetjük az Urban Flip Studiót. A közös munkát a saját lakásaink felújításával kezdtük.', en: 'We are a married couple and run Urban Flip Studio together. We started by renovating our own apartments.' }),
 })}
-<section class="section" style="padding-top:0"><div class="wrap split" style="align-items:start">
+<section class="section" style="padding-top:0"><div class="wrap split about-start">
   <div class="copy">
     <p>${t({
       hu: 'Az első lakásokat a saját pénzünkből újítottuk fel. Ezeken tanultuk meg, hogyan kell megtervezni, megszervezni és végigvinni egy felújítást.',
@@ -458,27 +449,26 @@ ${PageHead({
       hu: 'A saját lakásprojektjeink tapasztalatára épül a befektetői együttműködésünk is. A befektető finanszírozza a vásárlást és a felújítást, mi intézzük a lakáskeresést, a kivitelezést és az eladást.',
       en: 'Our investor partnership builds on our own apartment projects. The investor funds the purchase and renovation; we handle the property search, construction and sale.',
     })} <a href="${href('investors')}">${t({ hu: 'A befektetői együttműködés részletei', en: 'How the investor partnership works' })}</a></p>
-    <h2>${t({ hu: 'Mitől lesz jó egy szolgáltatás?', en: 'What makes a service good?' })}</h2>${lang === 'hu' ? studioStatement() : `
+  </div>
+  <figure>${Picture('site/rolunk', {alt:{hu:'Sugi és Martin, az Urban Flip Studio alapítói',en:'Sugi and Martin, founders of Urban Flip Studio'},sizes:'(min-width:900px) 480px, 92vw',eager:true})}</figure>
+</div></section>
+<section class="section about-voice" aria-labelledby="about-why"><div class="wrap">
+    <span class="eyebrow">${t({hu:'Nekünk ez hivatás',en:'Our calling'})}</span>
+    <h2 id="about-why">${t({ hu: 'Mitől lesz jó egy szolgáltatás?', en: 'What makes a service good?' })}</h2><div class="copy">${lang === 'hu' ? studioStatement() : `
     <p>Is it the quality? How quickly it is delivered? The price?</p>
     <p>Prices, timelines and past work are easy to compare. You can find teams that have been around longer, charge less or work faster. What is harder to judge in advance is the care someone will bring to the work. Who will take the time to see whether there is a better solution after finding the first good one?</p>
     <p><strong>We make time for that.</strong> We take on a few projects at a time and put all our energy, ideas and enthusiasm into them.</p>
     <p>We pay attention. We stay in touch. We think things through. When needed, we go back to the site, make another 3D visualisation and discuss decisions over the weekend.</p>
     <p>We genuinely love doing this. <strong>For us, it is a calling.</strong></p>`}
-    <p>${t({ hu: 'Az eddigi legnagyobb közös munkánk a Vámház körúti lakás, a', en: 'Our biggest project together so far is the Vámház körút apartment,' })} <a href="${href('project:vamhaz-korut')}">Project Olive</a>${t({
-      hu: ' volt. Hónapokig kerestük a burkolatokat, a lámpákat, a kilincseket és a színeket — ugyanezzel a figyelemmel dolgozunk az ügyfeleink lakásain is.',
-      en: '. We spent months searching for the tiles, the lamps, the door handles and the colours — and we bring the same attention to our clients’ homes.',
-    })}</p>
   </div>
-  <figure class="media media--45" style="max-width:30rem">${Picture('site/rolunk', { alt: { hu: 'Az Urban Flip Studio két alapítója', en: 'The two founders of Urban Flip Studio' }, sizes: '(min-width: 900px) 30rem, 100vw' })}</figure>
 </div></section>
-
-<section class="section section--alt" aria-labelledby="kik-title"><div class="wrap">
+<section class="section" aria-labelledby="kik-title"><div class="wrap">
   ${SectionHeading({ eyebrow: t({ hu: 'Kik vagyunk', en: 'Who we are' }), title: t({ hu: 'Ki mivel foglalkozik?', en: 'Who does what?' }), id: 'kik-title', split: true,
     intro: t({ hu: 'Sugi a lakás berendezését tervezi, Martin a műszaki munkákat szervezi. A fontos döntéseket együtt hozzuk meg.', en: 'Sugi plans the interiors and Martin organises the building work. We make the important decisions together.' }) })}
   <ul class="profiles">${[team.sugi,team.martin].map(person=>`<li class="profile"><span class="eyebrow">${esc(t(person.role))}</span><h3><a href="${href('profile:'+person.name.toLowerCase())}">${person.name} →</a></h3><p class="copy">${esc(t(person.bio))}</p></li>`).join('')}</ul>
 </div></section>
 
-<section class="section" aria-labelledby="helyszin-title"><div class="wrap split split--top">
+<section class="section section--alt" aria-labelledby="helyszin-title"><div class="wrap split split--top">
   <figure class="media media--45" style="max-width:30rem">${Picture('site/munka-kozben', { alt: { hu: 'Festékárnyalatok próbája a felújítás alatt álló lakásban, a padlóra terített mintalapokon', en: 'Testing paint shades in the apartment under renovation, on sample boards laid out on the floor' }, sizes: '(min-width: 900px) 30rem, 100vw', objectPosition: '50% 40%' })}</figure>
   <div>
     <span class="eyebrow">${t({ hu: 'Ahogy dolgozunk', en: 'How we work' })}</span>
@@ -544,9 +534,9 @@ ${PageHead({
 </div></section>
 <section class="section section--alt" id="elso-egyeztetes" aria-labelledby="elso-egyeztetes-title"><div class="wrap split split--top">
   <div>
-    <p class="eyebrow">${t({ hu: 'Pecz Samu utca', en: 'Pecz Samu utca' })}</p>
+    <p class="eyebrow">${t({ hu: 'Projekt PS3', en: 'Projekt PS3' })}</p>
     <h2 id="elso-egyeztetes-title">${t({ hu: 'Így indul a közös munka', en: 'How we get started' })}</h2>
-    <p class="copy">${t({ hu: 'A Pecz Samu utcai lakásnál az első találkozót a helyszínen tartottuk. Így együtt tudtuk végignézni, mi működik jól, és min szeretnének változtatni.', en: 'For the Pecz Samu apartment, we met on site first so we could walk through what already worked and what the clients wanted to change.' })}</p>
+    <p class="copy">${t({ hu: 'A Projekt PS3-nál az első találkozót a helyszínen tartottuk. Így együtt tudtuk végignézni, mi működik jól, és min szeretnének változtatni.', en: 'For the Projekt PS3 apartment, we met on site first so we could walk through what already worked and what the clients wanted to change.' })}</p>
   </div>
   <div>
     <h3>${t({ hu: 'Átbeszéljük, mit szeretne', en: 'We discuss what you want' })}</h3>
@@ -593,7 +583,7 @@ export function allPages() {
 
 const rooms=[['konyha','Konyhák','Kitchens'],['furdo','Fürdőszobák','Bathrooms'],['nappali','Nappalik','Living rooms'],['haloszoba','Hálószobák','Bedrooms']];
 function roomGallery(){
- return `<section class="wrap uf-rooms" id="inspiracio"><h2>${t({hu:'Helyiségek három budapesti otthonból',en:'Rooms from three Budapest homes'})}</h2>
+ return `<section class="wrap uf-rooms" id="inspiracio"><h2>${t({hu:'Helyiségek és egyedi bútorok',en:'Rooms and bespoke furniture'})}</h2>
  <div class="uf-links">${rooms.map(([id,hu,en])=>`<a href="#${id}">${t({hu,en})}</a>`).join('')}<a href="#egyedi-butorok">${t(furnitureTitle)}</a></div>
  ${rooms.map(([id,hu,en])=>`<section id="${id}"><h3>${t({hu,en})}</h3><div class="uf-cards">${projects.map(p=>{
  const pic=p.gallery.find(g=>g.image.split('/').pop().startsWith(id));

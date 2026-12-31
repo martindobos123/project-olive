@@ -5,9 +5,9 @@ import { ProjectCosts } from './project-costs.mjs';
 import { headlines, intro, topics, concerns } from './landing-copy.mjs';
 
 const cases = [
-  ['vamhaz-korut','Vámház körút','58 → 79 m² · Acélgaléria','gallery/nappali-ablakok','Az ajtó helyén ma a konyha áll','A konyha fölé háló került. A lépcsőt, a galériát és a bútorokat együtt terveztük meg.'],
-  ['gozmozdony-utca','Köki','55 m² · Teljes panelfelújítás','gallery/nappali-ablakok','Több munkafelület egy keskeny konyhában','A mosogató és a főzőlap helyét a szabad pultfelülethez igazítottuk. A magas tárolók a konyha végébe kerültek.'],
-  ['balazs-bela-utca','Balázs Béla utca','Hálószoba és nappali','gallery/nappali','Ugyanaz a háló, más hangulat','A világos fa, a kárpitozott ágyvég és a visszafogott textilek egymás mellett látszanak igazán.']
+  ['vamhaz-korut','Projekt V15','58 → 79 m² · Acélgaléria','gallery/nappali-ablakok','Az ajtó helyén ma a konyha áll','A konyha fölé háló került. A lépcsőt, a galériát és a bútorokat együtt terveztük meg.'],
+  ['gozmozdony-utca','Projekt G14','55 m² · Teljes panelfelújítás','gallery/nappali-ablakok','Több munkafelület egy keskeny konyhában','A mosogató és a főzőlap helyét a szabad pultfelülethez igazítottuk. A magas tárolók a konyha végébe kerültek.'],
+  ['balazs-bela-utca','Projekt BB21','Hálószoba és nappali','gallery/nappali','Ugyanaz a háló, más hangulat','A világos fa, a kárpitozott ágyvég és a visszafogott textilek egymás mellett látszanak igazán.']
 ];
 const slide = t => ['stage','refresh','design','rental','furnish','move'].includes(t)?2:['panel','resale','small','buyer'].includes(t)?1:0;
 const kicker = {
@@ -37,7 +37,7 @@ export function landing(c, team, calculator) {
   const slider=BeforeAfterSlider(pair,{eager:topSlider,sizes:'(min-width: 760px) 50vw, 100vw'});
   const region={F12:'II. és XII. kerület',F13:'Budaörs · Érd · Diósd',F14:'Telki és környéke'};
   const eyebrow=isHouse?(region[id]||(topic==='house'?'Házfelújítás':'Lakberendezés'))+' · 100–300 m²':({G12:'Teljes felújítás',F01:'Otthonfrissítés · 2000–2015',F08:'Eladó lakás',F07:'Új lakás berendezése',F05:'Bérbeadóknak',F03:'Felújítás és lakberendezés'}[id]||kicker[topic])+' · Budapest';
-  const [q,answer]=id==='F01'?['Mi maradhat, ha két fürdőt is átépítünk?','A Pecz Samu utcában bevált a helyiségek elrendezése. Megtartottuk az alaprajzot, a két fürdő mellett a világítást és a tárolást is átgondoltuk. A felmérésen Önnel is sorra vesszük, mi működik ma is jól.']:id==='F09'?['Miért térhet el a kalkulátor eredménye a G14 irányárától?','A G14 esetében az ablakcsere, a hálórész üvegfala, a konyhabútor és a berendezés is szerepel a teljes összegben. A kalkulátor a kiválasztott munkákra ad becslést.']:concerns[topic];
+  const [q,answer]=id==='F01'?['Mi maradhat, ha két fürdőt is átépítünk?','A Projekt PS3-ban bevált a helyiségek elrendezése. Megtartottuk az alaprajzot, a két fürdő mellett a világítást és a tárolást is átgondoltuk. A felmérésen Önnel is sorra vesszük, mi működik ma is jól.']:id==='F09'?['Miért térhet el a kalkulátor eredménye a Projekt G14 irányárától?','A Projekt G14 esetében az ablakcsere, a hálórész üvegfala, a konyhabútor és a berendezés is szerepel a teljes összegben. A kalkulátor a kiválasztott munkákra ad becslést.']:concerns[topic];
   const heroLink=id==='F04'?'#projekt-koltseg':inline&&id!=='F09'?'#ufquick':c.heroLink||'#erdeklodes';
   const hint=heroLink==='#ufquick'?'A bruttó becslést az oldalon és e-mailben is megkapja.':heroLink==='#projekt-koltseg'?'Bruttó irányárak, e-mail-cím megadása nélkül.' :id==='G11'?'Két választás után már letöltheti a kérdéslistát.':id==='F08'?'A hirdetés linkjét kérjük. E-mailben válaszolunk.':c.questions?'Néhány választ kérünk, majd e-mailben keressük.':'Az üzenetére e-mailben válaszolunk.';
   const price=c.projectCosts ? ProjectCosts(c.projectCosts,{showCalculator:['G07','F01'].includes(id)}) : '';
@@ -56,9 +56,9 @@ export function landing(c, team, calculator) {
        ${c.panorama?`<a class="lp-next" href="${c.panorama}" data-cta="panorama" target="_blank" rel="noopener">Körülnézek a nappaliban 360°-ban ↗</a>`:''}
        ${['G01','G03','G07','G12'].includes(id)?'<a class="lp-next" href="#projekt-koltseg" data-cta="costs">Megnézem a költségbontást ↓</a>':''}
        ${id==='F09'?'<a class="lp-next" href="#ufquick" data-cta="calculator">A saját lakásomra számolok ↓</a>':''}
-       ${id==='G02'?'<a class="lp-next" href="/tudastar/vamhaz-korut-felujitas-3-plusz-1-honap/" data-cta="portfolio">Hogyan készült el a Vámház körúti lakás 3 + 1 hónap alatt? ↗</a>':hasOffer?'<a class="lp-next" hidden href="#kedvezmeny" data-cta="offer">500 000 Ft kedvezmény teljes felújításra lakberendezéssel ↓</a>':''}
+       ${id==='G02'?'<a class="lp-next" href="/tudastar/vamhaz-korut-felujitas-3-plusz-1-honap/" data-cta="portfolio">Hogyan készült el a Projekt V15 3 + 1 hónap alatt? ↗</a>':hasOffer?'<a class="lp-next" hidden href="#kedvezmeny" data-cta="offer">500 000 Ft kedvezmény teljes felújításra lakberendezéssel ↓</a>':''}
      </div>
-     ${topSlider?(isHouse?'<div>'+slider+'<small class="lp-note">BB21 · hálószoba egy korábbi lakásfelújításunkból</small></div>':slider):`<figure class="lp-photo">${c.hero}<figcaption>${esc(c.caption)}</figcaption></figure>`}
+     ${topSlider?(isHouse?'<div>'+slider+'<small class="lp-note">Projekt BB21 · hálószoba egy korábbi lakásfelújításunkból</small></div>':slider):`<figure class="lp-photo">${c.hero}<figcaption>${esc(c.caption)}</figcaption></figure>`}
    </section>
    ${press()}
    ${hasOffer?offer():''}
@@ -76,7 +76,7 @@ export function landing(c, team, calculator) {
    <div class="${extra?'lp-detail':'lp-detail lp-more'}">${more}</div>
    ${id==='F09'?'':price}
    <section class="lp-proof"><div><p class="lp-caption">Referenciáink</p><h2>${isHouse?'További lakásreferenciák':'Két másik otthonunk'}</h2><a class="link-arrow" href="/projektek/" data-cta="portfolio">Összes munkánk</a></div>
-     ${c.premium||id==='G11'?`<a class="lp-ref" href="/projektek/pecz-samu-utca/" data-cta="portfolio"><img src="/images/interior/preview/etkezo-800.webp" loading="lazy" alt="Az étkező hangulattáblája"><strong>PS3 · 126 m² ↗</strong><small>Két fürdő, világítás és egyedi bútorok. Tervek és költségek.</small></a>`+(isHouse?`<a class="lp-ref" href="/projektek/#egyedi-butorok" data-cta="furniture">${Picture('balazs-bela-utca/gallery/konyha-reszlet',{alt:'Méretre tervezett konyhabútor'})}<strong>Egyedi bútorok ↗</strong><small>Tervezés és beépítés</small></a>`:link(i===0?2:0)):isHouse?link(i===1?2:1)+`<a class="lp-ref" href="/projektek/#egyedi-butorok" data-cta="furniture">${Picture('balazs-bela-utca/gallery/konyha-reszlet',{alt:'Méretre tervezett konyhabútor'})}<strong>Egyedi bútorok ↗</strong><small>Tervezés és beépítés</small></a>`:link((i+1)%3)+link((i+2)%3)}</section>
+     ${c.premium||id==='G11'?`<a class="lp-ref" href="/projektek/pecz-samu-utca/" data-cta="portfolio"><img src="/images/interior/preview/etkezo-800.webp" loading="lazy" alt="Az étkező hangulattáblája"><strong>Projekt PS3 · 126 m² ↗</strong><small>Két fürdő, világítás és egyedi bútorok. Tervek és költségek.</small></a>`+(isHouse?`<a class="lp-ref" href="/projektek/#egyedi-butorok" data-cta="furniture">${Picture('balazs-bela-utca/gallery/konyha-reszlet',{alt:'Méretre tervezett konyhabútor'})}<strong>Egyedi bútorok ↗</strong><small>Tervezés és beépítés</small></a>`:link(i===0?2:0)):isHouse?link(i===1?2:1)+`<a class="lp-ref" href="/projektek/#egyedi-butorok" data-cta="furniture">${Picture('balazs-bela-utca/gallery/konyha-reszlet',{alt:'Méretre tervezett konyhabútor'})}<strong>Egyedi bútorok ↗</strong><small>Tervezés és beépítés</small></a>`:link((i+1)%3)+link((i+2)%3)}</section>
    <section class="lp-objections"><h2>${q}</h2><p>${answer}</p>
      <details class="lp-more"><summary>Mit készítsek elő az első egyeztetésre?</summary><p>${id==='G11'||id==='F08'?'Küldje el a nyilvános hirdetés linkjét és a legfontosabb kérdését. Ha van alaprajz, a válaszlevelünkhöz azt is csatolhatja.':'Ha kéznél van, az első beszélgetéshez jól jön egy alaprajz és néhány fotó. Mutassa meg azt is, mit szeretne mindenképp megtartani. Ezeket a válaszlevelünkhöz is csatolhatja.'}</p></details>
      <details class="lp-more"><summary>Mikor kapok pontos árajánlatot?</summary><p>Először egyeztetjük a feladatot és a szükséges felmérést. A tételeket és a vállalási díjat az egyeztetett tartalom alapján tudjuk megadni. Az egyeztetés után Ön dönt a megrendelésről.</p></details>

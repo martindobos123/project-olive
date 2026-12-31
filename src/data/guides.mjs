@@ -1,14 +1,14 @@
 // Alternate Hungarian and English paragraphs. Shared examples and links are rendered in guides.mjs.
 export const guides = [
-['felujitas-arak-2027','renovation-costs-2027','vamhaz-korut/gallery/konyha','Vámház körút',[
+['felujitas-arak-2027','renovation-costs-2027','vamhaz-korut/gallery/konyha','Projekt V15',[
 'Mennyibe kerül egy budapesti lakásfelújítás 2027-ben?',
 'How much should you budget for a Budapest renovation in 2027?',
 'Egy 60 m²-es lakás teljes felújítására 17,4–19,8 millió Ft-tal számolunk alap kivitelben és 30–39 millió Ft-tal prémiumban. A konyhabútort, a nyílászárócserét és a tartalékot ehhez külön kell hozzáadni.',
 'For a 60 m² flat, allow HUF 17.4–19.8 million for standard work or HUF 30–39 million for premium work. Add kitchen cabinetry, window replacement and a contingency separately.',
 'Három négyzetméter volt a különbség a két lakás között',
 'The flats were just three square metres apart',
-'A Gőzmozdony utcában 55 m²-t újítottunk fel. A Vámház körúton 58 m²-ről indultunk, és mire végeztünk, a konyha fölött már egy hálószoba és egy kád is elfért. Ha mindkét alaprajzot ugyanazzal a négyzetméterárral szorozná meg, a másodikból éppen a legnagyobb munka maradna ki.',
-'We renovated 55 m² on Gőzmozdony utca. On Vámház körút we started with 58 m² and finished with a bedroom and a bath above the kitchen. Multiplying both floor plans by the same rate would miss the biggest part of the second job.',
+'A Projekt G14-ben 55 m²-t újítottunk fel. A Projekt V15-ben 58 m²-ről indultunk, és mire végeztünk, a konyha fölött már egy hálószoba és egy kád is elfért. Ha mindkét alaprajzot ugyanazzal a négyzetméterárral szorozná meg, a másodikból éppen a legnagyobb munka maradna ki.',
+'We renovated 55 m² in Projekt G14. In Projekt V15 we started with 58 m² and finished with a bedroom and a bath above the kitchen. Multiplying both floor plans by the same rate would miss the biggest part of the second job.',
 'Mire elég a keret?',
 'What will your budget cover?',
 'Ha a teljes keret 22 millió Ft, ebből 2 milliót tartalékol, és 3 milliót szán a konyhára, 17 millió marad a kivitelezésre. Az alap kivitelhez így még 400 ezer–2,8 millió forint hiányzik. Ilyenkor még a szerződés előtt érdemes eldönteni, melyik beépített bútor készülhet el később.',
@@ -18,7 +18,7 @@ export const guides = [
 'A konyhánál például kérje külön a kiállások, a bútor, a gépek és a bekötés árát. Ha még nincs kiválasztva a sütő vagy a munkalap, az ajánlatban szerepeljen az erre félretett összeg. Így választáskor rögtön látja, mennyit változik a teljes keret.',
 'Ask for separate prices for service points, cabinets, appliances and connections. If the oven or worktop is undecided, ask for a stated allowance. When you select the actual product, you can see exactly what changes in the budget.'
 ]],
-['50-m2-koltsegvetes','50-sqm-budget','balazs-bela-utca/gallery/etkezo-konyha','Balázs Béla utca',[
+['50-m2-koltsegvetes','50-sqm-budget','balazs-bela-utca/gallery/etkezo-konyha','Projekt BB21',[
 '50 m²-es lakás felújítása tételes költségvetéssel',
 'A worked renovation budget for a 50 m² flat',
 'Az 50 m²-es példánkban 15 millió forint jut a munkákra, 1,5 millió a tartalék. A konyha marad a helyén. Ettől még új bútorra és gépekre is szükség lehet.',
@@ -33,10 +33,10 @@ export const guides = [
 'Choosing a tile that costs HUF 10,000 more per square metre adds HUF 500,000 on a 50 m² order. Measure wall and floor finishes from the tiling plan. The floor area of the flat alone will not give you the order quantity.',
 'A konyha marad. De mi marad meg belőle?',
 'Keeping the kitchen in place. What actually stays?',
-'A Balázs Béla utcai, 60 m²-es lakásunkban megtartottuk az alaprajzot. A képeken látható krémszínű szekrények, a fa munkalap és a kerek asztal viszont mind az új berendezés részei. Az 50 m²-es mintaköltségvetésben ezekre még egy forintot sem tettünk félre. A 16,5 millióhoz a bútorok és gépek mellett a tervezést és az esetleges ablakcserét is hozzá kell számolni.',
-'In our 60 m² Balázs Béla utca flat we kept the layout. The cream cabinets, timber worktop and round table in the photos were all new. Our 50 m² illustration makes no allowance for them. Add furniture, appliances, design and any window replacement to the HUF 16.5 million.'
+'A Projekt BB21 60 m²-es lakásában megtartottuk az alaprajzot. A képeken látható krémszínű szekrények, a fa munkalap és a kerek asztal viszont mind az új berendezés részei. Az 50 m²-es mintaköltségvetésben ezekre még egy forintot sem tettünk félre. A 16,5 millióhoz a bútorok és gépek mellett a tervezést és az esetleges ablakcserét is hozzá kell számolni.',
+'In our 60 m² Projekt BB21 flat we kept the layout. The cream cabinets, timber worktop and round table in the photos were all new. Our 50 m² illustration makes no allowance for them. Add furniture, appliances, design and any window replacement to the HUF 16.5 million.'
 ]],
-['lakberendezo-dijak','interior-design-fees','balazs-bela-utca/gallery/olvasosarok','Balázs Béla utca',[
+['lakberendezo-dijak','interior-design-fees','balazs-bela-utca/gallery/olvasosarok','Projekt BB21',[
 'Lakberendezői díjak Budapesten. Mit kap a tervek mellé?',
 'Interior design fees in Budapest. What do the plans include?',
 'Egy 54 m²-es lakásnál a Teljes lakberendezés csomagunk tervezési díja 975 460 Ft. A választható 3D látványtervekkel együtt a bruttó díj 1 272 460 Ft.',
@@ -47,18 +47,18 @@ export const guides = [
 'In this package the first 35 m² cost HUF 19,190 each and the next 19 cost HUF 15,990 each. Visualisation adds HUF 5,500 per square metre across all 54 m². Only the area above a threshold gets the lower rate.',
 'Mihez kell látványterv, és mihez kell méret?',
 'What needs a rendering and what needs dimensions?',
-'A Kárpát utcai nappaliba 224 cm széles kanapét, 80 cm átmérőjű dohányzóasztalt és az ablak alá egyedi tárolót terveztünk íróasztallal. A színeket egy látványterven könnyű összevetni. Ahhoz, hogy az asztalnál ülve a laptopot is fel lehessen tölteni, a bútorrajz mellé már a konnektorok kiosztását kell odatenni.',
-'Our Kárpát utca design specifies a 224 cm sofa, an 80 cm round coffee table and a bespoke desk with storage under the window. A rendering helps compare finishes. To see whether a laptop can actually be plugged in at the desk, read the furniture plan alongside the socket layout.',
+'A Projekt K01 nappaliba 224 cm széles kanapét, 80 cm átmérőjű dohányzóasztalt és az ablak alá egyedi tárolót terveztünk íróasztallal. A színeket egy látványterven könnyű összevetni. Ahhoz, hogy az asztalnál ülve a laptopot is fel lehessen tölteni, a bútorrajz mellé már a konnektorok kiosztását kell odatenni.',
+'Our Projekt K01 design specifies a 224 cm sofa, an 80 cm round coffee table and a bespoke desk with storage under the window. A rendering helps compare finishes. To see whether a laptop can actually be plugged in at the desk, read the furniture plan alongside the socket layout.',
 'A bevásárlólista és a tervezési díj',
 'The shopping list and the design fee',
-'A Kárpát utcai kiírásban azt is megadtuk, milyen bútorlapból készüljön az ablak alatti tároló. A választásunk a Krono Satin 7045 SU volt. Ezzel már ugyanarra a felületre kérhet árat két asztalostól. A fenti 54 m²-es díjpélda a tervezést és a látványterveket fedezi. A legyártott bútort külön kell beárazni.',
-'Our Kárpát schedule specifies Krono Satin 7045 SU for the unit under the window. Two joiners can quote for the same material. The 54 m² fee example covers design and renderings. Manufacturing the furniture is a separate purchase.'
+'A Projekt K01 kiírásban azt is megadtuk, milyen bútorlapból készüljön az ablak alatti tároló. A választásunk a Krono Satin 7045 SU volt. Ezzel már ugyanarra a felületre kérhet árat két asztalostól. A fenti 54 m²-es díjpélda a tervezést és a látványterveket fedezi. A legyártott bútort külön kell beárazni.',
+'Our Projekt K01 schedule specifies Krono Satin 7045 SU for the unit under the window. Two joiners can quote for the same material. The 54 m² fee example covers design and renderings. Manufacturing the furniture is a separate purchase.'
 ]],
-['generalkivitelezo-vagy-szakemberek','main-contractor-or-trades','vamhaz-korut/gallery/furdo-mosdo','Vámház körút',[
+['generalkivitelezo-vagy-szakemberek','main-contractor-or-trades','vamhaz-korut/gallery/furdo-mosdo','Projekt V15',[
 'Generálkivitelező vagy külön szakemberek?',
 'One main contractor or separate trades?',
-'A Vámház körúton ugyanarra a néhány négyzetméterre került a konyha, a galériát tartó acélszerkezet és a csigalépcső. Ki mondhatja ki, hogy a konyhabútor mehet gyártásba?',
-'At Vámház körút the kitchen, steel mezzanine and spiral staircase share a few square metres. Who can tell the cabinetmaker it is safe to start production?',
+'A Projekt V15-ben ugyanarra a néhány négyzetméterre került a konyha, a galériát tartó acélszerkezet és a csigalépcső. Ki mondhatja ki, hogy a konyhabútor mehet gyártásba?',
+'At Projekt V15 the kitchen, steel mezzanine and spiral staircase share a few square metres. Who can tell the cabinetmaker it is safe to start production?',
 'A régi ajtó helyén most a konyha áll',
 'The kitchen occupies the old doorway',
 'A bontási képen keresse meg az ajtónyílást. Ha elhúzza a csúszkát, ugyanott már a konyha látszik. Az asztalosnak tudnia kell, hol fut majd a tartószerkezet. A villanyszerelőnek azt, hogy hová kerülnek a beépített gépek. A lépcső mellett pedig nyitott sütőajtóval is el kell férni.',
@@ -72,15 +72,15 @@ export const guides = [
 'Az ajánlatkéréskor mutasson rá egy ilyen részletre a saját alaprajzán. Kérdezze meg, ki ellenőrzi a méreteket gyártás előtt, és kit hívhat, ha a beszereléskor mégis ütközik két elem. Érdemes azt is leírni a szerződésben, hogy a javítást és az újbóli kiszállást milyen esetben ki fizeti.',
 'Point to one junction on your own plan. Ask who checks dimensions before production and whom to call if two items clash during fitting. Agree in writing who covers correction and a return visit in each case.'
 ]],
-['felujitas-idotartama','renovation-timeline','gozmozdony-utca/gallery/konyha-bejarat','Gőzmozdony utca',[
+['felujitas-idotartama','renovation-timeline','gozmozdony-utca/gallery/konyha-bejarat','Projekt G14',[
 'Mennyi ideig tart egy teljes lakásfelújítás?',
 'How long does a full renovation take?',
-'Az 55 m²-es Gőzmozdony utcai panel és a 60 m²-es Balázs Béla utcai lakás három hónap alatt készült el. A Vámház körúton 3+1 hónap alatt a teljes felújítás mellett egy új lakószintet is kialakítottunk.',
-'Our 55 m² Gőzmozdony utca panel flat and 60 m² Balázs Béla utca apartment each took three months. At Vámház körút we completed a full renovation and added a new level in 3+1 months.',
+'A Projekt G14 és a Projekt BB21 is három hónap alatt készült el. A Projekt V15-ben 3+1 hónap alatt a teljes felújítás mellett egy új lakószintet is kialakítottunk.',
+'Our 55 m² Projekt G14 panel flat and 60 m² Projekt BB21 apartment each took three months. At Projekt V15 we completed a full renovation and added a new level in 3+1 months.',
 'Egy 12 hetes ütemterv első két hete',
 'Weeks 1 and 2 of a sample 12-week schedule',
-'A következő ütemezés példa egy olyan lakásra, ahol nincs új galéria. Az első két hétre bontást és a feltárt vezetékek ellenőrzését tervezzük. A Gőzmozdony utcaihoz hasonló konyhához ekkorra már jó, ha megvan a sütő típusa és a mosogató helye. Ha csak a frissen festett fal előtt derül ki, hogy máshová kell a csatlakozás, visszahívhatjuk a festőt is.',
-'This example assumes there is no new mezzanine. Allow the first two weeks for strip-out and inspection of exposed services. For a kitchen like Gőzmozdony utca, decide on the oven model and sink position by this point. Discovering an outlet is in the wrong place once the walls are painted brings the decorator back.',
+'A következő ütemezés példa egy olyan lakásra, ahol nincs új galéria. Az első két hétre bontást és a feltárt vezetékek ellenőrzését tervezzük. A Projekt G14-hez hasonló konyhához ekkorra már jó, ha megvan a sütő típusa és a mosogató helye. Ha csak a frissen festett fal előtt derül ki, hogy máshová kell a csatlakozás, visszahívhatjuk a festőt is.',
+'This example assumes there is no new mezzanine. Allow the first two weeks for strip-out and inspection of exposed services. For a kitchen like Projekt G14, decide on the oven model and sink position by this point. Discovering an outlet is in the wrong place once the walls are painted brings the decorator back.',
 '3–8. hét · Mi kerül a burkolat mögé?',
 'Weeks 3–8 · Behind the tiles',
 'A szakemberek a végleges bútorozási terv alapján pontosítják a kiállásokat. A takarás előtt készüljenek fényképek. A vakolás, aljzatjavítás és burkolás idejét a helyszíni állapothoz és az anyagok előírt száradási idejéhez kell igazítani.',
@@ -90,11 +90,11 @@ export const guides = [
 'A festés és a padló után jöhet a bútorozás, a szerelvényezés, majd a próbák és a javítások. A munkalap végleges méretét gyakran csak az alsó szekrények beépítése után lehet levenni. Kérjen külön időpontot a mérésre és a beépítésre.',
 'In this programme painting and flooring precede fitted furniture, final fittings and snagging. A worktop may need templating after the base units are in place. Reserve separate dates for measurement and fitting.'
 ]],
-['panellakas-felujitas','panel-flat-renovation','gozmozdony-utca/gallery/haloszoba-uvegfal','Gőzmozdony utca',[
+['panellakas-felujitas','panel-flat-renovation','gozmozdony-utca/gallery/haloszoba-uvegfal','Projekt G14',[
 'Panellakás felújítása. Hol érdemes elkezdeni?',
 'Renovating a Budapest panel flat',
-'Az 55 m²-es Gőzmozdony utcai panelben három helyen is különösen fontos volt a pontos méretvétel. A nappaliban ágyat, a fürdőben mosógépet, a konyhában teljes gépsort kellett elhelyeznünk.',
-'Our 55 m² Gőzmozdony utca panel flat had three tight spots. We needed space for a bed beside the living room, a washing machine opposite the vanity and a full set of kitchen appliances.',
+'A Projekt G14 55 m²-es panellakásában három helyen is különösen fontos volt a pontos méretvétel. A nappaliban ágyat, a fürdőben mosógépet, a konyhában teljes gépsort kellett elhelyeznünk.',
+'Our 55 m² Projekt G14 panel flat had three tight spots. We needed space for a bed beside the living room, a washing machine opposite the vanity and a full set of kitchen appliances.',
 'Mit lát a kanapéról?',
 'What can you see from the sofa?',
 'A nappali ablakaival szemben kapott helyet az ágy. Ha ide tömör falat húzunk, elvesszük a hálórész természetes fényét. Ezért került üveg a kanapé mellé. Estére az ágyat egy mozdulattal el lehet takarni a függönnyel.',
@@ -108,11 +108,11 @@ export const guides = [
 'Az ablak alatt radiátor van, ezért a magas szekrényt a sarokba húztuk. A sütő, a főzőlap és a mosogató az ablakkal szembe került. Így a hátsó pultszakaszon maradt egy üres felület a főzéshez. Mielőtt megrendeli a bútort, rajzolja be a kávéfőzőt és az edényszárítót is. A terven üresnek látszó pult könnyen megtelik.',
 'We tucked a tall cabinet into the corner beside the radiator and placed the oven, hob and sink opposite the window. That left a clear run of worktop at the back. Mark the coffee machine and dish rack on the plan before ordering the cabinets. A counter that looks empty on paper fills up quickly.'
 ]],
-['nagypolgari-lakas','period-apartments','vamhaz-korut/gallery/nappali-ablakok','Vámház körút',[
+['nagypolgari-lakas','period-apartments','vamhaz-korut/gallery/nappali-ablakok','Projekt V15',[
 'Nagypolgári lakás felújítása. Mit érdemes megőrizni?',
 'What is worth keeping in a Budapest period apartment?',
-'A Vámház körúti lakásban a 4,6 méteres belmagasság és a magas ablakok adták a terv kiindulópontját. A régi, létrás galéria helyett új felső szintet alakítottunk ki.',
-'At Vámház körút the 4.6-metre ceiling and tall windows shaped the plan. A new upper level replaced a makeshift loft reached by ladder.',
+'A Projekt V15-ben a 4,6 méteres belmagasság és a magas ablakok adták a terv kiindulópontját. A régi, létrás galéria helyett új felső szintet alakítottunk ki.',
+'At Projekt V15 the 4.6-metre ceiling and tall windows shaped the plan. A new upper level replaced a makeshift loft reached by ladder.',
 'Ahol meghagytuk a teljes belmagasságot',
 'Where we kept the full ceiling height',
 'A sarokablakok előtt állva a plafonig belátni a nappalit. Ha az egész helyiség fölé galériát húzunk, ez a tér eltűnik. Inkább a konyha fölé tettük a második hálót. Így 21 m²-rel nőtt a használható terület, és az ablakok előtt még mindig elférnek a belógó gömblámpák.',
@@ -123,14 +123,14 @@ export const guides = [
 'For a mezzanine, check the landing, window opening and daylight below together. Mark finished floor levels and where you stand up beside the bed. The feasibility of an upper level is specific to the building.',
 'Amit a kész fotón már nem lát',
 'What the finished photograph hides',
-'A felső szintre a háló mellé mosdó, WC és szabadon álló kád is került. Az első vázlaton a kád helyét könnyű megváltoztatni. A lefolyó útját és a szerkezet terhelhetőségét viszont a szakági tervezőkkel együtt kell ellenőrizni. A Vámház körúton a vízvezetékeket és a villamos hálózatot is felújítottuk.',
-'The upper level also has a basin, WC and freestanding bath. Moving a bath on a sketch is easy. Its drainage route and structural load need checking with the relevant designers. At Vámház körút we also renewed the plumbing and wiring.'
+'A felső szintre a háló mellé mosdó, WC és szabadon álló kád is került. Az első vázlaton a kád helyét könnyű megváltoztatni. A lefolyó útját és a szerkezet terhelhetőségét viszont a szakági tervezőkkel együtt kell ellenőrizni. A Projekt V15-ben a vízvezetékeket és a villamos hálózatot is felújítottuk.',
+'The upper level also has a basin, WC and freestanding bath. Moving a bath on a sketch is easy. Its drainage route and structural load need checking with the relevant designers. At Projekt V15 we also renewed the plumbing and wiring.'
 ]],
-['egyszobasbol-nappali-halo','separate-sleeping-area','gozmozdony-utca/gallery/haloszoba-iroasztal','Gőzmozdony utca',[
+['egyszobasbol-nappali-halo','separate-sleeping-area','gozmozdony-utca/gallery/haloszoba-iroasztal','Projekt G14',[
 'Hogyan fér el külön háló és nappali egyetlen szobában?',
 'How to fit sleeping and living areas into one room',
-'A Gőzmozdony utcában a kanapé karfája mellett már az üvegfal kezdődik, mögötte az ágy. A háló így napközben kap fényt, este pedig el lehet húzni a függönyt.',
-'On Gőzmozdony utca the glass partition starts right beside the arm of the sofa. There is a bed behind it. The glass admits daylight and a curtain gives privacy at night.',
+'A Projekt G14-ben a kanapé karfája mellett már az üvegfal kezdődik, mögötte az ágy. A háló így napközben kap fényt, este pedig el lehet húzni a függönyt.',
+'In Projekt G14 the glass partition starts right beside the arm of the sofa. There is a bed behind it. The glass admits daylight and a curtain gives privacy at night.',
 'Először nézze meg, hová esik a fény',
 'Start with the daylight',
 'A nappali hármas ablaka a szoba túlsó oldalán van. A kanapé mellett az üveg egészen a padlóig ér, így az ágy mellől is át lehet látni a nappaliba. Ha az egyikük ugyanitt telefonál, miközben a másik már alszik, érdemes kipróbálni, mennyi hang jut át.',
@@ -141,14 +141,14 @@ export const guides = [
 'A wardrobe divider adds storage. A 60 cm deep unit can also take up the entire gap you wanted beside the bed. Tape out the bed frame and wardrobe on the floor and mark the edge of the bottom drawer when open.',
 'Mikor kerülne máshová az íróasztal?',
 'When should the desk move out?',
-'A Gőzmozdony utcában az íróasztal az erkélyajtós szobában áll. Ha egyetlen szoba van, és az egyikük sokáig dolgozik, a monitor inkább a függöny nappali felőli oldalára kerüljön. A széket is húzza ki a terven, különben könnyű elzárni az ágyhoz vezető utat.',
-'The desk in the Gőzmozdony flat is in the room with the balcony door. In a one-room home where someone works late, keep the monitor on the living room side of the curtain. Draw the chair pulled back to check that the path to bed stays clear.'
+'A Projekt G14-ben az íróasztal az erkélyajtós szobában áll. Ha egyetlen szoba van, és az egyikük sokáig dolgozik, a monitor inkább a függöny nappali felőli oldalára kerüljön. A széket is húzza ki a terven, különben könnyű elzárni az ágyhoz vezető utat.',
+'The desk in the Projekt G14 flat is in the room with the balcony door. In a one-room home where someone works late, keep the monitor on the living room side of the curtain. Draw the chair pulled back to check that the path to bed stays clear.'
 ]],
-['felujitas-erteknoveles','renovation-resale-value','balazs-bela-utca/gallery/nappali','Balázs Béla utca',[
+['felujitas-erteknoveles','renovation-resale-value','balazs-bela-utca/gallery/nappali','Projekt BB21',[
 'Mennyivel növeli a felújítás a lakás értékét?',
 'How much resale value could renovation add?',
-'Ha valaki többet adna a lakásáért felújítva, abból mennyi maradna ténylegesen Önnél? A Balázs Béla utcai loggián megmutatjuk, mit lehet érzékeltetni egy jól berendezett térrel, és mit érdemes külön kiszámolni.',
-'If a buyer paid more for your flat after renovation, how much would you keep? The loggia at Balázs Béla utca shows what furnishing can communicate in a photograph and what still needs to be calculated.',
+'Ha valaki többet adna a lakásáért felújítva, abból mennyi maradna ténylegesen Önnél? A Projekt BB21 loggián megmutatjuk, mit lehet érzékeltetni egy jól berendezett térrel, és mit érdemes külön kiszámolni.',
+'If a buyer paid more for your flat after renovation, how much would you keep? The loggia at Projekt BB21 shows what furnishing can communicate in a photograph and what still needs to be calculated.',
 'Először a jelenlegi állapotot árazza be',
 'Value the apartment as it stands',
 'Azonos mikrokörnyékről, hasonló házból, emeletről és méretből gyűjtsön példákat. Jegyezze fel, melyikhez tartozik lift, erkély vagy utcai kilátás. A hirdetési ár támpont, a végleges vételár ettől eltérhet.',
@@ -159,18 +159,18 @@ export const guides = [
 'Assume a sale at HUF 58 million today or 70 million after renovation. Subtract 9 million for works and another million in incremental costs. That leaves 2 million before tax. A sale at 68 million wipes out the difference.',
 'Mit mutat meg egy asztal a loggián?',
 'What does a table on a loggia tell a buyer?',
-'A Balázs Béla utcában a 60 m²-es lakáshoz 15 m²-es loggia tartozik. Az étkezőasztal és a függőfotel mellett rögtön érthető, mire elég ez a hely. Ha a vevőnek elsősorban ezt nehéz elképzelnie, kezdje egy berendezett fotóval. A képekből önmagukban nem derül ki, mennyivel fizetne többet érte.',
-'Our 60 m² Balázs Béla utca flat has a 15 m² loggia. A dining table and hanging chair make the size easier to grasp. If the main question is how much fits, start with a furnished photo. The images alone cannot tell you what premium a buyer would pay.'
+'A Projekt BB21-ben a 60 m²-es lakáshoz 15 m²-es loggia tartozik. Az étkezőasztal és a függőfotel mellett rögtön érthető, mire elég ez a hely. Ha a vevőnek elsősorban ezt nehéz elképzelnie, kezdje egy berendezett fotóval. A képekből önmagukban nem derül ki, mennyivel fizetne többet érte.',
+'Our 60 m² Projekt BB21 flat has a 15 m² loggia. A dining table and hanging chair make the size easier to grasp. If the main question is how much fits, start with a furnished photo. The images alone cannot tell you what premium a buyer would pay.'
 ]],
-['felujitas-kulfoldrol','renovating-from-abroad','balazs-bela-utca/gallery/loggia','Balázs Béla utca',[
+['felujitas-kulfoldrol','renovating-from-abroad','balazs-bela-utca/gallery/loggia','Projekt BB21',[
 'Budapesti lakásfelújítás külföldről',
 'Managing a Budapest renovation from abroad',
-'Ön külföldön van, az asztalos pedig a gardrób jóváhagyását várja Budapesten. Mit kell látnia ahhoz, hogy nyugodtan rábólintson a gyártásra? Megmutatjuk a Pecz Samu utcai lakás két rajzán.',
-'You are abroad and the joiner in Budapest is waiting for your approval. What do you need to see before signing off a wardrobe? Here are two views from our Pecz Samu utca design.',
+'Ön külföldön van, az asztalos pedig a gardrób jóváhagyását várja Budapesten. Mit kell látnia ahhoz, hogy nyugodtan rábólintson a gyártásra? Megmutatjuk a Projekt PS3 két rajzán.',
+'You are abroad and the joiner in Budapest is waiting for your approval. What do you need to see before signing off a wardrobe? Here are two views from our Projekt PS3 design.',
 'Mit kérünk Öntől az első egyeztetésre?',
 'What to send ahead of the first call',
-'A Pecz Samu utcában a helyszínen átbeszéltük a kívánságokat, lemértük a helyiségeket, fotóztunk és videóztunk. A tulajdonosoktól egy alaprajzot és néhány nekik tetsző képet kértünk. Ha Ön nincs itthon, a bejáráshoz először azt egyeztetjük, ki tud beengedni minket, és mikor kapcsolódna be videón.',
-'On Pecz Samu utca we discussed the brief on site, took measurements, photographed the rooms and recorded video. We asked the owners for a floor plan and a few images they liked. If you are abroad, we first agree who can let us in and when you can join by video.',
+'A Projekt PS3-ban a helyszínen átbeszéltük a kívánságokat, lemértük a helyiségeket, fotóztunk és videóztunk. A tulajdonosoktól egy alaprajzot és néhány nekik tetsző képet kértünk. Ha Ön nincs itthon, a bejáráshoz először azt egyeztetjük, ki tud beengedni minket, és mikor kapcsolódna be videón.',
+'In Projekt PS3 we discussed the brief on site, took measurements, photographed the rooms and recorded video. We asked the owners for a floor plan and a few images they liked. If you are abroad, we first agree who can let us in and when you can join by video.',
 'Hat egyforma ajtó mögött háromféle tároló',
 'Six matching doors, three different interiors',
 'A három méter széles szekrény kívülről egységes. Balra hosszú kabátokat lehet akasztani, középen két rúdon rövidebb ruhák férnek el, jobbra polcok és fiókok vannak. Ha Önnek több hely kell a hosszú ruháknak, ezt a belső rajzon egyetlen jelöléssel meg tudja mutatni. Gyártás előtt kérje vissza a javított, dátummal ellátott rajzot és az esetleges árkülönbséget.',
@@ -180,11 +180,11 @@ export const guides = [
 'A videóhívásban kérje meg a helyszínen lévőt, hogy nyissa ki egymás után az ajtókat, és húzza ki a fiókokat. Ha egyet állítani kell, az egész szekrényről is készüljön fotó, bejelölve az érintett ajtót. Így a javításhoz elég elküldeni a képet és a megbeszélt határidőt.',
 'On the handover call, ask the person on site to open each door and pull out each drawer. If something needs adjusting, mark the door on a photo of the whole wardrobe and send it with the agreed correction date.'
 ]],
-['kulcsrakesz-lakas','turnkey-renovation','balazs-bela-utca/gallery/etkezo','Balázs Béla utca',[
+['kulcsrakesz-lakas','turnkey-renovation','balazs-bela-utca/gallery/etkezo','Projekt BB21',[
 'Mit tartalmaz a kulcsrakész lakásfelújítás?',
 'What does a turnkey renovation include?',
-'Egy felújított konyhában lehet kész a burkolat, a víz és a villany úgy is, hogy még sehol a bútor. A Gőzmozdony utcai lakás példáján megmutatjuk, mekkora összeg múlik azon, mit értünk kulcsrakész alatt.',
-'A kitchen can have finished tiles, plumbing and wiring with no cabinets in sight. Our Gőzmozdony utca project shows how much the definition of turnkey can change your budget.',
+'Egy felújított konyhában lehet kész a burkolat, a víz és a villany úgy is, hogy még sehol a bútor. A Projekt G14 példáján megmutatjuk, mekkora összeg múlik azon, mit értünk kulcsrakész alatt.',
+'A kitchen can have finished tiles, plumbing and wiring with no cabinets in sight. Our Projekt G14 shows how much the definition of turnkey can change your budget.',
 'A sütő helyétől az első vacsoráig',
 'From an oven outlet to the first dinner',
 'A képen a sütő a főzőlap alatt van. Ehhez kellett egy megfelelő elektromos kiállás, egy méretre készült bútorelem, maga a sütő és a bekötés. Ha az ajánlatban annyit lát, hogy „konyhai villanyszerelés”, kérdezzen rá a másik három tételre is.',
@@ -198,15 +198,15 @@ export const guides = [
 'Próbálja ki az ajtókat, a fiókokat, a csapokat és a világítást. Kérje el a kezelési útmutatókat, a felhasznált festékek színkódját és a fennmaradó javítások dátumát. Egy későbbi javítófestésnél különösen hasznos a pontos terméknév.',
 'Try doors, drawers, taps and lights. Collect manuals, paint codes and agreed dates for outstanding fixes. Having the exact paint product recorded makes touch-ups much simpler.'
 ]],
-['kivitelezo-valasztas','choosing-a-contractor','gozmozdony-utca/gallery/konyha-reszlet','Gőzmozdony utca',[
+['kivitelezo-valasztas','choosing-a-contractor','gozmozdony-utca/gallery/konyha-reszlet','Projekt G14',[
 'Hogyan válasszunk megbízható kivitelezőt Budapesten?',
 'How to choose a renovation contractor in Budapest',
 'Mutasson a kivitelezőnek egy mosdópultot a referenciái közül, és kérdezze meg, mi volt benne az árban. A válaszból gyakran többet megtud, mint két végösszegből.',
 'Pick a vanity from a contractor’s portfolio and ask what the price included. The answer can tell you more than comparing two totals.',
 'Mit jelent a fürdőszoba ára?',
 'What is included in a bathroom price?',
-'A Pecz Samu utcában két fürdőt újítottunk fel. Az egyik sorban a burkolatok és a szaniterek szerepeltek, a kivitelezés külön tétel volt. Ha az egyik ajánlat végösszegében benne van a mosdó és a csaptelep, a másikban pedig csak a felszerelésük, kérje el mindkét csapattól a terméklistát is.',
-'On Pecz Samu utca we renovated two bathrooms. Materials and fittings were priced separately from installation. If one quote covers the basin and tap while the other only covers fitting them, ask both teams for the product schedule.',
+'A Projekt PS3-ban két fürdőt újítottunk fel. Az egyik sorban a burkolatok és a szaniterek szerepeltek, a kivitelezés külön tétel volt. Ha az egyik ajánlat végösszegében benne van a mosdó és a csaptelep, a másikban pedig csak a felszerelésük, kérje el mindkét csapattól a terméklistát is.',
+'In Projekt PS3 we renovated two bathrooms. Materials and fittings were priced separately from installation. If one quote covers the basin and tap while the other only covers fitting them, ask both teams for the product schedule.',
 'Ki viszi le a bontott csempét?',
 'Who takes the old tiles downstairs?',
 'A „bontás” sor mellett nézze meg, ki zsákolja be a törmeléket, ki viszi le az emeletről, és ki gondoskodik az elszállításáról. Egy lift nélküli házban ez annyi külön munkát jelenthet, hogy az elsőre kedvezőbb ajánlat kerül végül többe.',
@@ -216,15 +216,15 @@ export const guides = [
 'Kérjen egy rövid mintát egy korábbi, személyes adatok nélküli módosításról. Legyen benne a feladat, az ár, a határidőre gyakorolt hatás és a jóváhagyás módja. Beszéljék meg azt is, ki érhető el a helyszínen, ha döntésre van szükség.',
 'Ask for an anonymised example showing the change, price, effect on timing and method of approval. Establish who can be reached on site when a decision is needed.'
 ]],
-['lakaskultura-vamhaz','lakaskultura-feature','vamhaz-korut/gallery/nappali-galeria','Vámház körút',[
-'A Vámház körúti lakás a Lakáskultúra 2027. márciusi számában',
-'Vámház körút in the March 2027 issue of Lakáskultúra',
-'A Lakáskultúra szerkesztősége a 2027. márciusi lapszámba tervezi a Project Olive bemutatását. A fotózás már lezajlott, az interjút februárra tervezik. Addig is megmutatjuk, mi változott a lakásban.',
-'The editors of Lakáskultúra have scheduled Project Olive for their March 2027 issue. The photo shoot is complete and the interview is planned for February. Here is our own look at the renovation.',
+['lakaskultura-vamhaz','lakaskultura-feature','vamhaz-korut/gallery/nappali-galeria','Projekt V15',[
+'A Projekt V15 a Lakáskultúra 2027. márciusi számában',
+'Projekt V15 in the March 2027 issue of Lakáskultúra',
+'A Lakáskultúra szerkesztősége a 2027. márciusi lapszámba tervezi a Projekt V15 bemutatását. A fotózás már lezajlott, az interjút februárra tervezik. Addig is megmutatjuk, mi változott a lakásban.',
+'The editors of Lakáskultúra have scheduled Projekt V15 for their March 2027 issue. The photo shoot is complete and the interview is planned for February. Here is our own look at the renovation.',
 'Egy ajtó helyén ma a konyha áll',
 'A kitchen where a doorway once stood',
-'A Kálvin tér közelében, egy Ybl Miklós tervezte sarokházban dolgoztunk. A bontáskor készült fotón még a régi ajtó helye látszik. Ugyanabból a nézőpontból ma a fehér konyhát, a kerek étkezőasztalt és a föléjük futó galériát látni.',
-'We worked in a corner building near Kálvin tér designed by Miklós Ybl. A photograph taken during demolition shows the old doorway. From the same spot today you see the white kitchen, round dining table and mezzanine above.',
+'Egy belvárosi sarokházban dolgoztunk. A bontáskor készült fotón még a régi ajtó helye látszik. Ugyanabból a nézőpontból ma a fehér konyhát, a kerek étkezőasztalt és a föléjük futó galériát látni.',
+'We worked in a period building in Budapest. A photograph taken during demolition shows the old doorway. From the same spot today you see the white kitchen, round dining table and mezzanine above.',
 'Mit kezdjünk 4,6 méterrel?',
 'What to do with 4.6 metres of height?',
 'A régi galériára létra vezetett. Az átalakítás során új acélszerkezetű szint készült, amelyet csigalépcső köt össze a nappalival. A magas ablakok mellett megmaradt a nappali teljes belmagassága. Az elkészült lakásban két háló és két fürdő kapott helyet.',
@@ -240,13 +240,13 @@ export const guides = [
 for(const [hu,en,ref,copy] of [
 ['panel-55-m2-arak','55-sqm-panel-budget',5,[
 'Mire elég a keret egy 55 m²-es panelben?','Budgeting for a 55 m² panel flat',
-'Mennyit szánjon a kivitelezésre, és mennyit a berendezésre? A Gőzmozdony utcai 55 m²-es lakáson megmutatjuk, mi került a két tételbe.','How much should you allow for building work and how much for furnishing? Our 55 m² flat on Gőzmozdony utca shows what each part covers.',
+'Mennyit szánjon a kivitelezésre, és mennyit a berendezésre? A Projekt G14 55 m²-es lakáson megmutatjuk, mi került a két tételbe.','How much should you allow for building work and how much for furnishing? Our 55 m² flat in Projekt G14 shows what each part covers.',
 'Mit érdemes megtartani a régi lakásból?','What could you keep from your old flat?',
-'A Gőzmozdony utcai lakást három hónap alatt újítottuk fel és rendeztük be. Ha Önnek van már étkezőasztala, kanapéja vagy mosógépe, mérje le őket, mielőtt újakat választ. Mi az első bejáráson azt is megnézzük, hogy az ablakokat valóban cserélni kell-e.','We renovated and furnished this flat in three months. If you already own a table, sofa or washing machine, measure them before choosing replacements. At the first visit we also check whether the windows really need replacing.',
+'A Projekt G14 felújítása és berendezése három hónapig tartott. Ha Önnek van már étkezőasztala, kanapéja vagy mosógépe, mérje le őket, mielőtt újakat választ. Mi az első bejáráson azt is megnézzük, hogy az ablakokat valóban cserélni kell-e.','We renovated and furnished this flat in three months. If you already own a table, sofa or washing machine, measure them before choosing replacements. At the first visit we also check whether the windows really need replacing.',
 'Miért kisebb a kalkulátor első összege?','Why is the first calculator estimate lower?',
-'A kalkulátorban az alap teljes felújítást és a panelt kiválasztva a kivitelezésre kap becslést. A Gőzmozdony utcában ablakot is cseréltünk, és az ágy mellé egyedi üvegfal készült. Ezeket a fenti táblázat első sorába már beleszámoltuk. A konyha és a berendezés a második sorban szerepel.','The standard panel renovation estimate covers the basic works. At Gőzmozdony utca we also replaced windows and added a bespoke glass partition beside the bed. These are included in the first row above. The kitchen and furnishing are in the second row.',
+'A kalkulátorban az alap teljes felújítást és a panelt kiválasztva a kivitelezésre kap becslést. A Projekt G14-ben ablakot is cseréltünk, és az ágy mellé egyedi üvegfal készült. Ezeket a fenti táblázat első sorába már beleszámoltuk. A konyha és a berendezés a második sorban szerepel.','The standard panel renovation estimate covers the basic works. At Projekt G14 we also replaced windows and added a bespoke glass partition beside the bed. These are included in the first row above. The kitchen and furnishing are in the second row.',
 'A fürdő mellett a WC is számít','Include the separate WC',
-'A Gőzmozdony utcai WC-ben a vezetékek takarást kaptak. A tartály fölött két kis fehér szerelőajtót látni. Ha a költségvetésben csak burkolás szerepel, kérdezzen rá a takarófal és a nyílások kialakítására is.','The pipes in the separate WC were boxed in. Look for two small white access panels above the cistern. If the estimate only lists tiling, ask about the enclosure and access openings too.']],
+'A Projekt G14 WC-ben a vezetékek takarást kaptak. A tartály fölött két kis fehér szerelőajtót látni. Ha a költségvetésben csak burkolás szerepel, kérdezzen rá a takarófal és a nyílások kialakítására is.','The pipes in the separate WC were boxed in. Look for two small white access panels above the cistern. If the estimate only lists tiling, ask about the enclosure and access openings too.']],
 ['35-m2-berendezes','35-sqm-layout',7,[
 'Hogyan fér el egy külön háló 35 m²-en?','Making room for a bed in 35 m²',
 'Kétféleképpen is kijön a 260 centi egy 35 m²-es mintalakásban. Az egyik változatban az ágy mindkét oldalán marad hely, a másikban elfér mögötte egy gardrób. A különbség az ágy végénél derül ki.','Two layouts for a hypothetical 35 m² flat both need 260 cm. One gives access on either side of the bed. The other fits a wardrobe behind it. The difference shows up at the foot of the bed.',
@@ -255,19 +255,19 @@ for(const [hu,en,ref,copy] of [
 'Második változat ugyanarra a 260 centire','A second use for the same 260 cm',
 'Fordítsa el az ágyat negyed fordulattal. Egy 60 cm mély szekrény és egy 200 cm hosszú ágy együtt már 260 cm. Ha az ágy végén vezetne az út az ablakhoz, ebben az irányban egy centi sem maradt rá. A szekrényajtónak a túloldalon kell helyet találni.','Turn the bed a quarter turn. A 60 cm deep wardrobe and a 200 cm long bed use all 260 cm. If the path to the window runs past the foot, there is no space left for it. The wardrobe doors also need clearance on the other side.',
 'És ha a tárolónak máshol van helye?','What if storage fits elsewhere?',
-'A képen a Gőzmozdony utcai, 55 m²-es lakás látható. A megoldást kisebb térben is érdemes kipróbálni. Az ágyat üvegfal és függöny választja el a nappalitól. Mielőtt megrendelné az üveget, jelölje ki a helyét a padlón, majd vigyen végig egy teli ruháskosarat az ágytól a fürdőig.','The photo shows our larger, 55 m² Gőzmozdony utca flat. Glass and a curtain separate the bed from the sitting area. To test the idea in a smaller room, mark the glass line on the floor and carry a full laundry basket from the bed to the bathroom.']],
+'A képen a Projekt G14 55 m²-es lakása látható. A megoldást kisebb térben is érdemes kipróbálni. Az ágyat üvegfal és függöny választja el a nappalitól. Mielőtt megrendelné az üveget, jelölje ki a helyét a padlón, majd vigyen végig egy teli ruháskosarat az ágytól a fürdőig.','The photo shows our larger, 55 m² Projekt G14 flat. Glass and a curtain separate the bed from the sitting area. To test the idea in a smaller room, mark the glass line on the floor and carry a full laundry basket from the bed to the bathroom.']],
 ['felujitas-10-20-30-millio','renovating-on-10-20-30-million',1,[
 'Lakásfelújítás 10, 20 vagy 30 millió forintból','Renovating with 10, 20 or 30 million forints',
 'Egy 50 m²-es, hagyományos építésű lakásra számolunk. A teljes keret tizedét félretesszük, így 9, 18 vagy 27 millió forintot költhetünk el előre.','We use a 50 m², non-panel flat as an example. Setting aside a tenth of each budget leaves HUF 9, 18 or 27 million to commit to the work.',
 '10 millióból mi legyen az első?','Where to start with 10 million',
 'A 9 millió forintos munkakeretből egy átlagos fürdő és konyha kivitelezésére együtt bruttó 3,9–5,6 milliót számolunk, ha a helyükön maradnak. Így 3,4–5,1 millió marad többek között konyhabútorra, gépekre és a többi szobára. Az egész lakás alapfelújítása 14,5 milliótól indulna.','Allow HUF 3.9–5.6 million gross from the HUF 9 million for work on a typical bathroom and kitchen in their current positions. That leaves HUF 3.4–5.1 million for cabinetry, appliances and the other rooms. A standard full renovation starts at HUF 14.5 million.',
 '20 milliónál hol a határ?','What fits into 20 million?',
-'Az alap teljes felújítás bruttó 14,5–16,5 millió Ft. A 18 milliós keretből így 1,5–3,5 millió marad. A Gőzmozdony utcaihoz hasonló, teljesen berendezett otthonhoz ebből már szűkös lenne a keret. Melyik bútort tartaná meg, ha az ablakokat is cserélni kellene?','Standard work costs an estimated HUF 14.5–16.5 million gross, leaving HUF 1.5–3.5 million. That would be tight for a kitchen and full furnishing like Gőzmozdony utca. Which furniture would you keep if the windows needed replacing too?',
+'Az alap teljes felújítás bruttó 14,5–16,5 millió Ft. A 18 milliós keretből így 1,5–3,5 millió marad. A Projekt G14-hez hasonló, teljesen berendezett otthonhoz ebből már szűkös lenne a keret. Melyik bútort tartaná meg, ha az ablakokat is cserélni kellene?','Standard work costs an estimated HUF 14.5–16.5 million gross, leaving HUF 1.5–3.5 million. That would be tight for a kitchen and full furnishing like Projekt G14. Which furniture would you keep if the windows needed replacing too?',
 '30 millióból belefér a prémium kivitel?','Does HUF 30 million cover a premium renovation?',
 'A prémium kivitelezés 50 m²-en bruttó 25–32,5 millió Ft. A tartalék után megmaradó 27 millióból az alsó áron 2 millió marad, a felső áron 5,5 millió hiányzik. Ha egyedi konyhát szeretne, előbb kérjen rá árat, és azután válasszon burkolatot a fennmaradó összegből.','For 50 m², premium work comes to HUF 25–32.5 million gross. With HUF 27 million available after contingency, that leaves HUF 2 million at the low end or a HUF 5.5 million shortfall at the top. Price any bespoke kitchen before choosing finishes from the balance.']],
 ['berendezes-butorokkal','furnishing-costs',10,[
 'Mennyibe kerül egy lakás berendezése bútorokkal együtt?','What does furnishing a flat cost including furniture?',
-'A 126 m²-es Pecz Samu utcai lakásban a hat tükrös ajtó mögötti gardróbtól a nappali világításáig megterveztük a berendezést. A rajzon megmutatjuk, miért kaphat két eltérő árat akár ugyanakkora szekrényre is.','In the 126 m² Pecz Samu utca apartment, we planned everything from the wardrobe behind six mirrored doors to the living room lighting. The drawing shows why two units of the same size can carry different prices.',
+'A Projekt PS3 126 m²-es lakásában a hat tükrös ajtó mögötti gardróbtól a nappali világításáig megterveztük a berendezést. A rajzon megmutatjuk, miért kaphat két eltérő árat akár ugyanakkora szekrényre is.','In the 126 m² Projekt PS3 apartment, we planned everything from the wardrobe behind six mirrored doors to the living room lighting. The drawing shows why two units of the same size can carry different prices.',
 'Mekkora kerettel érdemes ma számolni?','What budget would a similar home need today?',
 'Itt a bútorok mellett két fürdőt is felújítottunk, parkettát javítottunk és ajtókat cseréltünk. Ha az Ön lakásában ezekhez nem kell hozzányúlni, a második sor ad jobb támpontot. Abban az egyedi bútorok beépítése, a többi bútor és a világítás is szerepel.','This project included two bathrooms, parquet work and replacement doors. If you are keeping those items, the second row is a better guide. It covers installed joinery, other furniture and lighting.',
 'Miért kell belülről is lerajzolni egy gardróbot?','Why draw the inside of a wardrobe?',
@@ -276,27 +276,27 @@ for(const [hu,en,ref,copy] of [
 'Érdemes egyetlen szobával végigpróbálni az ajánlatot. Ha a gardrób elkészült, ki szereli fel a világítását? Ki hozza a matracot, és ki rakja össze az ágyat? A kulcsrakész berendezési díjunkban a szokásos szállítás és az összeszerelés már benne van. A bútorok vételárát és az egyedi asztalosmunkát külön árazzuk.','Walk through one room with the quote in hand. Who fits the wardrobe lighting? Who brings the mattress and assembles the bed? Our turnkey furnishing fee includes standard delivery and assembly. Furniture purchases and bespoke joinery are priced separately.']],
 ['tiz-felujitasi-hiba','ten-renovation-checks',3,[
 'Tíz felújítási hiba, amit még a terven kiszúrhat','Ten renovation mistakes to catch on paper',
-'Nyissa meg az alaprajzot, és pipálja ki, amit már ellenőrzött. A Gőzmozdony utcai konyhától a Balázs Béla utcai hálóig saját munkáinkon mutatjuk meg, hol érdemes újra mérni.','Take out your floor plan and tick off what you have checked. From the Gőzmozdony kitchen to the Balázs Béla bedroom, our projects show where a second measurement helps.',
+'Nyissa meg az alaprajzot, és pipálja ki, amit már ellenőrzött. A Projekt G14 konyhától a Projekt BB21 hálóig saját munkáinkon mutatjuk meg, hol érdemes újra mérni.','Take out your floor plan and tick off what you have checked. From the Projekt G14 kitchen to the Projekt BB21 bedroom, our projects show where a second measurement helps.',
 'Konyha és étkező','Kitchen and dining',
-'A Gőzmozdony utcai képen a sütő ajtaja a keskeny konyha közepe felé nyílik. Az alaprajzon ugyanitt egy zárt szekrénysort látna.','In the Gőzmozdony kitchen the oven opens into a narrow aisle. On a plan you would normally see a closed row of units.',
+'A Projekt G14 képen a sütő ajtaja a keskeny konyha közepe felé nyílik. Az alaprajzon ugyanitt egy zárt szekrénysort látna.','In the Projekt G14 kitchen the oven opens into a narrow aisle. On a plan you would normally see a closed row of units.',
 'Háló és fürdő','Bedroom and bath',
-'A Balázs Béla utcában kárpitozott ágy került a hálóba. A fejtámla széle jóval közelebb érhet a kapcsolóhoz, mint maga a matrac.','We used an upholstered bed at Balázs Béla utca. The edge of the headboard can sit much closer to a switch than the mattress does.',
+'A Projekt BB21-ben kárpitozott ágy került a hálóba. A fejtámla széle jóval közelebb érhet a kapcsolóhoz, mint maga a matrac.','We used an upholstered bed at Projekt BB21. The edge of the headboard can sit much closer to a switch than the mattress does.',
 'Mielőtt eltakarják vagy kiszállítják','Before the walls close or delivery arrives',
-'A Kárpát utcai kapcsolóterven még mindent látni. A fal lezárása után már csak a szerelvények maradnak szem előtt.','You can read every socket location on the Kárpát utca electrical layout. Once the walls are closed, only the fittings are visible.']]
+'A Projekt K01 kapcsolóterven még mindent látni. A fal lezárása után már csak a szerelvények maradnak szem előtt.','You can read every socket location on the Projekt K01 electrical layout. Once the walls are closed, only the fittings are visible.']]
 ])guides.push([hu,en,guides[ref][2],guides[ref][3],copy]);
 guides.push(
-['ferencvaros-lakasfelujitas','district-ix-renovation',guides[12][2],'Vámház körút',[
+['ferencvaros-lakasfelujitas','district-ix-renovation',guides[12][2],'Projekt V15',[
 'Lakásfelújítás a IX. kerületben – két ferencvárosi otthon','Renovation in District IX – two Ferencváros homes',
-'A Vámház körúton 58 m²-ből 79 m² lett. A Balázs Béla utcában a 60 m²-es alaprajzhoz hozzá sem nyúltunk. Ott a 15 m²-es loggián találtunk helyet még egy étkezőnek.','Vámház körút grew from 58 to 79 m². At Balázs Béla utca we kept the 60 m² floor plan intact and used the 15 m² loggia for a second dining area.',
-'Vámház körút · mi kerüljön a konyha fölé?','Vámház körút · above the kitchen',
+'A Projekt V15-ben 58 m²-ből 79 m² lett. A Projekt BB21-ben a 60 m²-es alaprajzhoz hozzá sem nyúltunk. Ott a 15 m²-es loggián találtunk helyet még egy étkezőnek.','Projekt V15 grew from 58 to 79 m². At Projekt BB21 we kept the 60 m² floor plan intact and used the 15 m² loggia for a second dining area.',
+'Projekt V15 · mi kerüljön a konyha fölé?','Projekt V15 · above the kitchen',
 'A konyha fölé helyezett hálóval az ablakok előtti nappali magas maradhatott. A galériát és a konyhát ugyanazon a metszeten érdemes megvizsgálni. A födém vastagsága és a lámpatestek belógása mindkét szint használatát befolyásolja.','Putting the bedroom above the kitchen preserved the tall living room beside the windows. Draw the kitchen and mezzanine in the same section to see how structure and lighting affect headroom on both levels.',
-'Balázs Béla utca · két étkező egy lakáshoz','Balázs Béla utca · two places for meals',
+'Projekt BB21 · két étkező egy lakáshoz','Projekt BB21 · two places for meals',
 'A konyha mellett kerek étkezőasztal áll. A loggiára kisebb étkezősarok és függőfotel került. Az alaprajzon a két asztalt a teraszajtóval együtt nézze meg. A konyhából egy tálcával is kényelmesen ki kell jutni.','A round table sits beside the kitchen. The loggia has a second dining spot and hanging chair. Look at both tables in relation to the balcony door. Could you carry a tray outside comfortably?',
 'Egy hónap különbség','One month apart',
-'A Balázs Béla utcában három hónap alatt elkészültünk a konyha, a fürdő és a burkolatok cseréjével, a berendezéssel együtt. A Vámház körúton 3+1 hónapig tartott a munka. Ott az új acélszerkezethez a csigalépcsőt, a konyhát és a felső szint vizes kiállásait is egymáshoz kellett igazítanunk.','The new kitchen, bathroom, finishes and furnishing took three months at Balázs Béla utca. Vámház körút took 3+1 months. The new steel structure had to work with the spiral stair, the kitchen and the service points upstairs.']],
-['kobanya-panel-felujitas','district-x-panel-renovation',guides[11][2],'Gőzmozdony utca',[
-'Panelfelújítás Kőbányán – a Gőzmozdony utcai lakás','A panel renovation in Kőbánya, District X',
-'Három hónap alatt készültünk el az 55 m²-es Gőzmozdony utcai panellel. Az ablak alatt maradt a radiátor, a nappaliból leválasztott ágyhoz pedig a kanapé mellől érkezik a fény.','We finished this 55 m² panel flat in three months. The radiator stayed beneath the kitchen window. The screened bed borrows daylight from the living room.',
+'A Projekt BB21-ben három hónap alatt elkészültünk a konyha, a fürdő és a burkolatok cseréjével, a berendezéssel együtt. A Projekt V15-ben 3+1 hónapig tartott a munka. Ott az új acélszerkezethez a csigalépcsőt, a konyhát és a felső szint vizes kiállásait is egymáshoz kellett igazítanunk.','The new kitchen, bathroom, finishes and furnishing took three months at Projekt BB21. Projekt V15 took 3+1 months. The new steel structure had to work with the spiral stair, the kitchen and the service points upstairs.']],
+['kobanya-panel-felujitas','district-x-panel-renovation',guides[11][2],'Projekt G14',[
+'Panelfelújítás Kőbányán – a Projekt G14','A panel renovation in Kőbánya, District X',
+'Három hónap alatt készültünk el az 55 m²-es Projekt G14 panellel. Az ablak alatt maradt a radiátor, a nappaliból leválasztott ágyhoz pedig a kanapé mellől érkezik a fény.','We finished this 55 m² panel flat in three months. The radiator stayed beneath the kitchen window. The screened bed borrows daylight from the living room.',
 'A konyhapult az ablakkal szemben fut','The worktop faces the window',
 'Húzza el a csúszkát, és figyelje a bal oldali falat. Az ablak és a radiátor előtt szabadon hagytuk a helyet. Jobbra került a sütő, a főzőlap és a mosogató. A pult a hátsó falon befordul, így ott is maradt egy szabad felület, ahová főzés közben le lehet pakolni.','Move the slider and watch the wall on the left. We left the window and radiator clear and put the oven, hob and sink on the right. The worktop turns the corner along the back wall, leaving a second surface for food preparation.',
 'Az üvegfal két oldala','On either side of the glass',
@@ -305,52 +305,52 @@ guides.push(
 'A konyhánál a bútorokat és a gépeket, a hálónál az üvegfalat, az ablaknál a cserét is jelölje meg, ha ezekre szüksége van. A külön WC-ben nálunk a burkoláson túl a strang takarását és a hozzáférést is meg kellett oldani. A projektoldalon együtt mutatjuk meg a felújítás és a berendezés irányárát.','List any kitchen cabinets and appliances, the glass screen and any replacement windows you need. Even our separate WC required an accessible enclosure around the riser as well as tiling. The project page shows a combined budget for works and furnishing.']]);
 
 guides.push(
-['felujitott-lakas-eladas-kiadas-megterules','renovated-apartment-sale-rental-payback','gozmozdony-utca/gallery/nappali','Gőzmozdony utca',[
+['felujitott-lakas-eladas-kiadas-megterules','renovated-apartment-sale-rental-payback','gozmozdony-utca/gallery/nappali','Projekt G14',[
 'Megéri felújítani a lakást eladás vagy kiadás előtt?',
 'Is it worth renovating a flat before selling or letting it?',
-'A Gőzmozdony utcai konyha fotóján rögtön látszik, mit kapna a vevő. De ha a lakást eladásra készíti fel, a teljes felújítás árát a várható többletbevétellel is össze kell vetni. Kiadásnál más a számítás.',
-'The Gőzmozdony kitchen photos show what a buyer would get. Before renovating to sell, compare the cost of the work with the likely increase in the sale price. For a rental, the calculation changes.',
+'A Projekt G14 konyha fotóján rögtön látszik, mit kapna a vevő. De ha a lakást eladásra készíti fel, a teljes felújítás árát a várható többletbevétellel is össze kell vetni. Kiadásnál más a számítás.',
+'The Projekt G14 kitchen photos show what a buyer would get. Before renovating to sell, compare the cost of the work with the likely increase in the sale price. For a rental, the calculation changes.',
 'Miért könnyebb eladni egy rendbe tett lakást?',
 'Why can a move-in-ready flat be easier to sell?',
 'A vevő látja, milyen állapotba költözne, és kevesebb költséget kell az első megtekintésen fejben megbecsülnie. Az ingatlan.com 2026. októberi budapesti adataiban a felújított, jó állapotú és újszerű társasházi lakások kínálati négyzetméterára 23%-kal magasabb volt a közepes és a felújítandó lakásokénál. Az állapotcsoportok összetétele is eltérhet. A saját lakásához azonos környékű, hasonló méretű és típusú ingatlanokat érdemes összevetni, és az alkuval is számolni.',
 'Buyers can see the condition they would move into and have fewer unknown costs to estimate during the viewing. In ingatlan.com’s October 2026 Budapest figures, asking prices per square metre were 23% higher for renovated, good-condition and nearly new flats than for average-condition flats and those needing work. The groups can differ in other ways. Compare homes of similar size and type in the same neighbourhood and allow for negotiation.',
 'Mikor térül meg eladásnál?',
 'When does the work pay back on a sale?',
-'A Gőzmozdony utcai lakásban a konyha mellett a fürdőt, a külön WC-t és a szobákat is felújítottuk. Ha az Ön lakásánál a vevőnek elsősorban az elhasználódott konyha jelent gondot, kérjen külön árat arra is. Így az eladás előtt mindkét változatnál össze tudja vetni a ráfordítást a várható ártöbblettel.',
-'At Gőzmozdony utca we renovated the bathroom, separate WC and rooms as well as the kitchen. If the kitchen is the main obstacle for buyers of your flat, get a separate price for that work. Compare the likely extra proceeds for each scope before deciding.',
+'A Projekt G14-ben a konyha mellett a fürdőt, a külön WC-t és a szobákat is felújítottuk. Ha az Ön lakásánál a vevőnek elsősorban az elhasználódott konyha jelent gondot, kérjen külön árat arra is. Így az eladás előtt mindkét változatnál össze tudja vetni a ráfordítást a várható ártöbblettel.',
+'At Projekt G14 we renovated the bathroom, separate WC and rooms as well as the kitchen. If the kitchen is the main obstacle for buyers of your flat, get a separate price for that work. Compare the likely extra proceeds for each scope before deciding.',
 'Kiadásnál a hónapok számítanak',
 'For letting, count the months',
 'A konyha képein látszik, hol fér el a sütő, és mennyi pult marad mellette. Kiadás előtt azt is érdemes végiggondolni, hogy egy meghibásodott gép külön cserélhető-e. A számoláshoz két hasonló környékbeli lakás bérleti díjával induljon. A kalkulátor a hirdetés feladásától számol, a munkák időtartamát kihagyja.',
 'The kitchen photos show the oven and the worktop beside it. For a rental, also consider whether a failed appliance can be replaced independently. Start with rents for two comparable properties nearby. The calculator starts on the listing date and excludes construction time.'
 ]],
-['berendezett-vagy-ures-lakas','furnished-or-empty-apartment','balazs-bela-utca/gallery/nappali','Balázs Béla utca',[
+['berendezett-vagy-ures-lakas','furnished-or-empty-apartment','balazs-bela-utca/gallery/nappali','Projekt BB21',[
 'Berendezve vagy üresen? Így érdemes eladni vagy kiadni a lakást',
 'Furnished or empty? How to present a flat for sale or rent',
-'A Balázs Béla utcai lakásban két helyen is le lehet ülni vacsorázni. Az egyik a konyha mellett van, a másik a loggián. Egy üres lakás fotóin a másodikat könnyű lenne észre sem venni.',
-'The Balázs Béla utca flat has two dining areas, one beside the kitchen and one on the loggia. The second would be easy to overlook in a photo of the empty flat.',
+'A Projekt BB21-ben két helyen is le lehet ülni vacsorázni. Az egyik a konyha mellett van, a másik a loggián. Egy üres lakás fotóin a másodikat könnyű lenne észre sem venni.',
+'The Projekt BB21 flat has two dining areas, one beside the kitchen and one on the loggia. The second would be easy to overlook in a photo of the empty flat.',
 'Mit lát az érdeklődő ugyanabban a szobában?',
 'What do viewers see in the same room?',
-'A Balázs Béla utcában a falak a helyükön maradtak. A nappaliba világos kanapét, fotelt és állólámpát tettünk, a konyha határára kerek asztalt. Aki a fotót nézi, látja, hogy az étkező mellett is elfér egy olvasósarok. Ha a régi sarokkanapé éppen ezt a helyet foglalja el, fotózás előtt érdemes kipróbálni a szobát nélküle.',
-'We kept the layout at Balázs Béla utca. A light sofa, armchair and floor lamp define the lounge and a round table sits beside the kitchen. The room clearly has space for reading as well as eating. If an old sectional hides that possibility, photograph the room without it as well.',
+'A Projekt BB21-ben a falak a helyükön maradtak. A nappaliba világos kanapét, fotelt és állólámpát tettünk, a konyha határára kerek asztalt. Aki a fotót nézi, látja, hogy az étkező mellett is elfér egy olvasósarok. Ha a régi sarokkanapé éppen ezt a helyet foglalja el, fotózás előtt érdemes kipróbálni a szobát nélküle.',
+'We kept the layout at Projekt BB21. A light sofa, armchair and floor lamp define the lounge and a round table sits beside the kitchen. The room clearly has space for reading as well as eating. If an old sectional hides that possibility, photograph the room without it as well.',
 'Eladáshoz elég lehet néhány kulcshelyiség',
 'For sale, a few key rooms can be enough',
 'Kezdje a nappalival, a hálóval és azzal a térrel, amelynek a funkciója az alaprajzból nehezen olvasható ki. A berendezés lehet részben meglévő vagy bérelt. A cél, hogy a fotók érthetően mutassák a tárolást, a közlekedést és a szobák használatát. Az amerikai NAR 2025-ös felmérésében a megkérdezett vevői ingatlanosok 83%-a szerint a staging segítette a vevőket abban, hogy otthonként képzeljék el az ingatlant. Ez amerikai szakmai felmérés. Budapesti ártöbbletet vagy eladási időt ebből nem lehet megjósolni.',
 'Start with the living room, main bedroom and spaces whose purpose is hard to read from the plan. Reuse or rent pieces where it makes sense. The photos should make storage, circulation and room use clear. In the US National Association of REALTORS® 2025 survey, 83% of responding buyers’ agents said staging made it easier to picture the property as a future home. That US survey does not predict a sale-price uplift or time on market for Budapest.',
 'Kiadásnál a célbérlő dönt a bútorokról',
 'For letting, furnish for the tenant you want',
-'A Gőzmozdony utcai lakásban az erkélyajtós szobában az ágy és a komód mellé íróasztal került. Egy otthonról dolgozó bérlőnek ezt a nézetet is megmutatnánk. Ha a bérlő saját ágyat hozna, inkább a szabad falfelület méretét érdemes megadni. A kalkulátorban csak azoknak a bútoroknak a vételárával és szállításával számoljon, amelyeket valóban megvenne.',
-'In the room with the balcony door on Gőzmozdony utca, a desk fits alongside the bed and chest of drawers. We would include this view for a tenant who works from home. If they have their own bed, the available wall length is more useful. Enter purchase and delivery costs only for pieces you would actually buy.'
+'A Projekt G14-ben az erkélyajtós szobában az ágy és a komód mellé íróasztal került. Egy otthonról dolgozó bérlőnek ezt a nézetet is megmutatnánk. Ha a bérlő saját ágyat hozna, inkább a szabad falfelület méretét érdemes megadni. A kalkulátorban csak azoknak a bútoroknak a vételárával és szállításával számoljon, amelyeket valóban megvenne.',
+'In the room with the balcony door in Projekt G14, a desk fits alongside the bed and chest of drawers. We would include this view for a tenant who works from home. If they have their own bed, the available wall length is more useful. Enter purchase and delivery costs only for pieces you would actually buy.'
 ]]);
 
-guides.push(['vamhaz-korut-felujitas-3-plusz-1-honap','vamhaz-korut-renovation-timeline','vamhaz-korut/gallery/nappali-konyha','Vámház körút',[
-'Hogyan készült el a Vámház körúti lakás 3+1 hónap alatt?',
-'How we renovated Vámház körút in 3+1 months',
+guides.push(['vamhaz-korut-felujitas-3-plusz-1-honap','vamhaz-korut-renovation-timeline','vamhaz-korut/gallery/nappali-konyha','Projekt V15',[
+'Hogyan készült el a Projekt V15 3+1 hónap alatt?',
+'How we renovated Projekt V15 in 3+1 months',
 'Az 58 m²-es lakásból 79 m²-es, kéthálós otthon lett. Új acélgalériát építettünk, kicseréltük a vezetékeket, és a régi ajtó helyére került a konyha. Hogy fért ez bele 3+1 hónapba? Szerintem rengeteget számított, hogy szinte folyton ott voltam.',
 'We turned a 58 m² flat into a 79 m² home with two bedrooms. We built a steel mezzanine, renewed the services and put the kitchen where a doorway used to be. How did that fit into 3+1 months? Being there almost every day made a huge difference.',
 'Ha hiányzott egy szelep, elmentem érte az OBI-ba',
 'If a valve was missing, I went to OBI',
-'El lehet tölteni egy fél napot azzal, hogy telefonálgatunk, ki tud elmenni egy alkatrészért. A Vámház körúton, ha épp egy szelep hiányzott, még aznap el tudtam menni érte az OBI-ba. Ő addig haladhatott a többi dolgával.',
-'It is easy to lose half a day calling around to see who can pick up a part. I was on site most of the time at Vámház körút. If a valve was missing, I could get it from OBI that day while the plumber got on with other jobs.',
+'El lehet tölteni egy fél napot azzal, hogy telefonálgatunk, ki tud elmenni egy alkatrészért. A Projekt V15-ben, ha épp egy szelep hiányzott, még aznap el tudtam menni érte az OBI-ba. Ő addig haladhatott a többi dolgával.',
+'It is easy to lose half a day calling around to see who can pick up a part. I was on site most of the time at Projekt V15. If a valve was missing, I could get it from OBI that day while the plumber got on with other jobs.',
 '„Ezt még meg kell kérdezni a tulajdonostól.”',
 '“We need to ask the owner first.”',
 'Ez az a mondat, ami után könnyen megáll egy felújítás. A tulajdonos dolgozik, este ér rá megnézni a fotót. Akkor derül ki, hogy nem egészen érti, mit lát rajta. Másnap újra telefonálunk. Mire megszületik a döntés, a szakember már máshol dolgozik.',

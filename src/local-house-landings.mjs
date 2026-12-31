@@ -68,15 +68,15 @@ const local = [
 ];
 
 const housePhotos = {
-  G13:['balazs-bela-utca/gallery/etkezo-konyha','BB21 · az étkező és a konyha kapcsolata'],
-  G14:['balazs-bela-utca/gallery/etkezo-konyha','BB21 · világos étkező a konyha mellett'],
-  G15:['balazs-bela-utca/after/konyha','BB21 · a konyha felújítás után'],
-  G16:['balazs-bela-utca/gallery/furdo-kad','BB21 · a kész fürdő'],
-  G17:['gozmozdony-utca/after/konyha','G14 · a felújított konyha'],
-  G18:['balazs-bela-utca/gallery/etkezo','BB21 · hely a közös vacsorákhoz'],
-  G19:['balazs-bela-utca/gallery/etkezo','BB21 · fa és kárpit az étkezőben'],
-  G20:['gozmozdony-utca/gallery/haloszoba-iroasztal','G14 · az ablak mellé tervezett íróasztal'],
-  G21:['balazs-bela-utca/gallery/olvasosarok','BB21 · olvasófény a fotelnél']
+  G13:['balazs-bela-utca/gallery/etkezo-konyha','Projekt BB21 · az étkező és a konyha kapcsolata'],
+  G14:['balazs-bela-utca/gallery/etkezo-konyha','Projekt BB21 · világos étkező a konyha mellett'],
+  G15:['balazs-bela-utca/after/konyha','Projekt BB21 · a konyha felújítás után'],
+  G16:['balazs-bela-utca/gallery/furdo-kad','Projekt BB21 · a kész fürdő'],
+  G17:['gozmozdony-utca/after/konyha','Projekt G14 · a felújított konyha'],
+  G18:['balazs-bela-utca/gallery/etkezo','Projekt BB21 · hely a közös vacsorákhoz'],
+  G19:['balazs-bela-utca/gallery/etkezo','Projekt BB21 · fa és kárpit az étkezőben'],
+  G20:['gozmozdony-utca/gallery/haloszoba-iroasztal','Projekt G14 · az ablak mellé tervezett íróasztal'],
+  G21:['balazs-bela-utca/gallery/olvasosarok','Projekt BB21 · olvasófény a fotelnél']
 };
 export default local.map(({base,first,...page}) => {
   const parent = regional.find(h => h.id === base);

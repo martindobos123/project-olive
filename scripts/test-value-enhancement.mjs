@@ -1,33 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { preparationFee, preparationOutcome } from '../src/assets/value-enhancement.mjs';
 const read = p => readFileSync(new URL('../'+p,import.meta.url),'utf8');
 
-test('gross commission applies to the whole sale price, including the minimum boundary',()=>{
-  assert.equal(preparationFee(40e6),1_500_000);
-  assert.equal(preparationFee(49e6),1_500_000);
-  assert.equal(preparationFee(50e6),1_500_000);
-  assert.equal(preparationFee(51e6),1_530_000);
-  assert.equal(preparationFee(60e6),1_800_000);
-  assert.equal(preparationFee(100e6),3_000_000);
-  assert.equal(preparationFee(60_000_019),1_800_001);
-});
-test('missing and invalid sale prices do not produce a commission',()=>{
-  for(const n of [undefined,null,NaN,Infinity,-Infinity,0,-1,'60000000']) assert.equal(preparationFee(n),null);
-});
-test('owner keeps the price increase after the gross commission on the full sale price',()=>{
-  assert.deepEqual(preparationOutcome(60e6,65e6),{uplift:5e6,fee:1_950_000,extra:3_050_000});
-  assert.deepEqual(preparationOutcome(40e6,45e6),{uplift:5e6,fee:1_500_000,extra:3_500_000});
-});
-test('unchanged or lower prices show the full negative difference without concealing the fee',()=>{
-  assert.deepEqual(preparationOutcome(60e6,60e6),{uplift:0,fee:1_800_000,extra:-1_800_000});
-  assert.deepEqual(preparationOutcome(60e6,59e6),{uplift:-1e6,fee:1_770_000,extra:-2_770_000});
-  for(const n of [undefined,null,NaN,Infinity,0,-1,'60000000']) {
-    assert.equal(preparationOutcome(n,65e6),null);
-    assert.equal(preparationOutcome(60e6,n),null);
-  }
-});
 test('both languages expose discoverable, indexable pages with matching FAQ and accessible enquiry forms',()=>{
   for(const [route,other,home,services,privacy] of [
     ['/erteknoveles/','/en/sale-preparation/','index.html','szolgaltatasok/index.html','adatkezeles/index.html'],
@@ -52,10 +27,41 @@ test('both languages expose discoverable, indexable pages with matching FAQ and 
     }
     assert.ok(html.includes('name="_honey"'));
     assert.ok(html.includes('role="status" aria-live="polite"'));
-    assert.ok(read(privacy).includes(route.startsWith('/en')?'sale-preparation':'értéknövelési'));
+    assert.ok(read(privacy).includes(route.startsWith('/en')?'sale-preparation':'Home Staging'));
     assert.ok(html.indexOf('id="value-faq-title"')<html.indexOf('id="egyeztetes"'));
-    // Integer controls avoid presenting a fractional million as a step.
-    assert.match(html, /type="range" min="10" max="300" step="1"/);
-    assert.match(html, /type="number" min="10" max="300" step="1"/);
+    assert.doesNotMatch(html,/jutalék|saját költség|data-preparation-fee|after commission|we pay upfront|pay after selling/i);
+    assert.ok(html.includes('Home Staging')&&html.includes('hs-area')&&html.includes('hs-purpose'));
+    assert.match(html,/fix négyzetméterár|fixed rate per square metre/i);
   }
+});
+test('both languages show four work types with PS3 last and no homepage prices',()=>{
+ for(const root of ['','en/']){
+  const home=read(root+'index.html'),work=read(root+(root?'projects':'projektek')+'/index.html');
+  for(const page of [home,work]){
+   assert.deepEqual([...page.matchAll(/class="p-code">(?:Projekt|Project) (\w+)</g)].map(m=>m[1]),['V15','G14','BB21','PS3']);
+   assert.doesNotMatch(page,/Vámház|Gőzmozdony|Balázs Béla|Pecz Samu|Kárpát utca|Köki|vamhaz|gozmozdony|balazs-bela|pecz-samu/i);
+  }
+  assert.doesNotMatch(home,/Négy projekt bruttó irányára|Gross estimates for four projects|52,2 millió|project-costs__grid/);
+  assert.match(work,/id="projekt-koltseg"/);
+ }
+});
+test('full and partial work are distinct, six steps have anonymised plans and local calculator',()=>{
+ const html=read('lakasfelujitas-budapest/index.html');
+ assert.ok(html.indexOf('id="teljes"')<html.indexOf('id="reszleges"')&&html.indexOf('id="reszleges"')<html.indexOf('id="ufquick"'));
+ assert.equal((html.match(/<details name="build-walk"/g)||[]).length,6);
+ assert.equal((html.match(/data-mode="slider"/g)||[]).length,2);
+ for(const plan of ['bontas','alaprajz','legtechnika','villany','viz','galeria'])assert.ok(html.includes('href="/images/plans/v15/'+plan+'.webp"'));
+});
+test('design walkthrough comes before the PS3 cost section',()=>{
+ for(const path of ['lakberendezes/','en/interior-design/']){
+  const html=read(path+'index.html'),plans=html.indexOf('id="id-walk-title"');
+  assert.ok(plans>0&&plans<html.indexOf('id="projekt-koltseg-title"'));
+ }
+});
+test('old project paths have safe on-site redirects',()=>{
+ for(const slug of ['vamhaz-korut','balazs-bela-utca','pecz-samu-utca','gozmozdony-utca']){
+  const old=read('projektek/'+slug+'/index.html');
+  assert.match(old,/https:\/\/urbanflipstudio.com\/projektek\/[a-z0-9]+\//);
+  assert.doesNotMatch(old,/content="0; url=\/\//);
+ }
 });

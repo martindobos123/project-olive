@@ -14,7 +14,19 @@ import { Header, Footer, ConsentBanner, LangSwitch, esc, img } from '../src/comp
 import { LANGS, setLang, href, t } from '../src/i18n.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+// The older site, bookmarks and past e-mails use descriptive slugs. Public
+// markup, static assets and newly generated links only use portfolio codes.
+const publicPath = str => str.replaceAll('vamhaz-korut','v15').replaceAll('vamhaz','v15')
+  .replaceAll('balazs-bela-utca','bb21').replaceAll('gozmozdony-utca','g14')
+  .replaceAll('pecz-samu-utca','ps3').replaceAll('pecz-samu','ps3').replaceAll('karpat','k01');
+const redirects = new Map();
 const out = (rel, content) => {
+  const clean = publicPath(rel);
+  if(rel!==clean && rel.endsWith('/index.html'))redirects.set(rel,'/'+clean.replace(/^\/+/, '').slice(0,-10));
+  rel=clean;
+  content=publicPath(content);
+  if(/^\/?en\//.test(rel))content=content.replace(/Projekt (V15|G14|BB21|PS3|K01)\b/g,'Project $1');
+
   const p = join(ROOT, rel);
   mkdirSync(dirname(p), { recursive: true });
   writeFileSync(p, content);
@@ -42,6 +54,7 @@ const assetSrc = {
   'ps3.css': readFileSync(join(ROOT,'src/assets/ps3.css'),'utf8'),
   'lead-attribution.js': readFileSync(join(ROOT,'src/assets/lead-attribution.js'),'utf8'),
   'projects.css': readFileSync(join(ROOT,'src/assets/projects.css'),'utf8'),
+  'studio-pages.css':readFileSync(join(ROOT,'src/assets/studio-pages.css'),'utf8'),
   'home.css': readFileSync(join(ROOT,'src/assets/home.css'),'utf8'),
   'campaign.css': readFileSync(join(ROOT,'src/assets/campaign.css'),'utf8'),
   'campaign.js': readFileSync(join(ROOT,'src/assets/campaign.js'),'utf8'),
@@ -71,8 +84,9 @@ const assetSrc = {
   // Régi /project-olive/ cím → projektoldal; a query stringet (pl. az OpenAI ?oppref=… attribúciós
   // paramétert) és a hash-t megőrzi, hogy a Pixel a céloldalon még lássa. A CSP tiltja az inline scriptet,
   // ezért külön fájl; JS nélkül a <noscript> meta-refresh visz tovább (query nélkül).
-  'redirect.js': `location.replace('/projektek/vamhaz-korut/' + location.search + location.hash);\n`,
+  'redirect.js': `const next = document.querySelector('link[rel="canonical"]'); if (next && new URL(next.href).pathname !== location.pathname) location.replace(new URL(next.href).pathname + location.search + location.hash);\n`,
 };
+for(const file of Object.keys(assetSrc))if(file.endsWith('.js'))assetSrc[file]=publicPath(assetSrc[file]);
 const assetVersion = content => createHash('sha1').update(content).digest('hex').slice(0, 8);
 assetSrc['quick.js'] = assetSrc['quick.js'].replace(
   './project-match.js',
@@ -149,9 +163,10 @@ ${(page.campaignAssets||page.path==='/en/services/renovation-for-overseas-owners
 ${page.key==='contact'&&lang==='hu'?`<link rel="stylesheet" href="${assets['quote-context.css']}"><script src="${assets['quote-context.js']}" data-endpoint="${calculatorEndpoint}" defer></script>\n`:''}<script src="${assets[isPaybackGuide(page)?'guide-measurement.js':'measurement.js']}" defer></script>
 ${page.investorAssets ? `<link rel="stylesheet" href="${assets['investor.css']}"><script type="module" src="${assets['investor.js']}"></script>` : ''}
 ${page.interiorAssets ? `<link rel="stylesheet" href="${assets['interior.css']}"><script type="module" src="${assets['interior.js']}"></script>` : ''}
-${page.valueAssets ? `<link rel="stylesheet" href="${assets['value.css']}"><script type="module" src="${assets['value.js']}"></script><script type="module" src="${assets['investor.js']}"></script>` : ''}
+${page.valueAssets ? `<link rel="stylesheet" href="${assets['value.css']}"><script type="module" src="${assets['investor.js']}"></script>` : ''}
 <script src="${assets['site.js']}" defer></script>
 ${page.jsonLd.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
+${page.key==='renovation'?`<link rel="stylesheet" href="${assets['interior.css']}">`:''}${['home','about','projects','renovation','valueEnhancement'].includes(page.key)?`<link rel="stylesheet" href="${assets['studio-pages.css']}">`:''}
 </head>
 <body>
 <a class="skip-link" href="#tartalom">${t({ hu: 'Ugrás a tartalomhoz', en: 'Skip to content' })}</a>
@@ -180,17 +195,20 @@ const calculator={path:'/lakasfelujitas-budapest/kalkulator/',title:'Lakásfelú
 out('lakasfelujitas-budapest/kalkulator/index.html',layout(calculator,'hu'));
 
 // régi útvonal → új projektoldal (a GitHub Pages nem tud szerveroldali 301-et)
-const target = '/projektek/vamhaz-korut/';
-out('project-olive/index.html', `<!DOCTYPE html>
-<html lang="hu"><head><meta charset="utf-8"><title>Átirányítás — Vámház körút</title>
+redirects.set('project-olive/index.html','/projektek/v15/');
+for(const [file,target] of redirects){
+ const en=file.startsWith('en/'),title=en?'Continue to the project':'Tovább az oldalra';
+ const dest=join(ROOT,file);
+ mkdirSync(dirname(dest),{recursive:true});
+ writeFileSync(dest,`<!DOCTYPE html>
+<html lang="${en?'en':'hu'}"><head><meta charset="utf-8"><title>${title} · Urban Flip Studio</title>
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,follow">
 <link rel="canonical" href="${site.url}${target}">
-<script src="${assets['redirect.js']}"></script>
+<script defer src="${assets['redirect.js']}"></script>
 <noscript><meta http-equiv="refresh" content="0; url=${target}"></noscript>
-</head><body><p>Az oldal elköltözött: <a href="${target}">Vámház körút – Project Olive</a>.</p></body></html>
-`);
-
+</head><body><p><a href="${target}">${title}</a></p></body></html>\n`);
+}
 const today = new Date().toISOString().slice(0, 10);
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
