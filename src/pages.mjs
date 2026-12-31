@@ -103,12 +103,16 @@ ${press()}
 <section class="section" aria-labelledby="intro-title"><div class="wrap split split--top home-intro__grid">
   <div>
     <span class="eyebrow">Urban Flip Studio</span>
-    <h2 id="intro-title">${t({ hu: 'A tervezéstől az átadásig számíthat ránk', en: 'From the first plans to handover' })}</h2>
+    <h2 id="intro-title">${t({ hu: 'Az alaprajzon 58 m². Mi 79-et láttunk benne.', en: 'The floor plan said 58 m². We saw room for 79.' })}</h2>
     <p class="lead">${t({
-      hu: 'Budapesten önálló lakberendezési tervezést, teljes generálfelújítást és kulcsrakész berendezést is vállalunk. Kérhet csak tervet, vagy a kivitelezést és a berendezést is ránk bízhatja. Velünk beszéli át a költségkeretet, az anyagokat és az ütemezést, és a munka során is velünk egyeztet. Ha a helyszínen új kérdés merül fel, elmondjuk, milyen lehetőségei vannak, és közösen döntünk.',
-      en: 'In Budapest, we offer standalone interior design, full renovation and turnkey furnishing. You can ask us for plans or entrust us with the construction and furnishing as well. You discuss the budget, materials and schedule directly with us, and we stay in touch throughout the work. If something unexpected comes up on site, we explain the options and decide together.',
+      hu: 'A konyha fölé építettünk még egy hálószobát. A nappaliban meghagytuk a 4,6 méteres belmagasságot, így a tér tágas és világos maradt.',
+      en: 'We built a second bedroom above the kitchen and kept the full 4.6-metre ceiling height in the living room so it still feels light and spacious.',
     })}</p>
-    <p class="mt-md"><a class="link-arrow" href="${href('contact')}">${t({ hu: 'Kérjen konzultációt', en: 'Request a consultation' })}</a></p>
+    <p class="lead">${t({
+      hu: 'Nálunk a lakberendező és a kivitelező már az első vázlaton együtt dolgozik. Így hamar kiderül, mi fér el a lakásában, és mi fér bele a keretébe.',
+      en: 'Our interior designer and builder work together from the first sketch. You know early on what will fit in your home and what will fit your budget.',
+    })}</p>
+    <p class="mt-md"><a class="link-arrow" href="${href('contact')}">${t({ hu: 'Beszéljünk az Ön lakásáról', en: 'Let’s talk about your home' })}</a></p>
   </div>
   <div class="ba-list ba-list--single">${BeforeAfterSlider({ ...projectBySlug['vamhaz-korut'].beforeAfter[0], room: { hu: 'Projekt V15 — bontás közben és készen', en: 'Projekt V15 — mid-demolition and finished' } })}</div>
 </div></section>
