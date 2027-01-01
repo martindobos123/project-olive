@@ -3,6 +3,7 @@
   if(/^#kalkulacio-[a-f0-9-]+\./i.test(location.hash))return; // Preserve the original calculator source, not a later visit.
   const key='ufs-ads-click:v1', qs=new URLSearchParams(location.search);
   const form=document.querySelector('form#contact-form');
+  const googleCampaign=/^ufs_g(?:0[1-9]|1\d|2[0-4])$/;
   const idPattern=/^[A-Za-z0-9][A-Za-z0-9_-]{9,240}$/;
   let ui,box,timer,handled=false;
   const toggleCalc=visible=>{
@@ -24,14 +25,14 @@
         const code=form?.querySelector('[data-campaign-id]')?.dataset.campaignId?.toLowerCase();
         if(['gclid','fbclid','utm_source','utm_campaign','wbraid','gbraid','oppref'].some(k=>qs.has(k))) {
           clear();
-          if(qs.get('utm_source')==='google'&&/^ufs_g(0[1-9]|1\d|2[0-2])$/.test(campaign)&&
+          if(qs.get('utm_source')==='google'&&googleCampaign.test(campaign)&&
              (!code||campaign==='ufs_'+code)&&click&&idPattern.test(click)) {
             sessionStorage.setItem(key,JSON.stringify({click,campaign,at:now,consent:c.at}));
           }
         }
       }
       const record=JSON.parse(sessionStorage.getItem(key));
-      if(!record||!idPattern.test(record.click)||!/^ufs_g(0[1-9]|1\d|2[0-2])$/.test(record.campaign)||
+      if(!record||!idPattern.test(record.click)||!googleCampaign.test(record.campaign)||
         record.consent!==c.at||!Number.isFinite(record.at)||record.at<c.at||record.at>now||now-record.at>=1800000){clear();return;}
       return record;
     } catch { clear(); }
@@ -73,7 +74,7 @@
       if(!cfg?.active||!cfg.revision||c?.analytics!==true||c.revision!==cfg.revision||a?.revision!==cfg.revision||
          !Number.isFinite(c.at)||c.at>now||now-c.at>=180*86400000||!Number.isFinite(a.at)||a.at<c.at||a.at>now||now-a.at>=1800000)return '';
       const k=a.utm_campaign;
-      if((a.utm_source==='google'&&/^ufs_g(0[1-9]|1\d|2[0-2])$/.test(k))||
+      if((a.utm_source==='google'&&googleCampaign.test(k))||
          (a.utm_source==='meta'&&/^ufs_f(0[1-9]|1\d|2[0-3])$/.test(k)))return k.slice(4).toUpperCase();
     }catch{}
     return '';
