@@ -56,16 +56,16 @@ export function LangSwitch(alternates, cls = 'lang-switch') {
 }
 
 function primaryNavigation(path) {
-  if (lang !== 'hu') return site.nav.map(item => navLink(item, path)).join('');
-
   const dropdown = (title, items) => `<li class="ufdrop"><details><summary>${title}</summary><div>
     ${items.map(([label, url]) => `<a href="${url}"${path === url ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
   </div></details></li>`;
-  const services = dropdown('Szolgáltatások', [
-    ['Felújítás', href('renovation')],
-    ['Lakberendezés', href('interior')],
+  const services = dropdown(t(L.services), [
+    ...(lang === 'en' ? [['All services', href('services')]] : []),
+    [t({hu:'Felújítás', en:'Renovation'}), href('renovation')],
+    [t({hu:'Lakberendezés', en:'Interior design'}), href('interior')],
     ['Home Staging', href('valueEnhancement')],
-    ['Befektetőknek', href('investors')]
+    [t({hu:'Befektetőknek', en:'Investors'}), href('investors')],
+    [t({hu:'Egyedi projektek', en:'Bespoke projects'}), href('bespoke')]
   ]);
   const prices = dropdown('Árak', [
     ['Felújítás', '/lakasfelujitas-budapest/kalkulator/'],
@@ -75,6 +75,7 @@ function primaryNavigation(path) {
   const mainLinks = ['projects','about','contact'].map(key =>
     navLink(site.nav.find(item => item.key === key), path)
   );
+  if (lang === 'en') return [services, ...mainLinks].join('');
   return [services, mainLinks[0], prices,
     navLink({key:'guides',label:{hu:'Tudástár'}}, path), ...mainLinks.slice(1)].join('');
 }
@@ -86,7 +87,7 @@ export function Header({ path, overlay = false, alternates }) {
     <nav class="nav" aria-label="${t({ hu: 'Fő navigáció', en: 'Main navigation' })}"><ul>${primaryNavigation(path)}</ul></nav>
     <div class="header__end">
       ${LangSwitch(alternates)}
-      <a class="btn btn--solid header__cta" href="${href(site.headerCta.key)}">${esc(t(site.headerCta.label))}</a>
+      <a class="btn btn--solid header__cta" href="${path === href('bespoke') ? '#erdeklodes' : href(site.headerCta.key)}">${esc(t(site.headerCta.label))}</a>
       <button class="menu-btn" id="menu-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mnav"><span class="menu-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span>${t(L.menu)}</button>
     </div>
   </div>
@@ -104,7 +105,7 @@ export function MobileNavigation({ path, alternates }) {
       ${primaryNavigation(path)}
     </ul></nav>
     <div class="mnav__foot">
-      <a class="btn btn--solid" href="${href(site.headerCta.key)}">${esc(t(site.headerCta.label))}</a>
+      <a class="btn btn--solid" href="${path === href('bespoke') ? '#erdeklodes' : href(site.headerCta.key)}">${esc(t(site.headerCta.label))}</a>
       <div class="mnav__contact"><a href="${site.phoneHref}">${esc(site.phone)}</a><a href="mailto:${site.email}">${esc(site.email)}</a>${LangSwitch(alternates, 'lang-switch lang-switch--mnav')}</div>
     </div>
   </div>
@@ -292,7 +293,7 @@ export function ConsentBanner() {
 </section>`.replace(/^[ \t]+$/gm, '');
 }
 
-export function ContactForm({ services: opts }) {
+export function ContactForm({ services: opts, fixedService }) {
   const opt = t({ hu: 'nem kötelező', en: 'optional' });
   const field = (name, label, { type = 'text', required = false, auto, optional = false } = {}) => `<div class="field"><label for="f-${name}">${esc(t(label))}${optional ? ` <span class="opt">(${opt})</span>` : ''}</label><input id="f-${name}" name="${name}" type="${type}"${required ? ' required' : ''}${auto ? ` autocomplete="${auto}"` : ''}></div>`;
   const wa = t({ hu: 'WhatsAppon', en: 'on WhatsApp' });
@@ -305,7 +306,7 @@ export function ContactForm({ services: opts }) {
     ${field('email',{hu:'E-mail',en:'Email'},{type:'email',required:true,auto:'email'})}
     ${field('telefon',{hu:'Telefonszám',en:'Phone number'},{type:'tel',auto:'tel'})}
   </div>
-  <div class="field"><label for="f-szolgaltatas">${t({hu:'Milyen munkát tervez?',en:'Which service do you need?'})}</label><select id="f-szolgaltatas" name="szolgaltatas" required><option value="">${t({hu:'Válasszon…',en:'Please choose…'})}</option>${t(opts).map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>
+  ${fixedService ? `<input type="hidden" name="szolgaltatas" value="${esc(t(fixedService))}">` : `<div class="field"><label for="f-szolgaltatas">${t({hu:'Milyen munkát tervez?',en:'Which service do you need?'})}</label><select id="f-szolgaltatas" name="szolgaltatas" required><option value="">${t({hu:'Válasszon…',en:'Please choose…'})}</option>${t(opts).map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`}
   <div class="field"><label for="f-leiras">${t({hu:'Üzenet',en:'Message'})} <span class="opt">(${opt})</span></label><textarea id="f-leiras" name="leiras" rows="2"></textarea></div>
   <details class="contact-extra"><summary>${t({hu:'Helyszín, kezdés és keret',en:'Location, start date and budget'})} (${opt})</summary>
    <div class="form__row">${field('helyszin',{hu:'Kerület vagy település',en:'Location'})}${field('kezdes',{hu:'Tervezett kezdés',en:'Planned start'})}</div>

@@ -18,6 +18,7 @@ const ROUTES = {
   ...Object.fromEntries(guides.map(([hu,en],i)=>['guide:'+i,{hu:'/tudastar/'+hu+'/',en:'/en/guides/'+en+'/'}])),
   home: { hu: '/', en: '/en/' },
   services: { hu: '/szolgaltatasok/', en: '/en/services/' },
+  bespoke: { hu: '/egyedi-projektek/', en: '/en/bespoke-projects/' },
   interior: { hu: '/lakberendezes/', en: '/en/interior-design/' },
   projects: { hu: '/projektek/', en: '/en/projects/' },
   about: { hu: '/rolunk/', en: '/en/about/' },

@@ -1,0 +1,49 @@
+/* Editorial layouts for the two inspiration photographs and the founders' invitation. */
+.bespoke{--space:clamp(3rem,7vw,6.5rem);--gap:clamp(2rem,5vw,5rem)}
+.bespoke h1,.bespoke h2{margin-bottom:var(--sp-md);line-height:1.1}
+.bespoke h1{font-size:clamp(2.2rem,4.35vw,4rem);max-width:18ch}
+.bespoke h2{font-size:clamp(1.95rem,3.55vw,3.2rem)}
+.bespoke p{text-wrap:pretty}
+.bespoke .eyebrow{display:flex;align-items:center;gap:.9rem}
+.bespoke .eyebrow::before{content:'';width:2.5rem;background:currentColor;height:1px}
+.bespoke-intro{padding-block:clamp(1.5rem,3vw,2.6rem) var(--space)}
+.bespoke-intro .breadcrumb ol{margin-bottom:clamp(2rem,4.4vw,4.25rem)}
+.bespoke-pair,.bespoke-founders,.bespoke-enquiry{display:grid;align-items:center;gap:var(--gap);grid-template-columns:minmax(0,1fr)}
+.bespoke-pair p:last-child{margin:0}
+.bespoke-intro .btn{margin-top:.55rem;gap:1.1rem}
+.bespoke-photo .caption{color:var(--ink-soft);font-size:.875rem;letter-spacing:.01em}
+.bespoke-photo small{font-size:.82rem}
+.bespoke-detail .bespoke-photo img{aspect-ratio:5/4;object-fit:cover;object-position:50% 70%}
+.bespoke-detail,.bespoke-enquiry{padding-block:var(--space)}
+.bespoke-focus{background:var(--olive-deep);color:var(--on-dark)}
+.bespoke-founders{max-width:1160px;padding-block:clamp(2.6rem,5vw,4.8rem)}
+.bespoke-focus .eyebrow{color:#e0e5d6}
+.bespoke-focus .link-arrow{margin-top:.35rem;color:inherit;border-color:currentColor}
+.bespoke-focus picture{display:block;width:min(100%,360px);margin:auto}
+.bespoke-focus img{width:100%;object-fit:cover;aspect-ratio:4/5;object-position:50% 40%}
+.bespoke-enquiry{align-items:start}
+.bespoke-enquiry .link-arrow{font-size:1rem;overflow-wrap:anywhere;max-width:100%}
+.bespoke-enquiry .form{min-width:0}
+.bespoke-enquiry .field,.bespoke-enquiry .form__row{min-width:0}
+.bespoke-enquiry .form__alt{margin:0;overflow-wrap:anywhere}
+.bespoke-enquiry .form [type="submit"]{width:100%}
+@media(min-width:900px){
+ .bespoke-pair{grid-template-columns:minmax(0, .9fr) minmax(0,1.15fr)}
+ .bespoke-detail{grid-template-columns:minmax(0,1.15fr) minmax(0,.9fr)}
+ .bespoke-founders{grid-template-columns: minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(4rem,8vw,8rem)}
+ .bespoke-founders picture{grid-column:1;grid-row:1}
+ .bespoke-enquiry{grid-template-columns:minmax(0,.9fr) minmax(0,1fr)}
+}
+@media(max-width:899px){
+ .bespoke .breadcrumb{display:none}
+ .bespoke-intro{padding-top:2.6rem}
+ .bespoke h1{font-size:clamp(2.15rem,8.8vw,3.6rem)}
+ .bespoke-detail figure{order:1}
+ .bespoke-founders picture{width:min(100%,420px)}
+ .bespoke-focus img{aspect-ratio:5/4;object-position:50% 35%}
+}
+@media(max-width:420px){
+ .bespoke h1,.bespoke h2{margin-bottom:1rem}
+ .bespoke .caption{font-size:.79rem}
+ .bespoke-enquiry .link-arrow{font-size:.93rem}
+}

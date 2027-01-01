@@ -1,3 +1,4 @@
+import { bespokePage, inspirationPhoto } from './bespoke.mjs';
 import {psPage,psCard} from './ps3.mjs';
 import { ProjectCosts, ProjectCostJump } from './project-costs.mjs';
 import {directory,relatedWork,specialtyPages,guidePages,guideLinks,press} from './guides.mjs';
@@ -220,7 +221,7 @@ ${guideLinks()}
       <p class="mt-md"><a class="btn btn--solid" href="${href(s.pageKey)}">${esc(t(s.cta))}</a></p>` : ''}
     </div>
     <div class="sblock__aside">
-      ${s.plans ? PlanCarousel(projectBySlug[s.plans].plans, { id: `plans-${s.slug}`, sizes: '(min-width: 900px) 55vw, 100vw' }) : s.image ? `<figure class="media">${Picture(s.image, { alt: '', sizes: '(min-width: 900px) 55vw, 100vw', objectPosition: s.imagePosition })}</figure>` : ''}
+      ${s.pageKey === 'bespoke' ? inspirationPhoto('manor', {compact:true}) : s.plans ? PlanCarousel(projectBySlug[s.plans].plans, { id: `plans-${s.slug}`, sizes: '(min-width: 900px) 55vw, 100vw' }) : s.image ? `<figure class="media">${Picture(s.image, { alt: '', sizes: '(min-width: 900px) 55vw, 100vw', objectPosition: s.imagePosition })}</figure>` : ''}
       ${s.plans ? `<p class="caption">${t({ hu: 'A Projekt V15 saját tervlapjai: koncepció, falak, galéria, világítás, elszívás, fűtés és víz.', en: 'Our own plan sheets for the Projekt V15: concept, walls, gallery, lighting, ventilation, heating and plumbing.' })}</p>` : ''}
       ${s.list ? `<h3 class="visually-hidden">${esc(t(s.listTitle))}</h3><ul class="sblock__list" aria-label="${esc(t(s.listTitle))}">${t(s.list).map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
     </div>
@@ -579,7 +580,7 @@ ${PageHead({ eyebrow: '404', title: 'Ezt az oldalt nem találjuk', intro: 'Lehet
 
 export function allPages() {
   resetMidCta();
-  const pages = [home(), servicesPage(), projectsIndex(), psPage(), ...projects.map(projectPage), about(), contact(), ...legalPages(), investorPage(), investorPage(true), ...projects.map(investorProjectPage), valueEnhancementPage(), interiorPage(), ...guidePages(),...specialtyPages()];
+  const pages = [home(), servicesPage(), bespokePage({orgLd,breadcrumbLd,crumb}), projectsIndex(), psPage(), ...projects.map(projectPage), about(), contact(), ...legalPages(), investorPage(), investorPage(true), ...projects.map(investorProjectPage), valueEnhancementPage(), interiorPage(), ...guidePages(),...specialtyPages()];
   for (const p of pages) p.path = href(p.key);
   if (lang === 'hu') pages.push(notFound());
   return pages;

@@ -132,13 +132,23 @@ export const services = [
       en: ['property search and purchase negotiations', 'design and budgeting', 'renovation and furnishing', 'sale and settlement'],
     },
   },
+  {
+    slug: 'egyedi-projektek',
+    pageKey: 'bespoke',
+    title: {hu:'Egyedi projektek', en:'Bespoke projects'},
+    text: {
+      hu:'Egy vadászkastély, egy régi malom vagy egy apró faház az erdő szélén. Különleges épületeket keresünk, amelyek felújításába és berendezésébe szívvel-lélekkel belevághatunk. Ha a feladat úgy kívánja, akár egy évig kizárólag az Ön projektjén dolgoznánk.',
+      en:'An old hunting lodge, a disused mill or a tiny woodland cabin. We are looking for a special place to renovate and furnish. If the project needs our full attention, we would be willing to dedicate a year exclusively to it.',
+    },
+    cta: {hu:'Milyen helyekről álmodunk?', en:'Explore our dream projects'},
+  },
 ];
 
 export const featuredServiceSlugs = ['felujitas', 'lakberendezes', 'tervezes', 'home-staging', 'befektetoi-egyuttmukodes', 'reszleges-felujitas'];
 
 // Az űrlap szolgáltatás-választója
 export const formServices = {
-  hu: ['Teljes generálfelújítás', 'Részleges felújítás', 'Lakásfrissítés', 'Alaprajzi tervezés', 'Lakberendezés és styling', 'Felújítás és lakberendezés együtt', 'Eladásra felkészítés / home staging', 'Befektetői együttműködés', 'Egyéb'],
-  en: ['Full apartment renovation', 'Partial renovation', 'Apartment refresh', 'Layout design', 'Interior design and styling', 'Renovation and interior design together', 'Sale preparation / home staging', 'Investor partnership', 'Other'],
+  hu: ['Teljes generálfelújítás', 'Részleges felújítás', 'Lakásfrissítés', 'Alaprajzi tervezés', 'Lakberendezés és styling', 'Felújítás és lakberendezés együtt', 'Eladásra felkészítés / home staging', 'Befektetői együttműködés', 'Egyedi projekt', 'Egyéb'],
+  en: ['Full apartment renovation', 'Partial renovation', 'Apartment refresh', 'Layout design', 'Interior design and styling', 'Renovation and interior design together', 'Sale preparation / home staging', 'Investor partnership', 'Bespoke project', 'Other'],
 };
 
