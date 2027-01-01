@@ -80,8 +80,8 @@ export function bespokePage({ orgLd, breadcrumbLd, crumb }) {
     <div class="bespoke-pair">
       <div>
         <span class="eyebrow">${tr('Kastély- és villafelújítás', 'Castle and villa renovation')}</span>
-        <h1>${tr('Lehet, hogy épp az Ön házáról álmodunk.', 'Perhaps yours is the place we’ve been dreaming of.')}</h1>
-        <p>${tr('Az egyik nagy álmunk, hogy egyszer felújítsunk és berendezzünk egy vadászkastélyt. Ugyanilyen lelkesedéssel vágnánk bele egy régi budai villa felújításába, egy vízimalom vagy egy apró erdei faház átalakításába is.', 'We’ve always dreamed of restoring and furnishing a hunting lodge. We’d be just as excited to renovate a period villa in the Buda hills, turn an old watermill into a home or bring a little woodland cabin back to life.')}</p>
+        <h1>${tr('Ilyen felújításokról álmodunk.', 'The renovations we dream about.')}</h1>
+        <p>${tr('Egyszer szeretnénk felújítani és berendezni egy vadászkastélyt. Ugyanilyen lelkesedéssel vágnánk bele egy régi budai villa, egy vízimalom vagy egy apró erdei faház átalakításába is.', 'We’d love to restore and furnish a hunting lodge one day. We’d be just as excited to renovate a period villa in the Buda hills, turn an old watermill into a home or bring a little woodland cabin back to life.')}</p>
         <a class="btn btn--solid" data-cta="bespoke_contact" href="#erdeklodes">${tr('Mesélek a tervemről', 'Tell us about your idea')} <span aria-hidden="true">↓</span></a>
       </div>
       ${inspirationPhoto('manor')}
