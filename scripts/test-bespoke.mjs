@@ -24,4 +24,18 @@ for (const [home, page, alt, label, name, contact] of [
     assert.match(html,/unsplash\.com\/photos\//);
     assert.equal((html.match(/<h1\b/g)||[]).length,1);
   });
+  test(page + ' introduces both renovation services with separate sections and credited photographs', () => {
+    const html = read(page + 'index.html');
+    const types = home === '/' ? ['Kastélyfelújítás', 'Villafelújítás'] : ['Castle renovation', 'Villa renovation'];
+    const services = [...html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g)]
+      .map(m => JSON.parse(m[1])).find(s => s['@type'] === 'Service');
+    for (const type of types) {
+      assert.ok(html.includes('>'+type+'</h2>'));
+      assert.ok(services.serviceType.includes(type));
+    }
+    assert.ok(html.includes(home === '/' ? '<title>Kastélyfelújítás és villafelújítás' : '<title>Castle and villa renovation'));
+    assert.match(html,/Adrian Botica · Unsplash/);
+    assert.match(html,/Marc Snailum · Unsplash/);
+    assert.equal((html.match(/<figure class="bespoke-photo"/g)||[]).length,4);
+  });
 }

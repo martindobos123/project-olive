@@ -1,4 +1,4 @@
-/* Editorial layouts for the two inspiration photographs and the founders' invitation. */
+/* Bespoke renovations and the founders' invitation. */
 .bespoke{--space:clamp(3rem,7vw,6.5rem);--gap:clamp(2rem,5vw,5rem)}
 .bespoke h1,.bespoke h2{margin-bottom:var(--sp-md);line-height:1.1}
 .bespoke h1{font-size:clamp(2.2rem,4.35vw,4rem);max-width:18ch}
@@ -14,7 +14,19 @@
 .bespoke-photo .caption{color:var(--ink-soft);font-size:.875rem;letter-spacing:.01em}
 .bespoke-photo small{font-size:.82rem}
 .bespoke-detail .bespoke-photo img{aspect-ratio:5/4;object-fit:cover;object-position:50% 70%}
-.bespoke-detail,.bespoke-enquiry{padding-block:var(--space)}
+.bespoke-library .bespoke-photo img{aspect-ratio:1;object-position:50% 59%}
+.bespoke-villa .bespoke-photo img{aspect-ratio:6/5;object-fit:cover;object-position:42% center}
+.bespoke-detail,.bespoke-enquiry,.bespoke-villa{padding-block:var(--space)}
+.bespoke-library h2,.bespoke-villa h2{font-size:clamp(1.7rem,5.9vw,2.95rem)}
+.bespoke-questions{padding-bottom:var(--space)}
+.bespoke-questions h2{font-size:clamp(1.8rem,3.8vw,2.65rem)}
+.bespoke-questions details{border-top:var(--border-strong)}
+.bespoke-questions details:last-child{border-bottom:var(--border-strong)}
+.bespoke-questions summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 0;font-weight:500;cursor:pointer;list-style:none;color:var(--olive-deep)}
+.bespoke-questions summary::-webkit-details-marker{display:none}
+.bespoke-questions summary::after{content:'+';font-size:1.45rem;font-weight:400;line-height:1}
+.bespoke-questions details[open] summary::after{content:'−'}
+.bespoke-questions p{max-width:65ch;color:var(--ink-soft);margin-bottom:1.4rem}
 .bespoke-focus{background:var(--olive-deep);color:var(--on-dark)}
 .bespoke-founders{max-width:1160px;padding-block:clamp(2.6rem,5vw,4.8rem)}
 .bespoke-focus .eyebrow{color:#e0e5d6}
@@ -33,12 +45,16 @@
  .bespoke-founders{grid-template-columns: minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(4rem,8vw,8rem)}
  .bespoke-founders picture{grid-column:1;grid-row:1}
  .bespoke-enquiry{grid-template-columns:minmax(0,.9fr) minmax(0,1fr)}
+ .bespoke-villa{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .bespoke-questions{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:var(--gap)}
 }
 @media(max-width:899px){
  .bespoke .breadcrumb{display:none}
  .bespoke-intro{padding-top:2.6rem}
  .bespoke h1{font-size:clamp(2.15rem,8.8vw,3.6rem)}
  .bespoke-detail figure{order:1}
+ .bespoke-library .bespoke-photo img{aspect-ratio:6/5;object-position:50% 62%}
+ .bespoke-villa .bespoke-photo img{aspect-ratio:16/9}
  .bespoke-founders picture{width:min(100%,420px)}
  .bespoke-focus img{aspect-ratio:5/4;object-position:50% 35%}
 }
