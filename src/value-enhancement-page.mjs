@@ -1,7 +1,7 @@
 import { site } from './data/site.mjs';
 import { projects } from './data/projects.mjs';
 import { preparationTasks, preparationFaq } from './data/value-enhancement.mjs';
-import { staging, stagingTotal, formatFee } from './assets/value-enhancement.mjs';
+import { staging, stagingTotal, stagingRate, formatFee } from './assets/value-enhancement.mjs';
 import { lang, t, href } from './i18n.mjs';
 import { esc, Picture, Breadcrumb, BeforeAfterSlider, SectionHeading } from './components.mjs';
 
@@ -18,13 +18,14 @@ const paths = {
 const icon = name => `<svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${paths[name]}"></path></svg>`;
 
 function pricing() {
-  const {rate, min, max, initial} = staging;
-  const unit = formatFee(rate,lang)+'/m²';
+  const {min, max, initial} = staging;
+  const unit = formatFee(stagingRate(initial),lang)+'/m²';
   return `<section class="section value-pricing" id="arak" aria-labelledby="hs-price-title">
    <div class="wrap value-pricing__grid">
     <div class="hs-heading">
       <span class="eyebrow">${tx('Home staging · díjkalkulátor','Home staging · fee calculator')}</span>
       <h2 id="hs-price-title">${tx('Mennyibe kerül a felkészítés?','How much does home staging cost?')}</h2>
+      <p id="hs-unit">${tx('Minél nagyobb a lakás, annál kedvezőbb a négyzetméterár.','The larger the apartment, the lower the rate per square metre.')}</p>
     </div>
     <div class="value-fee" data-preparation-fee>
       <div class="hs-controls" hidden>
@@ -40,14 +41,13 @@ function pricing() {
         <div class="hs-limits" aria-hidden="true"><span>${min} m²</span><span>${max} m²</span></div>
       </div>
       <div class="value-fee__result">
+        <p class="hs-rate"><span>${tx('Négyzetméterár','Rate per square metre')}</span> <strong data-rate>${unit}</strong></p>
         <p class="value-fee__label" id="hs-fee-label">${tx('Becsült bruttó szolgáltatási díj','Estimated gross service fee')}</p>
         <output class="value-fee__amount" id="hs-total" for="hs-range" aria-labelledby="hs-fee-label" aria-live="polite" aria-atomic="true">${formatFee(stagingTotal(initial),lang)}</output>
-        <p data-formula>${initial} m² × ${unit}</p>
       </div>
       <a class="btn btn--solid" href="#hs-form">${tx('Pontos ajánlatot kérek','Request a quote')} <span aria-hidden="true">→</span></a>
     </div>
     <div class="hs-scope">
-      <p id="hs-unit">${tx('A stúdió díja bruttó','Our gross fee is')} <strong>${unit}</strong>.</p>
       <p>${tx('A bejáráson megmutatjuk, mit érdemes megtartani, átrendezni vagy kijavítani. Megszervezzük a munkákat és a beszerzést, berendezzük a szobákat, majd a fotózástól a hirdetés összeállításáig segítünk.','We show you what to keep, move or repair. We coordinate the work, source furnishings and style each room. We also arrange the photo shoot and help prepare your listing.')}</p>
       <p class="value-small">${tx('A kivitelezés, az anyagok, a bútorok, a szállítás és a fotós díja külön tétel. A bejárás után a teljes összeget előre rögzítjük az ajánlatban.','We quote separately for trades, materials, furniture, delivery and photography. After the visit, we agree the full cost with you in writing before work starts.')}</p>
     </div>
@@ -86,7 +86,7 @@ export function valueEnhancementPage() {
   const key='valueEnhancement';
   const project=projects.find(p=>p.slug==='balazs-bela-utca');
   const crumbs=[{href:href('home'),label:tx('Kezdőlap','Home')},{href:href(key),label:'Home Staging'}];
-  const description=tx('Home Staging Budapesten, fix négyzetméteráron. Kisebb felújítás, berendezés és fotózás eladás vagy kiadás előtt.','Home staging in Budapest at a fixed price per square metre. Repairs, styling and photography before selling or letting.');
+  const description=tx('Home staging Budapesten eladás vagy kiadás előtt. Számolja ki a felkészítés bruttó díját a lakás alapterülete alapján.','Home staging in Budapest before selling or letting. Estimate the gross service fee based on the size of your apartment.');
   const faq=preparationFaq.map(f=>({q:t(f.q),a:t(f.a)}));
   return {key,valueAssets:true,
     title:tx('Home Staging Budapesten · Felkészítés eladásra és kiadásra','Home staging in Budapest · Prepare to sell or let')+' | '+site.name,
@@ -102,7 +102,7 @@ export function valueEnhancementPage() {
        <div><span class="eyebrow">Home Staging · Budapest</span>
        <h1>${tx('Hozzuk ki a legtöbbet a lakásából eladás vagy kiadás előtt','Prepare your apartment for sale or rent')}</h1>
        <p class="lead">${tx('Kijavítjuk, ami zavaró, felfrissítjük a falakat és berendezzük a szobákat. Már az első fotókon látszódjon, milyen lenne itt élni.','We repair worn details, refresh the walls and style the rooms so viewers can picture living here from the first photo.')}</p>
-       <p>${tx('Az egyeztetett munkát előre rögzített, fix négyzetméteráron vállaljuk.','We agree a fixed rate per square metre before the work begins.')}</p>
+       <p>${tx('A kalkulátorban a lakás mérete alapján azonnal láthatja a becsült díjat. A bejárás után a teljes árat írásban rögzítjük.','Use the calculator to estimate the fee based on your floor area. We confirm the full price in writing after the visit.')}</p>
        <div class="btn-row">${cta()}<a class="link-arrow" href="#arak">${tx('Kiszámolom a díjat','Calculate the fee')} <span aria-hidden="true">↓</span></a></div></div>
        <figure>${Picture(project.hero,{alt:{hu:'Projekt BB21 · A berendezett nappali',en:'Project BB21 · The finished living room'},eager:true,sizes:'(min-width:900px) 55vw, 95vw'})}<figcaption>${tx('Projekt BB21 · Részleges felújítás és berendezés','Project BB21 · Partial renovation and styling')}</figcaption></figure>
       </div></div></section>

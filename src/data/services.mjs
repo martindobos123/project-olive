@@ -82,11 +82,11 @@ export const services = [
     pageKey: 'valueEnhancement',
     title: {hu:'Home Staging',en:'Home Staging'},
     short: {hu:'Home Staging',en:'Home Staging'},
-    teaser: {hu:'Eladás vagy kiadás előtt felfrissítjük, berendezzük és fotózásra készítjük fel a lakást, előre egyeztetett, fix négyzetméteráron.',en:'We refresh, style and prepare your apartment for sale or rent at an agreed fixed rate per square metre.'},
+    teaser: {hu:'Eladás vagy kiadás előtt felfrissítjük, berendezzük és fotózásra készítjük fel a lakást. A várható díjat az alapterület alapján kiszámolhatja.',en:'We refresh and style your apartment for listing photos before you sell or let it. Estimate the fee using your floor area.'},
     image: 'gozmozdony-utca/gallery/nappali',
     text: {
-      hu:'A bejáráson megnézzük, mit érdemes megtartani, felújítani vagy átrendezni. Az egyeztetett munkára fix négyzetméterárat adunk. Így már a kezdés előtt tudja, mennyibe kerül a lakás felkészítése.',
-      en:'We agree what to keep, repair or rearrange during a visit. We quote a fixed rate per square metre for the agreed work so you know the cost before we start.',
+      hu:'A bejáráson megnézzük, mit érdemes megtartani, felújítani vagy átrendezni. Nagyobb alapterületnél kedvezőbb a négyzetméterár. A teljes összeget még a munka kezdete előtt rögzítjük.',
+      en:'We agree what to keep, repair or rearrange during a visit. Larger apartments have a lower rate per square metre. We confirm the full price before work begins.',
     },
     listTitle: { hu: 'Lehetséges elemek', en: 'Possible elements' },
     list: {

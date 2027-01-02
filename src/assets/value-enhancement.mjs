@@ -1,8 +1,14 @@
 // Customer-facing gross service fee in HUF, independent of the sale price.
-export const staging = { rate: 21900, min: 15, max: 300, initial: 60 };
+export const staging = { min: 15, max: 300, initial: 40, fixed: 240000, perMetre: 15900 };
 export function stagingTotal(area) {
   if (!Number.isFinite(area) || area < staging.min || area > staging.max) return null;
-  return Math.round(area * staging.rate);
+  // The fixed work is included in the unit price (21,900 Ft/m² at 40 m²).
+  return Math.round(staging.fixed + area * staging.perMetre);
+}
+export function stagingRate(area) {
+  const total = stagingTotal(area);
+  // Round only the displayed average, never multiply it back into the total.
+  return total === null ? null : Math.round(total / area);
 }
 export function formatFee(amount, lang) {
   const en = lang === 'en';
@@ -20,7 +26,7 @@ function setupStaging(root) {
   const form = document.querySelector('[data-preparation-form]');
   const area = form.elements.namedItem('area');
   const summary = form.querySelector('#hs-summary');
-  const formula = n => size(n) + ' × ' + money(staging.rate) + '/m²';
+  const unit = n => money(stagingRate(n)) + '/m²';
 
   function updateEnquiry() {
     const n = area.valueAsNumber;
@@ -29,7 +35,7 @@ function setupStaging(root) {
     summary.textContent = summary.hidden ? '' : total === null
       ? (en ? 'We will quote individually for this floor area.' : 'Erre az alapterületre egyedi ajánlatot adunk.')
       : (en ? 'Estimated gross home staging fee' : 'Becsült bruttó home staging díj') +
-        ' · ' + formula(n) + ' = ' + money(total);
+        ' · ' + size(n) + ' · ' + unit(n) + ' · ' + money(total);
   }
   function render() {
     const n = range.valueAsNumber;
@@ -38,7 +44,7 @@ function setupStaging(root) {
     range.setAttribute('aria-valuetext', size(n));
     range.style.setProperty('--fill', (n - staging.min) / (staging.max - staging.min) * 100 + '%');
     root.querySelector('[data-area]').textContent = size(n);
-    root.querySelector('[data-formula]').textContent = formula(n);
+    root.querySelector('[data-rate]').textContent = unit(n);
     root.querySelector('#hs-total').textContent = money(stagingTotal(n));
   }
   function applySize() {

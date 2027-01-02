@@ -1,4 +1,4 @@
-import { staging, formatFee } from '../assets/value-enhancement.mjs';
+import { staging, stagingRate, stagingTotal, formatFee } from '../assets/value-enhancement.mjs';
 
 export const preparationTasks = [
   { icon:'boxes', title:{hu:'Pakolás és rend',en:'Decluttering and order'}, text:{hu:'Átrendezzük a bútorokat, rendet teszünk, és megbeszéljük, mely tárgyakat érdemes elpakolni, hogy jobban látszódjon a lakás.',en:'We rearrange furniture, tidy up and agree which items to put away so buyers can see the apartment clearly.'} },
@@ -10,8 +10,8 @@ export const preparationTasks = [
 ];
 export const preparationFaq = [
  ['Hogyan számolják ki a díjat?', 'How is the fee calculated?',
- `A home staging szolgáltatási díja bruttó ${formatFee(staging.rate,'hu')}/m². Ezt szorozzuk meg a felkészítendő alapterülettel. Az anyagokat, a bútorokat, a kivitelezést, a szállítást és a fotózást külön árazzuk. A teljes összeget a bejárás után, a munka kezdete előtt rögzítjük.`,
- `The gross home staging fee is ${formatFee(staging.rate,'en')}/m², multiplied by the area to be staged. We quote separately for materials, furniture, trades, delivery and photography. We confirm the total after the visit and before work begins.`],
+ `A bejárás és a szervezés költsége nagyobb lakásnál több négyzetméterre oszlik el, így az egységár alacsonyabb. Egy ${staging.initial} m²-es lakásnál a bruttó szolgáltatási díj ${formatFee(stagingRate(staging.initial),'hu')}/m², összesen ${formatFee(stagingTotal(staging.initial),'hu')}. Az anyagokat, a bútorokat, a kivitelezést, a szállítást és a fotózást külön árazzuk. A teljes összeget a bejárás után, a munka kezdete előtt rögzítjük.`,
+ `The cost of the visit and coordination is spread over more square metres in a larger apartment, reducing the unit rate. For a ${staging.initial} m² apartment, the gross service fee is ${formatFee(stagingRate(staging.initial),'en')}/m², or ${formatFee(stagingTotal(staging.initial),'en')} in total. We quote separately for materials, furniture, trades, delivery and photography. We confirm the total after the visit and before work begins.`],
  ['Ki fizeti a felkészítést?', 'Who pays for the work?',
  'A tulajdonos rendeli meg és fizeti a munkát az elfogadott ajánlat szerint. A díj független attól, hogy mikor és milyen áron talál vevőt vagy bérlőt.',
  'The owner commissions and pays for the agreed work. The fee is independent of the eventual price and date of sale or letting.'],

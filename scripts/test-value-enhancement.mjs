@@ -1,22 +1,33 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { staging, stagingTotal, formatFee } from '../src/assets/value-enhancement.mjs';
+import { staging, stagingRate, stagingTotal, formatFee } from '../src/assets/value-enhancement.mjs';
 const read = p => readFileSync(new URL('../'+p,import.meta.url),'utf8');
 
-test('home staging uses one gross price per square metre for both locales',()=>{
-  assert.equal(staging.rate,21900);
-  for(const [area,fee] of [[15,328500],[60,1314000],[72.5,1587750],[100,2190000],[300,6570000]]){
+test('home staging rates decline with size while the total always rises',()=>{
+  assert.equal(staging.initial,40);
+  for(const [area,rate,fee] of [[15,31900,478500],[20,27900,558000],[40,21900,876000],[60,19900,1194000],[72.5,19210,1392750],[100,18300,1830000],[300,16700,5010000]]){
+    assert.equal(stagingRate(area),rate);
     assert.equal(stagingTotal(area),fee);
   }
-  for(const invalid of [14,301,0,NaN,Infinity,'60',null])assert.equal(stagingTotal(invalid),null);
+  for(let n=staging.min+1;n<=staging.max;n++){
+    assert.ok(stagingRate(n)<stagingRate(n-1));
+    assert.ok(stagingTotal(n)>stagingTotal(n-1));
+    assert.equal(stagingRate(n),Math.round(stagingTotal(n)/n));
+  }
+  for(const invalid of [14,301,0,NaN,Infinity,'60',null]){
+    assert.equal(stagingTotal(invalid),null);
+    assert.equal(stagingRate(invalid),null);
+  }
+});
+test('home staging starts at 40 m² with the corresponding rate and total in both languages',()=>{
   for(const [lang,path] of [['hu','erteknoveles'],['en','en/sale-preparation']]){
     const html=read(path+'/index.html');
     assert.ok(html.includes('data-preparation-fee'));
     assert.match(html, /src="\/assets\/value\.js\?v=/);
     assert.match(html, /for="hs-range"/);
-    assert.match(html, /id="hs-range" min="15" max="300" step="1" value="60"/);
-    assert.ok(html.includes(formatFee(staging.rate,lang)+'/m²'));
+    assert.match(html, /id="hs-range" min="15" max="300" step="1" value="40"/);
+    assert.ok(html.includes('data-rate>'+formatFee(stagingRate(staging.initial),lang)+'/m²'));
     assert.ok(html.includes(formatFee(stagingTotal(staging.initial),lang)));
     assert.ok(html.includes('href="#hs-form"')&&html.includes('id="hs-form"'));
   }
@@ -49,7 +60,8 @@ test('both languages expose discoverable, indexable pages with matching FAQ and 
     assert.ok(html.indexOf('id="value-faq-title"')<html.indexOf('id="egyeztetes"'));
     assert.doesNotMatch(html,/jutalék|saját költség|after commission|we pay upfront|pay after selling/i);
     assert.ok(html.includes('Home Staging')&&html.includes('hs-area')&&html.includes('hs-purpose'));
-    assert.match(html,/fix négyzetméterár|fixed rate per square metre/i);
+    assert.match(html,/kedvezőbb a négyzetméterár|lower the rate per square metre/i);
+    assert.doesNotMatch(html,/fix négyzetméterár|fixed rate per square metre/i);
   }
 });
 test('both languages show four work types with PS3 last and no homepage prices',()=>{
