@@ -70,6 +70,7 @@ function primaryNavigation(path) {
   const prices = dropdown('Árak', [
     ['Felújítás', '/lakasfelujitas-budapest/kalkulator/'],
     ['Lakberendezés', href('interior')+'#kalkulator'],
+    ['Home Staging', href('valueEnhancement')+'#arak'],
     ['Megvalósult projektköltségek', href('projects')+'#projekt-koltseg']
   ]);
   const mainLinks = ['projects','about','contact'].map(key =>

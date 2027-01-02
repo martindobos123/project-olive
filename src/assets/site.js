@@ -43,7 +43,8 @@
     });
     mnav.addEventListener('close', function () {
       menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.focus();
+      // A menü bezárásakor ne görgessünk vissza az oldalon belüli célpontról.
+      menuBtn.focus({ preventScroll: true });
     });
     mnav.querySelector('.mnav__close').addEventListener('click', function () { mnav.close(); });
     mnav.addEventListener('click', function (e) {
@@ -290,7 +291,7 @@
  }
  const link=document.querySelector('.scroll-contact');if(!link)return;
  const media=matchMedia('(max-width:799px)');
- const avoid=[...document.querySelectorAll('main form,main #ufquick,main .closing-cta,footer,.campaign-enquiry,.id-quote-layout,main .mid-cta,main .ba,main [data-cta*=contact],main a.link-arrow[href*=kapcsolat],main .featured-design,main .id-panorama')];
+ const avoid=[...document.querySelectorAll('main form,main #ufquick,main [data-preparation-fee],main .closing-cta,footer,.campaign-enquiry,.id-quote-layout,main .mid-cta,main .ba,main [data-cta*=contact],main a.link-arrow[href*=kapcsolat],main .featured-design,main .id-panorama')];
  const visible=new Set();
  const update=()=>{link.hidden=!media.matches || scrollY<innerHeight*.85 || !!visible.size || !!document.querySelector('.consent:not([hidden]),dialog[open],input:focus,select:focus,textarea:focus')};
  if(!('IntersectionObserver' in window))return;

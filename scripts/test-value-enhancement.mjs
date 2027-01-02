@@ -4,6 +4,18 @@ import { readFileSync } from 'node:fs';
 import { staging, stagingRate, stagingTotal, formatFee } from '../src/assets/value-enhancement.mjs';
 const read = p => readFileSync(new URL('../'+p,import.meta.url),'utf8');
 
+test('both Hungarian price menus link to the home staging slider after the design calculator',()=>{
+  const menus=[...read('index.html').matchAll(/<summary>Árak<\/summary>([\s\S]*?)<\/details>/g)];
+  assert.equal(menus.length,2);
+  for(const [,menu] of menus){
+    assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),[
+      '/lakasfelujitas-budapest/kalkulator/','/lakberendezes/#kalkulator',
+      '/erteknoveles/#arak','/projektek/#projekt-koltseg',
+    ]);
+  }
+  const section=read('erteknoveles/index.html').split('id="arak"')[1].split('</section>')[0];
+  assert.match(section,/type="range" id="hs-range"/);
+});
 test('home staging rates decline with size while the total always rises',()=>{
   assert.equal(staging.initial,40);
   for(const [area,rate,fee] of [[15,31900,478500],[20,27900,558000],[40,21900,876000],[60,19900,1194000],[72.5,19210,1392750],[100,18300,1830000],[300,16700,5010000]]){
