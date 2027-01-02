@@ -139,12 +139,22 @@ export const projects = [
         altAfter: { hu: 'A fényakna alulról a felújítás után: zöld növényfal és a tetőablak, spotlámpákkal', en: 'The light well from below after the renovation: green plant wall and the roof window with spotlights' },
         objectPositionBefore: '50% 40%', objectPositionAfter: '50% 50%',
       },
+      {
+        pairId: 'shower-01', room: { hu: 'Fürdőszoba', en: 'Bathroom' }, displayMode: 'side-by-side',
+        before: 'vamhaz-korut/before/furdo', after: 'vamhaz-korut/gallery/furdo-zuhany',
+        altBefore: { hu: 'A régi fürdőszoba sárgult káddal', en: 'The old bathroom with a yellowed bathtub' },
+        altAfter: { hu: 'A felújított fürdőszoba zöld levélmintás zuhanyfallal, üvegajtóval és márványhatású mosdóval', en: 'The renovated bathroom with a green leaf-patterned shower wall, glass door and marble-effect basin' },
+        objectPositionBefore: '50% 62%', objectPositionAfter: '30% center',
+        note: {
+          hu: 'A régi kád helyére üvegajtós zuhany került. A zöld, levélmintás falhoz aranyszínű csaptelepet választottunk.',
+          en: 'A glass-enclosed shower replaced the old bathtub. We paired the green leaf pattern with gold-toned fittings.',
+        },
+      },
     ],
     beforeGallery: [
       { image: 'vamhaz-korut/before/galeria-acelszerkezet', alt: { hu: 'Épül a galéria acélszerkezete: a tartógerendák már állnak a nappali fölött', en: 'The steel structure of the gallery under construction: the beams are already in place above the living room' } },
       { image: 'vamhaz-korut/before/nappali-bontas', alt: { hu: 'A nappali a bontás idején, törmelékes zsákokkal', en: 'The living room during demolition, with rubble sacks' } },
       { image: 'vamhaz-korut/before/konyha', alt: { hu: 'A régi konyha a felújítás előtt', en: 'The old kitchen before the renovation' } },
-      { image: 'vamhaz-korut/before/furdo', alt: { hu: 'A régi fürdőszoba sárgult káddal', en: 'The old bathroom with a yellowed bathtub' } },
       { image: 'vamhaz-korut/before/galeria', alt: { hu: 'A korábbi, létrával megközelíthető galéria', en: 'The former gallery, reached by a ladder' } },
     ],
     gallery: [
@@ -157,7 +167,7 @@ export const projects = [
       { image: 'vamhaz-korut/gallery/galeria-kad', alt: { hu: 'Szabadon álló kád az ágy mellett a galériaszinten', en: 'Freestanding bathtub next to the bed on the gallery level' } },
       { image: 'vamhaz-korut/gallery/haloszoba', alt: { hu: 'A második hálószoba kárpitozott ággyal és íróasztallal', en: 'The second bedroom with an upholstered bed and a desk' } },
       { image: 'vamhaz-korut/gallery/furdo-mosdo', alt: { hu: 'Dupla pultos mosdó zöld csempével és diófa szekrénnyel', en: 'Double vanity with green tiles and a walnut cabinet' } },
-      { image: 'vamhaz-korut/gallery/furdo-zuhany', alt: { hu: 'Zuhany zöld halpikkely-csempével és márvány hatású mosdó', en: 'Shower with green fish-scale tiles and a marble-effect washbasin' } },
+      { image: 'vamhaz-korut/gallery/furdo-zuhany', alt: { hu: 'Zuhany zöld levélmintás fallal és márványhatású mosdó', en: 'Shower with a green leaf-patterned wall and a marble-effect basin' } },
       { image: 'vamhaz-korut/gallery/eloszoba', alt: { hu: 'Előszoba beépített gardróbbal és padkával', en: 'Hallway with a built-in wardrobe and bench' } },
       { image: 'vamhaz-korut/gallery/fenyakna', alt: { hu: 'A fényakna alja konzolasztallal és festménnyel', en: 'The base of the light well with a console table and a painting' } },
     ],

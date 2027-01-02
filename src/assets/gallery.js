@@ -14,6 +14,9 @@
     });
     number.textContent = String(current + 1).padStart(2,'0');
     status.textContent = number.textContent+' / '+scenes.length+' · '+picks[current].getAttribute('aria-label');
+    if (bringIntoView && scenes.some(scene => scene.id === location.hash.slice(1))) {
+      history.replaceState(history.state, '', '#' + scenes[current].id);
+    }
     if (bringIntoView && stage.getBoundingClientRect().top < document.querySelector('.header').getBoundingClientRect().bottom) {
       stage.scrollIntoView({block:'start'});
     }
@@ -30,7 +33,15 @@
     show(e.key === 'Home' ? 0 : e.key === 'End' ? scenes.length-1 : i + (e.key === 'ArrowRight' ? 1 : -1));
     picks[current].focus({preventScroll:true});
   });
+  function fromLink() {
+    const index = scenes.findIndex(scene => scene.id === location.hash.slice(1));
+    if (index < 0) return;
+    show(index, false);
+    if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({block:'start', behavior:'instant'});
+  }
   show(0, false);
+  fromLink();
+  window.addEventListener('hashchange', fromLink);
   stage.classList.add('is-ready');
   stage.querySelector('.ga-paging').hidden = false;
   stage.querySelector('.ga-picks').hidden = false;

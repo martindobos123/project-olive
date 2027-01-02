@@ -17,6 +17,7 @@ const scenes = [
   ['G14','bathroom-01','A keskeny fürdő végébe került a kád. Az ajtó mellett egymással szemben kapott helyet a mosdó és a mosógép.','The bath sits across the far end of this narrow room. The vanity and washing machine face each other near the door.'],
   ['BB21','bathroom-01','A mosdó alá lebegő szekrény került. Alatta egészen a falig látszik a mintás padló.','The wall-mounted vanity leaves the patterned floor visible all the way to the wall.'],
   ['BB21','loggia-01','A loggia egyik végébe függőfotel került, mellette az étkezőasztal körül is kényelmesen el lehet férni.','A hanging chair fits at one end of the balcony, with plenty of space around the dining table.'],
+  ['V15','shower-01'],
 ];
 export const comparisons = scenes.map(([code,id,hu,en]) => {
   const home=homes[code], pair=home.beforeAfter.find(p=>p.pairId===id);
@@ -26,7 +27,7 @@ export const comparisons = scenes.map(([code,id,hu,en]) => {
     const bath=home.gallery.find(g=>g.image.endsWith('/furdo-kad'));
     return {home,pair:{...pair,after:bath.image,altAfter:bath.alt},note:{hu,en}};
   }
-  return {home,pair,note:{hu,en}};
+  return {home,pair,note:hu ? {hu,en} : pair.note};
 });
 
 // Each block has two wide views, three details, then the reverse rhythm.
@@ -60,7 +61,8 @@ function scene({home,pair,note},i) {
         const label=j?tx('Utána','After'):tx('Előtte','Before');
         return imageButton(pair[side.toLowerCase()],code+' · '+label+' · '+t(pair['alt'+side]),'(min-width:900px) 30vw, 48vw',`<span class="ba__label">${label}</span>`);
       }).join('')}</div>`;
-  return `<div class="ga-scene" data-scene>
+  const anchor=(code.split(' ').at(-1)+'-'+room).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ +/g,'-');
+  return `<div class="ga-scene" id="${esc(anchor)}" data-scene>
     <div class="ga-visual">${visual}</div>
     <div class="ga-story">
       <a class="eyebrow" href="${href('project:'+home.slug)}">${code} <span aria-hidden="true">↗</span></a>
@@ -88,7 +90,7 @@ export function galleryPage(){
         <button type="button" data-step="1" aria-label="${tx('Következő képpár','Next pair')}">→</button>
       </div>
       <div class="ga-picks" role="group" aria-label="${tx('Képpár választása','Choose a comparison')}" hidden>
-        ${comparisons.map(({home,pair},i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${esc(t(home.title)+' · '+t(pair.room))}">${Picture(pair.after,{alt:'',sizes:'(min-width:900px) 98px, 22vw'})}</button>`).join('')}
+        ${comparisons.map(({home,pair},i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${esc(t(home.title)+' · '+t(pair.room))}">${Picture(pair.after,{alt:'',sizes:'(min-width:900px) 130px, 30vw'})}</button>`).join('')}
       </div>
     </div>
   </section>

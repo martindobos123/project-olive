@@ -27,8 +27,8 @@
 .ga-count{font-variant-numeric:tabular-nums;font-size:.95rem;letter-spacing:.07em;color:var(--ink-soft)}
 .ga-count span{color:var(--olive-deep);font-weight:600}
 .ga-page .ga-paging button{border:1px solid var(--line-strong);border-radius:50%;width:46px;height:46px;line-height:1;font-size:1.35rem;display:grid;place-items:center}
-.ga-picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.45rem,.8vw,.75rem)}
-.ga-picks button{position:relative;aspect-ratio:1.38;background:var(--stone);min-height:44px}
+.ga-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.45rem,.8vw,.75rem)}
+.ga-picks button{position:relative;aspect-ratio:1.78;background:var(--stone);min-height:44px}
 .ga-picks button[aria-pressed=true]{outline:1.5px solid var(--olive-deep);outline-offset:3px}
 .ga-picks button:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
 .ga-picks picture,.ga-photo picture{position:absolute;inset:0}
@@ -47,7 +47,7 @@
 }
 @media(max-width:899px){
  .ga-top{max-width:44rem}
- .ga-picks button{aspect-ratio:1.55}
+ .ga-picks button{aspect-ratio:1.8}
 }
 @media(max-width:560px){
  .ga-heading{align-items:center;position:relative}
@@ -92,3 +92,5 @@
 .ga-duo[data-view="living-room-01"] button:last-child img{object-position:24% center}
 .ga-duo[data-view="loggia-01"] button:last-child img{object-position:26% center}
 .ga-duo[data-view="bathroom-01"] button:last-child img{object-position:45% center}
+.ga-duo[data-view="shower-01"] button:first-child img{object-position:35% center}
+.ga-duo[data-view="shower-01"] button:last-child img{object-position:17% center}

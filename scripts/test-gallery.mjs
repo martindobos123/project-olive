@@ -15,6 +15,12 @@ for (const [prefix,url] of [['','/galeria/'],['en/','/en/gallery/']]) {
     }
     assert.ok(read('sitemap.xml').includes('<loc>https://urbanflipstudio.com'+url+'</loc>'));
     assert.equal(page.match(/data-scene>/g).length,comparisons.length);
+    const keys=[...page.matchAll(/class="ga-scene" id="([^"]+)" data-scene>/g)].map(m=>m[1]);
+    assert.equal(new Set(keys).size,comparisons.length);
+    const id=prefix?'v15-bathroom':'v15-furdoszoba';
+    const bath=page.split('id="'+id+'" data-scene>')[1].split('class="ga-story"')[0];
+    assert.match(bath,/data-full="\/images\/projects\/v15\/before\/furdo-.*?"/);
+    assert.match(bath,/data-full="\/images\/projects\/v15\/gallery\/furdo-zuhany-.*?"/);
     assert.equal(page.match(/data-mode="slider"/g).length,comparisons.filter(c=>c.pair.displayMode==='slider').length);
     assert.doesNotMatch(page,/vamhaz|gozmozdony|balazs-bela|pecz-samu|Vámház|Gőzmozdony|Balázs Béla|Pecz Samu/i);
     const collection=page.split('class="ga-grid" data-gallery>')[1].split('</div>')[0];
