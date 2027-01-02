@@ -36,10 +36,12 @@
   function serviceFor(q) {
     // Older tabs saved only the lines of the calculation.
     const combined = q.design===1 || q.design===2 ||
-      /Lakberendezés: Tervezést|Lakberendezés összesen:/.test(q.answers);
+      (!Number.isInteger(q.design) && /Lakberendezés: Tervezést|Lakberendezés összesen:/.test(q.answers));
     if (combined) return 'Felújítás és lakberendezés együtt';
+    // Free-form requests may mention another service. The actual choice takes precedence.
+    if (q.type===1) return 'Részleges felújítás';
     if (q.type===0 || /lakásfrissítés/i.test(q.answers)) return 'Lakásfrissítés';
-    if (q.type===1 || /· (Fürdőszoba|Konyha|Fürdőszoba és konyha) ·/.test(q.answers)) return 'Részleges felújítás';
+    if (/· (Fürdőszoba|Konyha|Fürdőszoba és konyha) ·/.test(q.answers)) return 'Részleges felújítás';
     return 'Teljes generálfelújítás';
   }
 
