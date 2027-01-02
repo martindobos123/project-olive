@@ -1,5 +1,10 @@
 // Szolgáltatások — a kezdőlap előnézete és a /szolgaltatasok oldal is ebből épül.
 // A slug a horgony (#felujitas) mindkét nyelven.
+export const tradeServices = {
+  sell: {hu:'Eladó lakást kínálok', en:'I have an apartment to sell'},
+  buy: {hu:'Befektetőként lakást keresek', en:'I’m looking for an investment property'},
+};
+
 export const services = [
   {
     slug: 'felujitas',
@@ -133,6 +138,18 @@ export const services = [
     },
   },
   {
+    slug: 'ingatlan-adasvetel',
+    pageKey: 'trade',
+    title: {hu:'Ingatlan-adásvétel', en:'Buying and selling'},
+    image: 'vamhaz-korut/before/nappali',
+    imagePosition: '50% 43%',
+    text: {
+      hu:'Készpénzzel vásárolunk felújítandó lakásokat Budapesten. Ha gyorsan eladná a lakását, szívesen megnézzük. Ha befektetőként vásárolna, szólunk, amikor a keresésének megfelelő lakást találunk, amit mi épp nem veszünk meg.',
+      en:'We buy apartments in need of renovation in Budapest for cash. If you’re looking for a quick sale, we’d be happy to take a look. If you’re an investor, we can call when we find a property that fits your plans and we’re not buying it ourselves.',
+    },
+    cta: {hu:'Eladás és vásárlás', en:'Selling or buying an apartment'},
+  },
+  {
     slug: 'egyedi-projektek',
     pageKey: 'bespoke',
     title: {hu:'Egyedi projektek', en:'Bespoke projects'},
@@ -148,7 +165,7 @@ export const featuredServiceSlugs = ['felujitas', 'lakberendezes', 'tervezes', '
 
 // Az űrlap szolgáltatás-választója
 export const formServices = {
-  hu: ['Teljes generálfelújítás', 'Részleges felújítás', 'Lakásfrissítés', 'Alaprajzi tervezés', 'Lakberendezés és styling', 'Felújítás és lakberendezés együtt', 'Eladásra felkészítés / home staging', 'Befektetői együttműködés', 'Egyedi projekt', 'Egyéb'],
-  en: ['Full apartment renovation', 'Partial renovation', 'Apartment refresh', 'Layout design', 'Interior design and styling', 'Renovation and interior design together', 'Sale preparation / home staging', 'Investor partnership', 'Bespoke project', 'Other'],
+  hu: ['Teljes generálfelújítás', 'Részleges felújítás', 'Lakásfrissítés', 'Alaprajzi tervezés', 'Lakberendezés és styling', 'Felújítás és lakberendezés együtt', 'Eladásra felkészítés / home staging', 'Befektetői együttműködés', tradeServices.sell.hu, tradeServices.buy.hu, 'Egyedi projekt', 'Egyéb'],
+  en: ['Full apartment renovation', 'Partial renovation', 'Apartment refresh', 'Layout design', 'Interior design and styling', 'Renovation and interior design together', 'Sale preparation / home staging', 'Investor partnership', tradeServices.sell.en, tradeServices.buy.en, 'Bespoke project', 'Other'],
 };
 

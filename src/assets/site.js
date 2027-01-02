@@ -229,6 +229,8 @@
         button.disabled = true;
         status.textContent = T.sending;
         data.set('subject', callback ? 'Urban Flip Studio – Visszahíváskérés' : form.hasAttribute('data-subject') ? 'Urban Flip Studio – Lakberendezési ajánlatkérés' : 'Urban Flip Studio – Kapcsolat');
+        var propertyChoice = form.querySelector('input[data-property]:checked');
+        if (propertyChoice) data.set('subject', data.get('subject') + ' – ' + propertyChoice.value);
         data.set('language', EN ? 'en' : 'hu');
         fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' },
           signal: controller.signal, credentials: 'omit', referrerPolicy: 'origin', redirect: 'error' })
@@ -268,6 +270,22 @@
 (function(){
  const form=document.querySelector('#contact-form:has(.contact-choice)');
  if(form){
+  const interests = [...form.querySelectorAll('input[data-property]')];
+  if(interests.length){
+   const clearResponse = () => {
+    if(!form.hasAttribute('aria-busy')) form.querySelector('.form__status').textContent='';
+   };
+   interests.forEach(input=>input.addEventListener('change',clearResponse));
+   const select = key => {
+    const option = interests.find(input=>input.dataset.property===key);
+    if(option){ option.checked=true; clearResponse(); }
+   };
+   const links = [...document.querySelectorAll('a[data-interest]')];
+   links.forEach(a=>a.addEventListener('click',()=>select(a.dataset.interest)));
+   const fromHash = () => select(links.find(a=>a.hash!=='#erdeklodes' && a.hash===location.hash)?.dataset.interest);
+   window.addEventListener('hashchange',fromHash);
+   fromHash();
+  }
   const email=form.elements.email, phone=form.elements.telefon, submit=form.querySelector('button[type=submit]');
   const en=document.documentElement.lang==='en';
   const normal=en?'Send message':'Üzenet küldése';
@@ -284,7 +302,8 @@
   form.addEventListener('reset',()=>requestAnimationFrame(()=>{
     form.querySelector('#quote-context')?.remove();
     form.querySelector('[name=kalkulacio_azonosito]')?.remove();
-    form.querySelector('.contact-extra').open=false;
+    const extra=form.querySelector('.contact-extra');
+    if(extra) extra.open=false;
     sync();
   }));
   window.addEventListener('pageshow',sync);sync();
