@@ -1,6 +1,7 @@
 import { site } from './data/site.mjs';
 import { projects } from './data/projects.mjs';
 import { preparationTasks, preparationFaq } from './data/value-enhancement.mjs';
+import { staging, stagingTotal, formatFee } from './assets/value-enhancement.mjs';
 import { lang, t, href } from './i18n.mjs';
 import { esc, Picture, Breadcrumb, BeforeAfterSlider, SectionHeading } from './components.mjs';
 
@@ -16,6 +17,44 @@ const paths = {
 };
 const icon = name => `<svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${paths[name]}"></path></svg>`;
 
+function pricing() {
+  const {rate, min, max, initial} = staging;
+  const unit = formatFee(rate,lang)+'/m²';
+  return `<section class="section value-pricing" id="arak" aria-labelledby="hs-price-title">
+   <div class="wrap value-pricing__grid">
+    <div class="hs-heading">
+      <span class="eyebrow">${tx('Home staging · díjkalkulátor','Home staging · fee calculator')}</span>
+      <h2 id="hs-price-title">${tx('Mennyibe kerül a felkészítés?','How much does home staging cost?')}</h2>
+    </div>
+    <div class="value-fee" data-preparation-fee>
+      <div class="hs-controls" hidden>
+        <div class="hs-size">
+          <label for="hs-range">${tx('Alapterület','Floor area')}</label>
+          <div class="hs-stepper">
+            <button type="button" data-less aria-label="${tx('Egy négyzetméterrel kisebb','Decrease by one square metre')}">−</button>
+            <span data-area aria-hidden="true">${initial} m²</span>
+            <button type="button" data-more aria-label="${tx('Egy négyzetméterrel nagyobb','Increase by one square metre')}">+</button>
+          </div>
+        </div>
+        <input type="range" id="hs-range" min="${min}" max="${max}" step="1" value="${initial}" aria-describedby="hs-unit">
+        <div class="hs-limits" aria-hidden="true"><span>${min} m²</span><span>${max} m²</span></div>
+      </div>
+      <div class="value-fee__result">
+        <p class="value-fee__label" id="hs-fee-label">${tx('Becsült bruttó szolgáltatási díj','Estimated gross service fee')}</p>
+        <output class="value-fee__amount" id="hs-total" for="hs-range" aria-labelledby="hs-fee-label" aria-live="polite" aria-atomic="true">${formatFee(stagingTotal(initial),lang)}</output>
+        <p data-formula>${initial} m² × ${unit}</p>
+      </div>
+      <a class="btn btn--solid" href="#hs-form">${tx('Pontos ajánlatot kérek','Request a quote')} <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hs-scope">
+      <p id="hs-unit">${tx('A stúdió díja bruttó','Our gross fee is')} <strong>${unit}</strong>.</p>
+      <p>${tx('A bejáráson megmutatjuk, mit érdemes megtartani, átrendezni vagy kijavítani. Megszervezzük a munkákat és a beszerzést, berendezzük a szobákat, majd a fotózástól a hirdetés összeállításáig segítünk.','We show you what to keep, move or repair. We coordinate the work, source furnishings and style each room. We also arrange the photo shoot and help prepare your listing.')}</p>
+      <p class="value-small">${tx('A kivitelezés, az anyagok, a bútorok, a szállítás és a fotós díja külön tétel. A bejárás után a teljes összeget előre rögzítjük az ajánlatban.','We quote separately for trades, materials, furniture, delivery and photography. After the visit, we agree the full cost with you in writing before work starts.')}</p>
+    </div>
+   </div>
+  </section>`;
+}
+
 function enquiry() {
   const endpoint=site.investorFormEndpoint;
   return `<section class="section section--alt" id="egyeztetes" aria-labelledby="value-enquiry-title"><div class="wrap split split--top">
@@ -23,13 +62,14 @@ function enquiry() {
   <p class="lead">${tx('Írja meg, hol van a lakás és milyen állapotban van. Ha már hirdeti, a hirdetés linkjét is elküldheti. Átbeszéljük a lehetőségeket és a következő lépést.','Tell us where the apartment is and its current condition. If it is already listed, you can include the listing link. We will discuss the options and the next step.')}</p>
   <p class="value-small">${tx('A megkeresés még nem jelent megrendelést. A munkákat és a feltételeket indulás előtt egyeztetjük.','An enquiry does not commit you to a service. We agree the work and terms before starting.')}</p>
   <p class="mt-md"><a class="link-arrow" href="${site.phoneHref}">${esc(site.phone)}</a></p></div>
-  <form class="form" data-invest-form data-preparation-form data-mailto="${esc(site.email)}" action="mailto:${esc(site.email)}" method="POST" enctype="text/plain" aria-describedby="value-form-note">
+  <form class="form" id="hs-form" data-invest-form data-preparation-form data-mailto="${esc(site.email)}" action="mailto:${esc(site.email)}" method="POST" enctype="text/plain" aria-describedby="value-form-note">
     <input type="hidden" name="_subject" value="${tx('Home Staging — Urban Flip Studio','Home Staging enquiry — Urban Flip Studio')}"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
     <div class="value-trap" aria-hidden="true"><label for="value-website">${tx('Hagyja üresen','Leave empty')}</label><input id="value-website" name="_honey" tabindex="-1" autocomplete="off"></div>
     <div class="form__row"><div class="field"><label for="value-name">${tx('Név','Name')} *</label><input id="value-name" name="name" autocomplete="name" maxlength="120" required></div><div class="field"><label for="value-email">E-mail *</label><input id="value-email" name="email" type="email" autocomplete="email" maxlength="180" required></div></div>
     <div class="form__row"><div class="field"><label for="value-location">${tx('Hol van a lakás?','Apartment location')} *</label><input id="value-location" name="location" placeholder="${tx('Pl. Budapest, XI. kerület','E.g. Budapest, District XI')}" maxlength="180" required></div><div class="field"><label for="value-phone">${tx('Telefonszám (nem kötelező)','Phone (optional)')}</label><input id="value-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div></div>
     <div class="form__row"><div class="field"><label for="hs-area">${tx('Alapterület (m²)','Floor area (m²)')}</label><input id="hs-area" name="area" type="number" step="any" min="1" inputmode="decimal"></div>
     <div class="field"><label for="hs-purpose">${tx('Mire készül?','What are you planning?')}</label><select id="hs-purpose" name="purpose"><option value="">${tx('Még mérlegelem','Undecided')}</option><option>${tx('Eladás','Selling')}</option><option>${tx('Kiadás','Letting')}</option></select></div></div>
+    <p id="hs-summary" role="status" hidden></p>
     <div class="field"><label for="value-condition">${tx('Milyen állapotú a lakás?','What condition is the apartment in?')} *</label><select id="value-condition" name="condition" required><option value="">${tx('Válasszon…','Please choose…')}</option>${[
       ['Jó állapotú, de ráférne egy kis frissítés','Good condition, needs a refresh'],['Üres vagy elavult berendezésű','Vacant or dated furnishings'],['Elhanyagolt / felújítandó','Neglected / needs renovation'],['Félkész / befejezésre vár','Unfinished'],['Teljes felújítást szeretnék','I am interested in a full renovation'],
     ].map(([hu,en])=>`<option>${esc(tx(hu,en))}</option>`).join('')}</select></div>
@@ -62,7 +102,8 @@ export function valueEnhancementPage() {
        <div><span class="eyebrow">Home Staging · Budapest</span>
        <h1>${tx('Hozzuk ki a legtöbbet a lakásából eladás vagy kiadás előtt','Prepare your apartment for sale or rent')}</h1>
        <p class="lead">${tx('Kijavítjuk, ami zavaró, felfrissítjük a falakat és berendezzük a szobákat. Már az első fotókon látszódjon, milyen lenne itt élni.','We repair worn details, refresh the walls and style the rooms so viewers can picture living here from the first photo.')}</p>
-       <p>${tx('Az egyeztetett munkát előre rögzített, fix négyzetméteráron vállaljuk.','We agree a fixed rate per square metre before the work begins.')}</p>${cta()}</div>
+       <p>${tx('Az egyeztetett munkát előre rögzített, fix négyzetméteráron vállaljuk.','We agree a fixed rate per square metre before the work begins.')}</p>
+       <div class="btn-row">${cta()}<a class="link-arrow" href="#arak">${tx('Kiszámolom a díjat','Calculate the fee')} <span aria-hidden="true">↓</span></a></div></div>
        <figure>${Picture(project.hero,{alt:{hu:'Projekt BB21 · A berendezett nappali',en:'Project BB21 · The finished living room'},eager:true,sizes:'(min-width:900px) 55vw, 95vw'})}<figcaption>${tx('Projekt BB21 · Részleges felújítás és berendezés','Project BB21 · Partial renovation and styling')}</figcaption></figure>
       </div></div></section>
     <section class="section section--alt"><div class="wrap split">
@@ -75,12 +116,7 @@ export function valueEnhancementPage() {
     <section class="section"><div class="wrap"><h2>${tx('Mi kerülhet az ajánlatba?','What can we include?')}</h2>
       <ul class="value-tasks mt-lg">${preparationTasks.map(item=>`<li>${icon(item.icon)}<h3>${esc(t(item.title))}</h3><p>${esc(t(item.text))}</p></li>`).join('')}</ul>
     </div></section>
-    <section class="section value-pricing" id="arak"><div class="wrap split">
-     <h2>${tx('Fix négyzetméterár, előre ismert végösszeg','A fixed rate and a clear total')}</h2>
-     <div><p>${tx('A bejárás után összeírjuk a feladatokat, az anyagokat és a szükséges bútorokat. Erre a tartalomra adunk egy fix bruttó négyzetméterárat.','After visiting, we list the work, materials and furnishings, then quote a fixed gross rate per square metre for that scope.')}</p>
-     <p><strong>${tx('Egyeztetett alapterület × fix Ft/m² = a felkészítés bruttó díja','Agreed floor area × fixed HUF/m² = total preparation fee')}</strong></p>
-     <p>${tx('A munkát Ön rendeli meg és fizeti. Ha közben pluszfeladat merül fel, az árában is megegyezünk, mielőtt hozzálátunk.','You commission and pay for the work. We agree the price of any extra work with you before proceeding.')}</p></div>
-    </div></section>
+    ${pricing()}
     <section class="section section--alt" aria-labelledby="value-faq-title"><div class="wrap value-faq">
       ${SectionHeading({eyebrow:tx('Kérdések és válaszok','Questions and answers'),title:tx('Amit még érdemes tudnia.','What else you may want to know.'),id:'value-faq-title'})}
       ${faq.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}

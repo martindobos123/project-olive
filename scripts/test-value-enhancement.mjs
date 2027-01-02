@@ -1,8 +1,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { staging, stagingTotal, formatFee } from '../src/assets/value-enhancement.mjs';
 const read = p => readFileSync(new URL('../'+p,import.meta.url),'utf8');
 
+test('home staging uses one gross price per square metre for both locales',()=>{
+  assert.equal(staging.rate,21900);
+  for(const [area,fee] of [[15,328500],[60,1314000],[72.5,1587750],[100,2190000],[300,6570000]]){
+    assert.equal(stagingTotal(area),fee);
+  }
+  for(const invalid of [14,301,0,NaN,Infinity,'60',null])assert.equal(stagingTotal(invalid),null);
+  for(const [lang,path] of [['hu','erteknoveles'],['en','en/sale-preparation']]){
+    const html=read(path+'/index.html');
+    assert.ok(html.includes('data-preparation-fee'));
+    assert.match(html, /src="\/assets\/value\.js\?v=/);
+    assert.match(html, /for="hs-range"/);
+    assert.match(html, /id="hs-range" min="15" max="300" step="1" value="60"/);
+    assert.ok(html.includes(formatFee(staging.rate,lang)+'/m²'));
+    assert.ok(html.includes(formatFee(stagingTotal(staging.initial),lang)));
+    assert.ok(html.includes('href="#hs-form"')&&html.includes('id="hs-form"'));
+  }
+});
 test('both languages expose discoverable, indexable pages with matching FAQ and accessible enquiry forms',()=>{
   for(const [route,other,home,services,privacy] of [
     ['/erteknoveles/','/en/sale-preparation/','index.html','szolgaltatasok/index.html','adatkezeles/index.html'],
@@ -29,7 +47,7 @@ test('both languages expose discoverable, indexable pages with matching FAQ and 
     assert.ok(html.includes('role="status" aria-live="polite"'));
     assert.ok(read(privacy).includes(route.startsWith('/en')?'sale-preparation':'Home Staging'));
     assert.ok(html.indexOf('id="value-faq-title"')<html.indexOf('id="egyeztetes"'));
-    assert.doesNotMatch(html,/jutalék|saját költség|data-preparation-fee|after commission|we pay upfront|pay after selling/i);
+    assert.doesNotMatch(html,/jutalék|saját költség|after commission|we pay upfront|pay after selling/i);
     assert.ok(html.includes('Home Staging')&&html.includes('hs-area')&&html.includes('hs-purpose'));
     assert.match(html,/fix négyzetméterár|fixed rate per square metre/i);
   }

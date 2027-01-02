@@ -1,3 +1,5 @@
+import { staging, formatFee } from '../assets/value-enhancement.mjs';
+
 export const preparationTasks = [
   { icon:'boxes', title:{hu:'Pakolás és rend',en:'Decluttering and order'}, text:{hu:'Átrendezzük a bútorokat, rendet teszünk, és megbeszéljük, mely tárgyakat érdemes elpakolni, hogy jobban látszódjon a lakás.',en:'We rearrange furniture, tidy up and agree which items to put away so buyers can see the apartment clearly.'} },
   { icon:'sparkle', title:{hu:'Tisztaság és friss festés',en:'Cleaning and fresh paint'}, text:{hu:'Megszervezzük a takarítást, és ahol indokolt, tisztasági festéssel frissítjük fel a helyiségeket.',en:'We arrange cleaning and refresh rooms with a coat of paint where it will make a difference.'} },
@@ -8,8 +10,8 @@ export const preparationTasks = [
 ];
 export const preparationFaq = [
  ['Hogyan számolják ki a díjat?', 'How is the fee calculated?',
- 'A felmérés után az egyeztetett munkákra fix négyzetméterárat adunk. Az ajánlatban szereplő alapterületet ezzel szorozzuk meg. A teljes bruttó összeget még a kezdés előtt megkapja.',
- 'After the visit we quote a fixed rate per square metre for the agreed work. We multiply it by the floor area in the proposal and give you the gross total before starting.'],
+ `A home staging szolgáltatási díja bruttó ${formatFee(staging.rate,'hu')}/m². Ezt szorozzuk meg a felkészítendő alapterülettel. Az anyagokat, a bútorokat, a kivitelezést, a szállítást és a fotózást külön árazzuk. A teljes összeget a bejárás után, a munka kezdete előtt rögzítjük.`,
+ `The gross home staging fee is ${formatFee(staging.rate,'en')}/m², multiplied by the area to be staged. We quote separately for materials, furniture, trades, delivery and photography. We confirm the total after the visit and before work begins.`],
  ['Ki fizeti a felkészítést?', 'Who pays for the work?',
  'A tulajdonos rendeli meg és fizeti a munkát az elfogadott ajánlat szerint. A díj független attól, hogy mikor és milyen áron talál vevőt vagy bérlőt.',
  'The owner commissions and pays for the agreed work. The fee is independent of the eventual price and date of sale or letting.'],

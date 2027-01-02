@@ -164,7 +164,7 @@ ${(page.campaignAssets||page.path==='/en/services/renovation-for-overseas-owners
 ${page.key==='contact'&&lang==='hu'?`<link rel="stylesheet" href="${assets['quote-context.css']}"><script src="${assets['quote-context.js']}" data-endpoint="${calculatorEndpoint}" defer></script>\n`:''}<script src="${assets[isPaybackGuide(page)?'guide-measurement.js':'measurement.js']}" defer></script>
 ${page.key==='bespoke' ? `<link rel="stylesheet" href="${assets['bespoke.css']}">` : ''}${page.investorAssets ? `<link rel="stylesheet" href="${assets['investor.css']}"><script type="module" src="${assets['investor.js']}"></script>` : ''}
 ${page.interiorAssets ? `<link rel="stylesheet" href="${assets['interior.css']}"><script type="module" src="${assets['interior.js']}"></script>` : ''}
-${page.valueAssets ? `<link rel="stylesheet" href="${assets['value.css']}"><script type="module" src="${assets['investor.js']}"></script>` : ''}
+${page.valueAssets ? `<link rel="stylesheet" href="${assets['value.css']}"><script type="module" src="${assets['investor.js']}"></script><script type="module" src="${assets['value.js']}"></script>` : ''}
 <script src="${assets['site.js']}" defer></script>
 ${page.jsonLd.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 ${page.key==='renovation'?`<link rel="stylesheet" href="${assets['interior.css']}">`:''}${['home','about','projects','renovation','valueEnhancement'].includes(page.key)?`<link rel="stylesheet" href="${assets['studio-pages.css']}">`:''}
