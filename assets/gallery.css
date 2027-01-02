@@ -27,7 +27,9 @@
 .ga-rule{height:1px;flex:auto;background:var(--line-strong);margin-inline:.5rem}
 .ga-count{font-variant-numeric:tabular-nums;font-size:.95rem;letter-spacing:.07em;color:var(--ink-soft)}
 .ga-count span{color:var(--olive-deep);font-weight:600}
-.ga-page .ga-paging button{border:1px solid var(--line-strong);border-radius:50%;width:46px;height:46px;line-height:1;font-size:1.35rem;display:grid;place-items:center}
+.ga-page .ga-paging button{border:1.5px solid var(--olive);background:var(--bg-alt);color:var(--olive-deep);border-radius:50%;width:50px;height:50px;display:grid;place-items:center;stroke-width:2.2;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ga-paging svg{width:24px;height:24px}
+.ga-page .ga-paging button:is(:active,:focus-visible){background:var(--olive-deep);color:var(--bg)}
 .ga-picks{display:flex;flex-wrap:wrap;gap:clamp(.45rem,.7vw,.66rem)}
 .ga-picks button{position:relative;flex:1 0 16%;min-width:0;aspect-ratio:1.32;background:var(--stone);min-height:44px}
 .ga-picks button[aria-pressed=true]{outline:1.5px solid var(--olive-deep);outline-offset:3px}
@@ -40,11 +42,11 @@
 .is-ready .ga-story{grid-row:3;padding:0}
 .is-ready .ga-picks{grid-row:4;margin-top:.35rem}
 @media(min-width:900px){
- .ga-stage.is-ready{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;gap:0 clamp(2.2rem,5.3vw,5rem)}
- .is-ready .ga-visual{grid-area:1/1/-1/2;align-self:center}
+ .ga-stage.is-ready{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr auto;gap:0 clamp(2.2rem,5.3vw,5rem)}
+ .is-ready .ga-visual{grid-area:1/1/5/2;align-self:end}
  .is-ready .ga-story{grid-area:2/2}
- .is-ready .ga-paging{grid-area:3/2;margin-block:clamp(1rem,2.2vw,2rem)}
- .is-ready .ga-picks{grid-area:4/2;margin:0}
+ .is-ready .ga-paging{grid-area:5/1;margin-top:1rem}
+ .is-ready .ga-picks{grid-area:3/2;margin-top:clamp(1.4rem,2.4vw,2.25rem)}
 }
 @media(max-width:899px){
  .ga-top{max-width:44rem}

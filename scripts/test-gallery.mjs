@@ -15,12 +15,18 @@ test('all project comparisons appear once, with the V15 corner first and kitchen
 });
 
 for (const [prefix,url] of [['','/galeria/'],['en/','/en/gallery/']]) {
-  test('homepage lets visitors browse the same pairs and open each gallery view '+url,()=>{
+  test('homepage opens with the straight-on kitchen pair and keeps only titles and controls '+url,()=>{
     const home=read(prefix+'index.html');
     const tour=home.split('class="home-tour"')[1].split('</section>')[0];
     const gallery=read(url.slice(1)+'index.html');
-    const ids=[...gallery.matchAll(/class="ga-scene" id="([^"]+)"/g)].map(m=>m[1]);
-    assert.deepEqual([...tour.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),ids.map(id=>url+'#'+id));
+    const sources=html=>[...html.matchAll(/<img src="([^"]+\/before\/[^"]+)"/g)].map(m=>m[1]);
+    const photos=sources(tour);
+    assert.match(photos[0],/v15\/before\/nappali-szemben-/);
+    assert.match(photos[4],/v15\/before\/nappali-\d/);
+    assert.deepEqual(photos.sort(),sources(gallery).sort());
+    assert.doesNotMatch(tour,/<a |<p>|Teljes galéria|Full gallery/);
+    assert.ok(tour.indexOf('class="home-tour__buttons"')>tour.lastIndexOf('class="ba__pair"'));
+    assert.equal(gallery.match(/class="ga-story"[\s\S]*?<\/h2><p>[^<]+<\/p>/g).length,14);
     assert.match(tour,/data-turn="-1"/);
     assert.match(tour,/data-turn="1"/);
     assert.equal(tour.match(/data-mode="slider"/g).length,comparisons.length);

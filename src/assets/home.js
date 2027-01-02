@@ -23,6 +23,7 @@ const tour = document.querySelector('.home-tour');
 if (tour) {
   const slides = [...tour.querySelectorAll('.home-tour__scene')];
   const controls = tour.querySelector('.home-tour__buttons');
+  const number = controls.querySelector('[data-current]');
   const status = tour.querySelector('[role="status"]');
   let current = 0;
   let target = 0;
@@ -48,7 +49,8 @@ if (tour) {
     next.hidden = false;
     current = target;
     controls.removeAttribute('aria-busy');
-    status.textContent = next.querySelector('.home-tour__title').innerText.replace(/\s+/g,' ');
+    number.textContent = String(current+1).padStart(2,'0');
+    status.textContent = number.textContent+' / '+slides.length+' · '+next.querySelector('.ba').dataset.room;
   }
   controls.querySelectorAll('button').forEach(button => {
     button.addEventListener('click', () => turn(Number(button.dataset.turn)));

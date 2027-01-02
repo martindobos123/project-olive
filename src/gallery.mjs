@@ -60,29 +60,35 @@ const pad=n=>String(n).padStart(2,'0');
 const splitAt = { 'shower-01':27, 'bathroom-01':36, 'loggia-01':34, 'bedroom-01':40 };
 const comparisonId = (code,room) => (code.split(' ').at(-1)+'-'+room).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ +/g,'-');
 
+function pairArrows(attr) {
+  return [-1,1].map(step=>`<button type="button" ${attr}="${step}" aria-label="${step===1?tx('Következő képpár','Next pair'):tx('Előző képpár','Previous pair')}">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="${step===1?'M3 12h18m-7-7 7 7-7 7':'M21 12H3m7-7-7 7 7 7'}"/></svg>
+  </button>`).join('');
+}
+
 export function homeComparisons() {
   const label=tx('Felújítások előtte és utána','Renovations before and after');
+  // Keep the gallery order independent from the straight-on V15 opener here.
+  const slides=[...comparisons];
+  const opener=slides.findIndex(({pair})=>pair.pairId==='living-room-00');
+  if(opener>0) [slides[0],slides[opener]]=[slides[opener],slides[0]];
   return `<div class="home-tour" id="elotte-utana" role="group" aria-label="${label}">
-    <div class="home-tour__buttons" hidden>
-      <button type="button" data-turn="-1" aria-label="${tx('Előző képpár','Previous pair')}">←</button>
-      <button type="button" data-turn="1" aria-label="${tx('Következő képpár','Next pair')}">→</button>
-    </div>
-    <span class="visually-hidden" role="status" aria-atomic="true"></span>
-    ${comparisons.map(({home,pair,note},i)=>{
+    ${slides.map(({home,pair},i)=>{
       const code=t(home.title),room=t(pair.room);
       const heading=pair.pairId==='living-room-00' ? tx('Galériás konyha','Loft kitchen') : room;
-      const position=pad(i+1)+' / '+pad(comparisons.length);
-      const url=href('gallery')+'#'+comparisonId(code,room);
       return `<div class="home-tour__scene" data-split="${splitAt[pair.pairId] ?? 50}"${i?' hidden':''}>
         <div class="home-tour__title">
-          <span class="eyebrow">${esc(code)} <span>${position}</span></span>
+          <span class="eyebrow">${esc(code)}</span>
           <h3>${esc(heading)}</h3>
         </div>
         ${BeforeAfterSlider({...pair,room:code+' · '+room,aspect:'4 / 3'}, {showHeading:false,sizes:'(min-width:1280px) 640px, (min-width:900px) 50vw, 94vw'})}
-        <p>${esc(t(note))}</p>
-        <a href="${esc(url)}">${tx('Teljes galéria','Full gallery')} <span aria-hidden="true">→</span></a>
       </div>`;
     }).join('')}
+    <div class="home-tour__buttons" hidden>
+      <span class="home-tour__count" aria-hidden="true"><span data-current>01</span> / ${pad(slides.length)}</span>
+      ${pairArrows('data-turn')}
+    </div>
+    <span class="visually-hidden" role="status" aria-atomic="true"></span>
   </div>`;
 }
 const imageButton=(image,alt,sizes,content='')=>`<button type="button" class="ga-photo" data-full="${largest(image)}" data-alt="${esc(alt)}" aria-label="${esc(tx('Nagyítás','Enlarge')+' · '+alt)}">${Picture(image,{alt,sizes})}${content}</button>`;
@@ -121,8 +127,7 @@ export function galleryPage(){
         <span class="ga-count" aria-hidden="true"><span data-current>01</span> / ${pad(comparisons.length)}</span>
         <span class="visually-hidden" data-status role="status" aria-atomic="true"></span>
         <span class="ga-rule"></span>
-        <button type="button" data-step="-1" aria-label="${tx('Előző képpár','Previous pair')}">←</button>
-        <button type="button" data-step="1" aria-label="${tx('Következő képpár','Next pair')}">→</button>
+        ${pairArrows('data-step')}
       </div>
       <div class="ga-picks" role="group" aria-label="${tx('Képpár választása','Choose a comparison')}" hidden>
         ${comparisons.map(({home,pair},i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${esc(t(home.title)+' · '+t(pair.room))}">${Picture(pair.after,{alt:'',sizes:'(min-width:900px) 96px, 22vw'})}</button>`).join('')}
