@@ -1,3 +1,4 @@
+import { galleryPage } from './gallery.mjs';
 import { bespokePage, inspirationPhoto } from './bespoke.mjs';
 import {psPage,psCard} from './ps3.mjs';
 import { ProjectCosts, ProjectCostJump } from './project-costs.mjs';
@@ -580,7 +581,7 @@ ${PageHead({ eyebrow: '404', title: 'Ezt az oldalt nem találjuk', intro: 'Lehet
 
 export function allPages() {
   resetMidCta();
-  const pages = [home(), servicesPage(), bespokePage({orgLd,breadcrumbLd,crumb}), projectsIndex(), psPage(), ...projects.map(projectPage), about(), contact(), ...legalPages(), investorPage(), investorPage(true), ...projects.map(investorProjectPage), valueEnhancementPage(), interiorPage(), ...guidePages(),...specialtyPages()];
+  const pages = [home(), servicesPage(), bespokePage({orgLd,breadcrumbLd,crumb}), projectsIndex(), galleryPage(), psPage(), ...projects.map(projectPage), about(), contact(), ...legalPages(), investorPage(), investorPage(true), ...projects.map(investorProjectPage), valueEnhancementPage(), interiorPage(), ...guidePages(),...specialtyPages()];
   for (const p of pages) p.path = href(p.key);
   if (lang === 'hu') pages.push(notFound());
   return pages;

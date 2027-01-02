@@ -73,12 +73,10 @@ function primaryNavigation(path) {
     ['Home Staging', href('valueEnhancement')+'#arak'],
     ['Megvalósult projektköltségek', href('projects')+'#projekt-koltseg']
   ]);
-  const mainLinks = ['projects','about','contact'].map(key =>
-    navLink(site.nav.find(item => item.key === key), path)
-  );
-  if (lang === 'en') return [services, ...mainLinks].join('');
-  return [services, mainLinks[0], prices,
-    navLink({key:'guides',label:{hu:'Tudástár'}}, path), ...mainLinks.slice(1)].join('');
+  const link = key => navLink(site.nav.find(item => item.key === key), path);
+  return [services, link('projects'), link('gallery'),
+    ...(lang === 'hu' ? [prices, navLink({key:'guides',label:{hu:'Tudástár'}}, path)] : []),
+    link('about'), link('contact')].join('');
 }
 
 export function Header({ path, overlay = false, alternates }) {

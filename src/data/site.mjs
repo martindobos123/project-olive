@@ -32,6 +32,7 @@ export const site = {
   nav: [
     { label: { hu: 'Szolgáltatások', en: 'Services' }, key: 'services' },
     { label: { hu: 'Projektek', en: 'Projects' }, key: 'projects' },
+    { label: { hu: 'Galéria', en: 'Gallery' }, key: 'gallery' },
     { label: { hu: 'Home Staging', en: 'Home Staging' }, key: 'valueEnhancement' },
     { label: { hu: 'Lakberendezés', en: 'Interior design' }, key: 'interior' },
     { label: { hu: 'Befektetőknek', en: 'Investors' }, key: 'investors' },

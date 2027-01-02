@@ -48,6 +48,8 @@ const measurementAsset = paths => 'window.__ufsMeasurementConfig = ' + JSON.stri
 setLang('hu');
 const assetSrc = {
   'web-vitals-6.2.3.js': readFileSync(join(ROOT,'src/assets/web-vitals-6.2.3.js'),'utf8'),
+  'gallery.css': readFileSync(join(ROOT,'src/assets/gallery.css'),'utf8'),
+  'gallery.js': readFileSync(join(ROOT,'src/assets/gallery.js'),'utf8'),
   'bespoke.css': readFileSync(join(ROOT,'src/assets/bespoke.css'),'utf8'),
   'home.js': readFileSync(join(ROOT,'src/assets/home.js'),'utf8'),
   'buyer.js': readFileSync(join(ROOT,'src/assets/buyer.js'),'utf8'),
@@ -165,7 +167,7 @@ ${page.key==='contact'&&lang==='hu'?`<link rel="stylesheet" href="${assets['quot
 ${page.key==='bespoke' ? `<link rel="stylesheet" href="${assets['bespoke.css']}">` : ''}${page.investorAssets ? `<link rel="stylesheet" href="${assets['investor.css']}"><script type="module" src="${assets['investor.js']}"></script>` : ''}
 ${page.interiorAssets ? `<link rel="stylesheet" href="${assets['interior.css']}"><script type="module" src="${assets['interior.js']}"></script>` : ''}
 ${page.valueAssets ? `<link rel="stylesheet" href="${assets['value.css']}"><script type="module" src="${assets['investor.js']}"></script><script type="module" src="${assets['value.js']}"></script>` : ''}
-<script src="${assets['site.js']}" defer></script>
+<script src="${assets['site.js']}" defer></script>${page.key==='gallery' ? `<link rel="stylesheet" href="${assets['gallery.css']}"><script defer src="${assets['gallery.js']}"></script>` : ''}
 ${page.jsonLd.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 ${page.key==='renovation'?`<link rel="stylesheet" href="${assets['interior.css']}">`:''}${['home','about','projects','renovation','valueEnhancement'].includes(page.key)?`<link rel="stylesheet" href="${assets['studio-pages.css']}">`:''}
 </head>
@@ -173,7 +175,7 @@ ${page.key==='renovation'?`<link rel="stylesheet" href="${assets['interior.css']
 <a class="skip-link" href="#tartalom">${t({ hu: 'Ugrás a tartalomhoz', en: 'Skip to content' })}</a>
 ${page.landing ? `<header class="header header--landing"><div class="header__inner"><a class="brand" href="${href('home')}">${esc(site.name)}</a><div class="header__end">${LangSwitch(alternates)}<a class="btn btn--solid" href="#erdeklodes">${t({hu:'Egyeztessünk',en:'Let’s talk'})}</a></div></div></header>` : Header({ path: page.path, overlay: !!page.overlayHeader, alternates })}
 ${page.body}
-${!['contact','terms','cookies','privacy','bespoke'].includes(page.key)&&!page.path?.includes('/kalkulator/')&&page.path!=='/404.html'?`<a class="scroll-contact" data-cta="scroll_contact" href="${page.landing?'#erdeklodes':page.key==='interior'?'#ajanlatkeres':href('contact')}" hidden>${t({hu:'Egyeztetést kérek',en:'Get in touch'})} <span aria-hidden="true">→</span></a>`:''}
+${!['contact','terms','cookies','privacy','bespoke','gallery'].includes(page.key)&&!page.path?.includes('/kalkulator/')&&page.path!=='/404.html'?`<a class="scroll-contact" data-cta="scroll_contact" href="${page.landing?'#erdeklodes':page.key==='interior'?'#ajanlatkeres':href('contact')}" hidden>${t({hu:'Egyeztetést kérek',en:'Get in touch'})} <span aria-hidden="true">→</span></a>`:''}
 ${page.landing ? `<footer class="footer"><div class="wrap"><p class="footer__brand">${esc(site.name)}</p><p>Budapest · <a href="${site.phoneHref}">${esc(site.phone)}</a> · <a href="mailto:${site.email}">${esc(site.email)}</a></p><p><a href="${href('privacy')}">${t({hu:'Adatkezelési tájékoztató',en:'Privacy notice'})}</a> · <a href="${href('imprint')}">${t({hu:'Impresszum',en:'Legal notice'})}</a> · <a href="${href('terms')}">${t({hu:'ÁSZF',en:'Terms'})}</a> · <a href="${href('cookies')}">${t({hu:'Sütitájékoztató',en:'Cookies'})}</a>${measurement.active ? ` · <a href="#consent" data-consent-open>${t({hu:'Mérési beállítások',en:'Measurement settings'})}</a>` : ''}</p></div></footer>` : Footer()}
 ${measurement.active ? ConsentBanner() : ''}
 </body>
@@ -234,5 +236,5 @@ for(const l of LANGS){
  const rows=[30,35,45,50,54,55,60,70,80,100].map(a=>[a,...bands.flat().map(n=>n*a),site.url+href('guide:0',l)]);
  out(hu?'arak-budapest-2027.csv':'budapest-costs-2027.csv','\uFEFF'+[columns,...rows].map(r=>r.join(sep)).join('\r\n')+'\r\n');
 }
-out('llms.txt',['# '+site.name,'','> Budapest, Hungary. Apartment renovation, interior design and furnishing. English and Hungarian. Gross indicative prices in HUF.','',...LANGS.flatMap(l=>['## '+(l==='hu'?'Magyar':'English'),'',...pages.filter(p=>p.key && !p.noindex && p.path===href(p.key,l) && (['home','renovation','interior','about','contact','guides','projects','services','bespoke','guide:0','guide:2','guide:9','guide:20','guide:21'].includes(p.key)||/^(profile|project|special):/.test(p.key))).map(p=>`- [${p.title.split(' | ')[0]}](${site.url}${p.path})`),''])].join('\n'));
+out('llms.txt',['# '+site.name,'','> Budapest, Hungary. Apartment renovation, interior design and furnishing. English and Hungarian. Gross indicative prices in HUF.','',...LANGS.flatMap(l=>['## '+(l==='hu'?'Magyar':'English'),'',...pages.filter(p=>p.key && !p.noindex && p.path===href(p.key,l) && (['home','renovation','interior','about','contact','guides','projects','gallery','services','bespoke','guide:0','guide:2','guide:9','guide:20','guide:21'].includes(p.key)||/^(profile|project|special):/.test(p.key))).map(p=>`- [${p.title.split(' | ')[0]}](${site.url}${p.path})`),''])].join('\n'));
 

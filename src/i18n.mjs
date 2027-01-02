@@ -20,6 +20,7 @@ const ROUTES = {
   services: { hu: '/szolgaltatasok/', en: '/en/services/' },
   bespoke: { hu: '/egyedi-projektek/', en: '/en/bespoke-projects/' },
   interior: { hu: '/lakberendezes/', en: '/en/interior-design/' },
+  gallery: { hu: '/galeria/', en: '/en/gallery/' },
   projects: { hu: '/projektek/', en: '/en/projects/' },
   about: { hu: '/rolunk/', en: '/en/about/' },
   contact: { hu: '/kapcsolat/', en: '/en/contact/' },
