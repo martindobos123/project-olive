@@ -58,12 +58,39 @@ const photos=sequence.map(key=>{
 const pad=n=>String(n).padStart(2,'0');
 // Start with a little more of the finished room when its main detail is on the left.
 const splitAt = { 'shower-01':27, 'bathroom-01':36, 'loggia-01':34, 'bedroom-01':40 };
+const comparisonId = (code,room) => (code.split(' ').at(-1)+'-'+room).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ +/g,'-');
+
+export function homeComparisons() {
+  const label=tx('Felújítások előtte és utána','Renovations before and after');
+  return `<div class="home-tour" id="elotte-utana" role="group" aria-label="${label}">
+    <div class="home-tour__buttons" hidden>
+      <button type="button" data-turn="-1" aria-label="${tx('Előző képpár','Previous pair')}">←</button>
+      <button type="button" data-turn="1" aria-label="${tx('Következő képpár','Next pair')}">→</button>
+    </div>
+    <span class="visually-hidden" role="status" aria-atomic="true"></span>
+    ${comparisons.map(({home,pair,note},i)=>{
+      const code=t(home.title),room=t(pair.room);
+      const heading=pair.pairId==='living-room-00' ? tx('Galériás konyha','Loft kitchen') : room;
+      const position=pad(i+1)+' / '+pad(comparisons.length);
+      const url=href('gallery')+'#'+comparisonId(code,room);
+      return `<div class="home-tour__scene" data-split="${splitAt[pair.pairId] ?? 50}"${i?' hidden':''}>
+        <div class="home-tour__title">
+          <span class="eyebrow">${esc(code)} <span>${position}</span></span>
+          <h3>${esc(heading)}</h3>
+        </div>
+        ${BeforeAfterSlider({...pair,room:code+' · '+room,aspect:'4 / 3'}, {showHeading:false,sizes:'(min-width:1280px) 640px, (min-width:900px) 50vw, 94vw'})}
+        <p>${esc(t(note))}</p>
+        <a href="${esc(url)}">${tx('Teljes galéria','Full gallery')} <span aria-hidden="true">→</span></a>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
 const imageButton=(image,alt,sizes,content='')=>`<button type="button" class="ga-photo" data-full="${largest(image)}" data-alt="${esc(alt)}" aria-label="${esc(tx('Nagyítás','Enlarge')+' · '+alt)}">${Picture(image,{alt,sizes})}${content}</button>`;
 function scene({home,pair,note},i) {
   const code=t(home.title),room=t(pair.room);
   const visual=BeforeAfterSlider({...pair,aspect:'4 / 3',note:null,room:code+' · '+room},{eager:i===0,sizes:'(min-width:1250px) 750px, (min-width:900px) 58vw, 94vw'});
   const zoom=tx('Képpár nagyítása','Enlarge pair')+' · '+code+' · '+room;
-  const anchor=(code.split(' ').at(-1)+'-'+room).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ +/g,'-');
+  const anchor=comparisonId(code,room);
   return `<div class="ga-scene" id="${esc(anchor)}" data-scene>
     <div class="ga-visual" data-gallery data-split="${splitAt[pair.pairId] ?? 50}">
       ${visual}

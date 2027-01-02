@@ -15,6 +15,20 @@ test('all project comparisons appear once, with the V15 corner first and kitchen
 });
 
 for (const [prefix,url] of [['','/galeria/'],['en/','/en/gallery/']]) {
+  test('homepage lets visitors browse the same pairs and open each gallery view '+url,()=>{
+    const home=read(prefix+'index.html');
+    const tour=home.split('class="home-tour"')[1].split('</section>')[0];
+    const gallery=read(url.slice(1)+'index.html');
+    const ids=[...gallery.matchAll(/class="ga-scene" id="([^"]+)"/g)].map(m=>m[1]);
+    assert.deepEqual([...tour.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),ids.map(id=>url+'#'+id));
+    assert.match(tour,/data-turn="-1"/);
+    assert.match(tour,/data-turn="1"/);
+    assert.equal(tour.match(/data-mode="slider"/g).length,comparisons.length);
+    assert.equal(tour.match(/data-split="\d+" hidden/g).length,comparisons.length-1);
+    assert.equal(tour.match(/loading="lazy"/g).length,comparisons.length*2);
+    assert.ok(home.indexOf('/assets/home.js')>home.indexOf('/assets/site.js'));
+  });
+
   test('gallery links, photographs and slider modes '+url,()=>{
     const page=read(url.slice(1)+'index.html');
     const home=read(prefix+'index.html');

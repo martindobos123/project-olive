@@ -1,4 +1,4 @@
-import { galleryPage } from './gallery.mjs';
+import { galleryPage, homeComparisons } from './gallery.mjs';
 import { tradePage } from './trade.mjs';
 import { bespokePage, inspirationPhoto } from './bespoke.mjs';
 import {psPage,psCard} from './ps3.mjs';
@@ -123,7 +123,7 @@ ${press()}
     })}</p>
     <p class="mt-md"><a class="link-arrow" href="${href('contact')}">${t({ hu: 'Beszéljünk az Ön lakásáról', en: 'Let’s talk about your home' })}</a></p>
   </div>
-  <div class="ba-list ba-list--single">${BeforeAfterSlider({ ...projectBySlug['vamhaz-korut'].beforeAfter[0], room: { hu: 'Projekt V15 — bontás közben és készen', en: 'Projekt V15 — mid-demolition and finished' } })}</div>
+  ${homeComparisons()}
 </div></section>
 <section class="section studio-calling" aria-labelledby="studio-calling"><div class="wrap studio-calling__grid">
   <header class="studio-calling__head"><h2 id="studio-calling">${t({ hu: 'Nekünk ez hivatás', en: 'This is our calling' })}</h2></header>
