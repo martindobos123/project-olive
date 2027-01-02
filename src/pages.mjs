@@ -62,13 +62,18 @@ const closingCta = () => ContactCTA({
 const whyList = () => `<ul class="why">${why.map((w) => `<li>${esc(t(w))}</li>`).join('')}</ul>`;
 
 /* ===================== KEZDŐLAP ===================== */
-const studioStatement = (includeOpening = false, afterOpening = '') => `
-    <p>${includeOpening ? 'Mitől lesz jó egy szolgáltatás? ' : ''}Attól, hogy az csinálja aki 30 éve a piacon van? Hogy gyors? Hogy olcsó?</p>${afterOpening}
+const recommendation = () => t({
+  hu: 'Akkor végeztük jól a dolgunkat, ha Ön ugyanolyan szívesen ajánl minket a barátainak, mint amilyen büszkén mutatja meg nekik az új otthonát.',
+  en: 'We know we’ve done our job well when you’re as happy to recommend us to your friends as you are proud to show them your new home.',
+});
+
+const studioStatement = (onHome = false, afterOpening = '') => `
+    <p>${onHome ? 'Mitől lesz jó egy szolgáltatás? ' : ''}Attól, hogy az csinálja aki 30 éve a piacon van? Hogy gyors? Hogy olcsó?</p>${afterOpening}
     <p>Nem mi vagyunk a legrégebben a szakmában, nem mi vagyunk a legolcsóbbak, és összecsapni sem fogjuk a gyorsaság kedvéért.</p>
     <p>Szerintünk az árat, a határidőt és a referenciákat könnyű összehasonlítani. Azt már sokkal nehezebb előre látni, ki mennyire lelkiismeretesen áll majd a munkához. Ki fog még egyszer visszamenni a helyszínre, mert valamit érdemes újra átgondolni? Ki szán időt arra, hogy megkeresse a jobb megoldást?</p>
     <p>Ezek vagyunk mi. Számunkra a legfontosabb, hogy kiemelkedő szolgáltatást adjunk az első perctől az utolsóig, amiben a kommunikáció, az odaadás, lelkiismeretesség és a minőségi munka áll. Eddig is, és továbbra is leginkább ajánlások útján kapunk munkákat.</p>
-    <p>Egyszerre kevés projektet vállalunk, és azokba minden energiánkat, ötletünket és lelkesedésünket beletesszük. Odafigyelünk. Kommunikálunk. Ha kell, még egyszer kimegyünk a helyszínre, csinálunk még egy 3D látványtervet, és hétvégén is egyeztetünk.</p>
-    <p>Mert mi tényleg szeretjük ezt csinálni. <strong>Nekünk ez hivatás.</strong></p>`;
+    <p>${onHome ? '' : 'Egyszerre kevés projektet vállalunk, és azokba minden energiánkat, ötletünket és lelkesedésünket beletesszük. '}Odafigyelünk. Kommunikálunk. Ha kell, még egyszer kimegyünk a helyszínre, csinálunk még egy 3D látványtervet, és hétvégén is egyeztetünk.</p>${onHome ? '' : `
+    <p>Mert mi tényleg szeretjük ezt csinálni. <strong>Nekünk ez hivatás.</strong></p>`}`;
 
 function home() {
   const featured = featuredServiceSlugs.map((s) => serviceBySlug[s]);
@@ -93,9 +98,10 @@ ${Hero({
   eyebrow: t({ hu: 'Generálkivitelezés · Enteriőrtervezés · Lakberendezés', en: 'General contracting · Interior design · Furnishing' }),
   title: t({ hu: 'Lakásfelújítás A–Z-ig, a tervezéstől a lakberendezésig.', en: 'Apartment renovation from A to Z, from design to furnishing.' }),
   lead: t({
-    hu: 'Teljes generálfelújítást, önálló lakberendezést és eladásra felkészítést vállalunk Budapesten. Befektetőknek a lakáskereséstől az eladásig intézzük a projektet.',
-    en: 'We offer full apartment renovation, independent interior design and sale preparation in Budapest. For investors, we manage the project from finding the property through to sale.',
+    hu: 'Az első beszélgetéstől a kulcsátadásig velünk, a stúdió két alapítójával dolgozik. Egyszerre kevés projektet vállalunk, és azokba minden energiánkat, ötletünket és lelkesedésünket beletesszük.',
+    en: 'From our first conversation to the day we hand you the keys, you work directly with the two of us, the studio’s founders. We take on just a few projects at a time and put all our energy, ideas and enthusiasm into each one.',
   }),
+  leadEmphasis: t({ hu: 'Mert mi tényleg szeretjük ezt csinálni.', en: 'Because we genuinely love what we do.' }),
   ctas: [
     { label: t({ hu: 'Kérek konzultációt', en: 'Book a consultation' }), href: href('contact') },
     { label: t({ hu: 'Befektetőként csatlakoznék', en: 'Explore investing' }), href: href('investors') },
@@ -134,7 +140,7 @@ ${lang === 'hu' ? `    ${studioStatement(true, `
       en: 'We started Urban Flip Studio as a married couple, renovating our own apartments. Later, clients began trusting us with their homes too.',
     })}</p>
     <p class="studio-calling__lead">${t({ hu: 'A piacon talál nálunk régebb óta dolgozó, olcsóbb vagy gyorsabb csapatot is.', en: 'You can find teams that have been around longer, charge less or work faster.' })} <strong>${t({ hu: 'Mi abban vagyunk igazán jók, hogy meglátjuk, mi lehet egy lakásból, és az ötlettől az utolsó részletig lelkiismeretesen végigvisszük a munkát.', en: 'Our strength is seeing what an apartment can become and carrying the work through with care, from the first idea to the last detail.' })}</strong></p>
-    <p>${t({ hu: 'Egyszerre kevés projektet vállalunk, hogy mindegyikbe beletehessük minden energiánkat és ötletünket. Ha kell, visszamegyünk a helyszínre, készítünk még egy 3D látványtervet, és hétvégén is egyeztetünk. Mert szeretjük, amit csinálunk.', en: 'We take on a few projects at a time so each receives all our energy and ideas. When needed, we go back to the site, make another 3D visualisation and discuss decisions over the weekend. We love what we do.' })}</p>`}
+    <p>${t({ hu: 'Egyszerre kevés projektet vállalunk, hogy mindegyikbe beletehessük minden energiánkat és ötletünket. Ha kell, visszamegyünk a helyszínre, készítünk még egy 3D látványtervet, és hétvégén is egyeztetünk. Mert szeretjük, amit csinálunk.', en: 'When needed, we go back to the site, make another 3D visualisation and discuss decisions over the weekend.' })}</p>`}
     <p class="studio-calling__link"><a class="link-arrow" href="${href('about')}">${t({ hu: 'Bővebben rólunk', en: 'More about us' })}</a></p>${lang === 'hu' ? '\n    </div>' : ''}
   </div>
 </div></section>
@@ -159,7 +165,7 @@ ${lang === 'hu' ? `    ${studioStatement(true, `
   ${SectionHeading({ eyebrow: t({ hu: 'Projektek', en: 'Projects' }), title: t({ hu: 'Válogatott munkáink', en: 'Selected work' }), id: 'proj-title' })}
   <ul class="projects">${projects.map((p) => ProjectCard(p)).join('')}${psCard(3)}</ul>
   ${MidCta({
-    text: t({ hu: 'Tetszik, amit lát? Meséljen a saját lakásáról — megnézzük, mit lehet belőle kihozni.', en: 'Like what you see? Tell us about your own apartment — we’ll look at what it could become.' }),
+    text: recommendation(), statement: true,
     label: t({ hu: 'Mesélek a lakásomról', en: 'Tell us about my apartment' }), phone: true,
   })}
 </div></section>
@@ -495,6 +501,7 @@ ${PageHead({
   ${SectionHeading({ eyebrow: t({ hu: 'Alapelvek', en: 'Principles' }), title: t({ hu: 'Amit tőlünk várhat', en: 'What you can expect from us' }), id: 'miert-title' })}
   ${whyList()}
   <p class="copy mt-lg">${t({ hu: 'További képeket az', en: 'Everyday life in the studio is also on' })} <a href="${site.instagram}" rel="noopener" target="_blank">${t({ hu: 'Instagramon', en: 'Instagram' })}</a>${t({ hu: ' is talál.', en: '.' })}</p>
+  <p class="studio-recommendation"><strong>${esc(recommendation())}</strong></p>
 </div></section>
 ${closingCta()}
 </main>`,

@@ -37,6 +37,17 @@
 }
 /* A két arc a fotó bal oldalán van. A keret közepére igazítjuk őket. */
 .about-start figure img{position:absolute;inset:0;width:126%;max-width:none;height:100%;object-fit:cover;object-position:left 40%}
+.mid-cta--statement{background:none;border:0;padding:0;grid-template-columns:1fr;justify-items:center;gap:var(--sp-md)}
+.mid-cta--statement .btn-row{justify-content:center}
+.mid-cta--statement p,.studio-recommendation{
+  max-width:54rem;margin:0 auto;text-align:center;text-wrap:balance;color:var(--olive-deep);
+  font-family:var(--font-display);font-size:clamp(1.38rem,2.7vw,2.25rem);line-height:1.32;letter-spacing:-.02em;
+}
+.studio-recommendation{margin-top:var(--sp-xl)}
+.mid-cta--statement p strong,.studio-recommendation strong{font-weight:500}
+.mid-cta--statement p::before,.studio-recommendation::before{
+  content:"";display:block;width:3.5rem;height:1px;background:var(--olive);margin:0 auto var(--sp-md)
+}
 .about-voice{background:var(--bg-alt)}
 .about-voice .wrap{max-width:1040px}
 .about-voice h2{margin-bottom:1.1rem}

@@ -111,13 +111,13 @@ export function MobileNavigation({ path, alternates }) {
 </dialog>`;
 }
 
-export function Hero({ image, alt, eyebrow, title, lead, ctas = [] }) {
+export function Hero({ image, alt, eyebrow, title, lead, leadEmphasis, ctas = [] }) {
   return `<section class="hero" aria-labelledby="hero-title">
   <div class="hero__media">${Picture(image, { alt, eager: true, sizes: '100vw' })}</div>
   <div class="hero__content">
     ${eyebrow ? `<span class="hero__eyebrow">${esc(eyebrow)}</span>` : ''}
     <h1 id="hero-title">${esc(title).replace('A–Z-ig','<span style="white-space:nowrap">A–Z-ig</span>')}</h1>
-    ${lead ? `<p class="hero__lead">${esc(lead)}</p>` : ''}
+    ${lead ? `<p class="hero__lead">${esc(lead)}${leadEmphasis ? ` <strong>${esc(leadEmphasis)}</strong>` : ''}</p>` : ''}
     ${ctas.length ? `<div class="btn-row">${ctas.map((c, i) => `<a class="btn ${i ? 'btn--ghost-light' : 'btn--light'}" data-cta="hero-${i + 1}" href="${c.href}">${esc(c.label)}</a>`).join('')}</div>` : ''}
   </div>
 </section>`;
@@ -266,10 +266,10 @@ export function ContactCTA({ title, text, label = t({ hu: 'Beszéljünk a projek
 
 // Közbenső, kisebb kapcsolat-felhívás egy szakasz végére (a témához illő szöveggel). Egy sorban: szöveg + gomb.
 let midCtaN = 0;
-export function MidCta({ text, label, to = href('contact'), phone = false }) {
+export function MidCta({ text, label, to = href('contact'), phone = false, statement = false }) {
   const id = `mid-cta-${++midCtaN}`;
-  return `<aside class="mid-cta" aria-labelledby="${id}">
-  <p id="${id}">${esc(text)}</p>
+  return `<aside class="mid-cta${statement ? ' mid-cta--statement' : ''}" aria-labelledby="${id}">
+  <p id="${id}">${statement ? `<strong>${esc(text)}</strong>` : esc(text)}</p>
   <div class="btn-row"><a class="btn btn--solid" data-cta="mid-section" href="${to}">${esc(label)}</a>${phone ? `<a class="btn btn--line" href="${site.phoneHref}">${esc(site.phone)}</a>` : ''}</div>
 </aside>`;
 }

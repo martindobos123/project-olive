@@ -1,3 +1,16 @@
+.hero__lead{text-wrap:balance}
+.hero__lead strong{display:block;font-weight:600;margin-top:.5em}
+@media(min-width:800px){
+  .hero::after{background:linear-gradient(90deg,rgba(18,20,15,.24),rgba(18,20,15,.16) 43%,transparent 77%),var(--scrim)}
+}
+@media(max-width:799px){
+  .hero h1+.hero__lead{order:0;margin:0 0 1.25rem;line-height:1.45}
+}
+@media(max-width:480px) and (max-height:680px){
+  .hero__content{padding-block:calc(var(--header-h) + 1rem) 1rem}
+  .hero h1+.hero__lead{margin-bottom:1rem;line-height:1.4}
+}
+
 .studio-calling{
   padding-block:clamp(2rem,4vw,3.75rem);
   background:var(--olive-deep);
