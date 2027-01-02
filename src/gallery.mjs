@@ -7,17 +7,21 @@ const tx = (hu,en) => t({hu,en});
 const project = slug => projects.find(p => p.slug === slug);
 const homes = { V15:project('vamhaz-korut'), G14:project('gozmozdony-utca'), BB21:project('balazs-bela-utca') };
 
-// Keep the original display mode and framing for each documented viewpoint.
 const scenes = [
-  ['V15','living-room-00','A régi ajtó helyén ma a konyha áll. Fölötte az acélszerkezetű galérián alakítottuk ki a hálót.','The kitchen now stands where the doorway used to be. We built a bedroom on a steel mezzanine above it.'],
+  ['V15','living-room-01','A sarokszoba magas ablakai ma már a konyhát is bevilágítják. A válaszfal kibontásával a nappali, az étkező és a konyha egy térbe került.','Light from the tall windows now reaches the kitchen. Removing a partition brought the living room, dining area and kitchen together.'],
   ['BB21','bedroom-01','A sötét falat meleg bézsre festettük. A faágyat világos, kárpitozott ágyra cseréltük.','Warm beige replaced the dark feature wall. A bed with a pale upholstered headboard replaced the dark wooden frame.'],
   ['G14','kitchen-01','Az L alakú konyhában az ablak felől kap fényt a munkapult. A magas szekrény a hátsó sarokba került.','Daylight falls across the L-shaped worktop. We placed the tall cabinet in the far corner.'],
   ['BB21','living-room-01','A zöld kanapé helyére világos, ívelt kanapét tettünk. Az ajtó másik oldalán egy olvasósarkot alakítottunk ki.','A curved cream sofa replaced the green one. We made a reading corner on the other side of the door.'],
+  ['V15','living-room-00','A régi ajtó helyén ma a konyha áll. Fölötte az acélszerkezetű galérián alakítottuk ki a hálót.','The kitchen now stands where the doorway used to be. We built a bedroom on a steel mezzanine above it.'],
   ['BB21','kitchen-01','A fekete szekrényeket világosra cseréltük. Az új konyhában a hűtő is a bútorfront mögé került.','Pale fronts replaced the black cabinets. The fridge now sits behind a matching door.'],
-  ['G14','bathroom-01','A keskeny fürdő végébe került a kád. Az ajtó mellett egymással szemben kapott helyet a mosdó és a mosógép.','The bath sits across the far end of this narrow room. The vanity and washing machine face each other near the door.'],
+  ['G14','living-room-01','A kanapét az ablak mellé tettük, így a lakás belseje felé is szabadon jut be a fény. A nappalit a nagy szőnyeg fogja össze.','The sofa sits beside the window so daylight reaches further into the apartment. A large rug brings the seating area together.'],
   ['BB21','bathroom-01','A mosdó alá lebegő szekrény került. Alatta egészen a falig látszik a mintás padló.','The wall-mounted vanity leaves the patterned floor visible all the way to the wall.'],
-  ['BB21','loggia-01','A loggia egyik végébe függőfotel került, mellette az étkezőasztal körül is kényelmesen el lehet férni.','A hanging chair fits at one end of the balcony, with plenty of space around the dining table.'],
   ['V15','shower-01'],
+  ['G14','bedroom-01','Az ágy és a komód között szabadon hagytuk az utat az erkély felé. A régi ajtó helyén most a padlóig érő függönyök keretezik a kijáratot.','We left a clear path between the bed and the dresser to the balcony. Floor-length curtains frame the doorway.'],
+  ['BB21','loggia-01','A loggia egyik végébe függőfotel került, mellette az étkezőasztal körül is kényelmesen el lehet férni.','A hanging chair fits at one end of the balcony, with plenty of space around the dining table.'],
+  ['G14','bathroom-01','A keskeny fürdő végébe került a kád. Az ajtó mellett egymással szemben kapott helyet a mosdó és a mosógép.','The bath sits across the far end of this narrow room. The vanity and washing machine face each other near the door.'],
+  ['V15','light-shaft-01','A régi drótüveges felülvilágító helyén ma tetőablak engedi be a fényt. Körülötte zöld növényfal fut fel a mennyezetig.','A roof window brings daylight through the former wired-glass skylight. Greenery lines the walls of the light well.'],
+  ['G14','wc-01','A szabadon futó csöveket a burkolat mögé rejtettük. A keskeny hátsó falon egy kis polcnak is maradt hely.','We concealed the exposed pipes behind the tiled wall, leaving room for a small shelf above.'],
 ];
 export const comparisons = scenes.map(([code,id,hu,en]) => {
   const home=homes[code], pair=home.beforeAfter.find(p=>p.pairId===id);
@@ -32,15 +36,15 @@ export const comparisons = scenes.map(([code,id,hu,en]) => {
 
 // Each block has two wide views, three details, then the reverse rhythm.
 const sequence = [
-  'V15/gallery/nappali-galeria','BB21/gallery/olvasosarok',
-  'G14/gallery/konyha-reszlet','V15/gallery/galeria-haloszoba','BB21/gallery/etkezo',
+  'V15/gallery/nappali-ablakok','BB21/gallery/olvasosarok',
+  'G14/gallery/konyha-reszlet','V15/gallery/galeria-haloszoba','V15/gallery/nappali-galeria',
   'V15/gallery/furdo-mosdo','G14/gallery/nappali',
   'BB21/gallery/haloszoba','V15/gallery/fenyakna','BB21/gallery/konyha-reszlet',
   'BB21/gallery/nappali','V15/gallery/galeria-kad',
   'G14/gallery/haloszoba-uvegfal','BB21/gallery/furdo-kad','V15/gallery/eloszoba',
   'BB21/gallery/nappali-kanape','V15/gallery/konyha',
   'G14/gallery/etkezo','V15/gallery/furdo-zuhany','BB21/gallery/loggia',
-  'V15/gallery/nappali-ablakok','G14/after/haloszoba',
+  'BB21/gallery/etkezo','G14/after/haloszoba',
   'BB21/gallery/eloszoba','G14/gallery/konyha-bejarat','V15/gallery/galeria-ago',
   'G14/gallery/haloszoba-iroasztal','BB21/gallery/etkezo-konyha',
   'G14/gallery/nappali-ablakok','V15/gallery/nappali-konyha','BB21/gallery/nappali-ablak',
@@ -52,18 +56,22 @@ const photos=sequence.map(key=>{
   return {...photo,home};
 });
 const pad=n=>String(n).padStart(2,'0');
+// Start with a little more of the finished room when its main detail is on the left.
+const splitAt = { 'shower-01':27, 'bathroom-01':36, 'loggia-01':34, 'bedroom-01':40 };
 const imageButton=(image,alt,sizes,content='')=>`<button type="button" class="ga-photo" data-full="${largest(image)}" data-alt="${esc(alt)}" aria-label="${esc(tx('Nagyítás','Enlarge')+' · '+alt)}">${Picture(image,{alt,sizes})}${content}</button>`;
 function scene({home,pair,note},i) {
-  const code=t(home.title),room=t(pair.room),slide=pair.displayMode==='slider';
-  const visual=slide
-    ? BeforeAfterSlider({...pair,note:null,room:code+' · '+room},{eager:i===0,sizes:'(min-width:1250px) 750px, (min-width:900px) 58vw, 94vw'})
-    : `<div class="ga-duo" data-view="${pair.pairId}" data-gallery>${['Before','After'].map((side,j)=>{
-        const label=j?tx('Utána','After'):tx('Előtte','Before');
-        return imageButton(pair[side.toLowerCase()],code+' · '+label+' · '+t(pair['alt'+side]),'(min-width:900px) 30vw, 48vw',`<span class="ba__label">${label}</span>`);
-      }).join('')}</div>`;
+  const code=t(home.title),room=t(pair.room);
+  const visual=BeforeAfterSlider({...pair,aspect:'4 / 3',note:null,room:code+' · '+room},{eager:i===0,sizes:'(min-width:1250px) 750px, (min-width:900px) 58vw, 94vw'});
+  const zoom=tx('Képpár nagyítása','Enlarge pair')+' · '+code+' · '+room;
   const anchor=(code.split(' ').at(-1)+'-'+room).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ +/g,'-');
   return `<div class="ga-scene" id="${esc(anchor)}" data-scene>
-    <div class="ga-visual">${visual}</div>
+    <div class="ga-visual" data-gallery data-split="${splitAt[pair.pairId] ?? 50}">
+      ${visual}
+      <button type="button" class="ga-enlarge" aria-label="${esc(zoom)}" title="${esc(zoom)}" data-full="${largest(pair.before)}" data-alt="${esc(code+' · '+tx('Előtte','Before')+' · '+t(pair.altBefore))}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+      </button>
+      <span hidden data-full="${largest(pair.after)}" data-alt="${esc(code+' · '+tx('Utána','After')+' · '+t(pair.altAfter))}"></span>
+    </div>
     <div class="ga-story">
       <a class="eyebrow" href="${href('project:'+home.slug)}">${code} <span aria-hidden="true">↗</span></a>
       <h2>${room}</h2><p>${t(note)}</p>
@@ -90,7 +98,7 @@ export function galleryPage(){
         <button type="button" data-step="1" aria-label="${tx('Következő képpár','Next pair')}">→</button>
       </div>
       <div class="ga-picks" role="group" aria-label="${tx('Képpár választása','Choose a comparison')}" hidden>
-        ${comparisons.map(({home,pair},i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${esc(t(home.title)+' · '+t(pair.room))}">${Picture(pair.after,{alt:'',sizes:'(min-width:900px) 130px, 30vw'})}</button>`).join('')}
+        ${comparisons.map(({home,pair},i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${esc(t(home.title)+' · '+t(pair.room))}">${Picture(pair.after,{alt:'',sizes:'(min-width:900px) 96px, 22vw'})}</button>`).join('')}
       </div>
     </div>
   </section>

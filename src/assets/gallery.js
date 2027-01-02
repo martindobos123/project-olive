@@ -2,6 +2,12 @@
   const stage = document.querySelector('[data-comparisons]');
   if (!stage) return;
   const scenes = [...stage.querySelectorAll('[data-scene]')];
+  stage.querySelectorAll('[data-split]').forEach(visual => {
+    const slider = visual.querySelector('.ba__range');
+    if (!slider || slider.value !== '50' || visual.dataset.split === '50') return;
+    slider.value = visual.dataset.split;
+    slider.dispatchEvent(new Event('input'));
+  });
   const picks = [...stage.querySelectorAll('.ga-picks button')];
   const number = stage.querySelector('[data-current]');
   const status = stage.querySelector('[data-status]');

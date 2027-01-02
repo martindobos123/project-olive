@@ -374,8 +374,8 @@ ${ProjectCosts(p.slug)}
   ${SectionHeading({
     eyebrow: t({ hu: 'Előtte – utána', en: 'Before – after' }), title: t({ hu: 'Ugyanaz a tér, felújítás előtt és után', en: 'The same space, before and after' }), id: 'elotte-utana',
     intro: t({
-      hu: 'A képeken ugyanaz a helyiség látszik felújítás előtt és után. Húzza el a csúszkát az összehasonlításhoz. A más nézőpontból készült fotókat egymás mellé tettük.',
-      en: 'Each pair shows the same room. Where the viewpoint matches, you can compare them with a slider; otherwise they are shown side by side.',
+      hu: 'Húzza el a csúszkát, és nézze meg, hogyan változott meg a helyiség. Néhány fotó eltérő nézőpontból készült.',
+      en: 'Drag the slider to see how each room changed. Some photos were taken from different angles.',
     }),
   })}
   <div class="ba-list">${p.beforeAfter.map(BeforeAfterSlider).join('')}</div>

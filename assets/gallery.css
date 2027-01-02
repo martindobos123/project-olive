@@ -10,13 +10,14 @@
 .ga-heading .link-arrow,.ga-tail{font-size:clamp(.94rem,1.35vw,1.1rem)}
 .ga-heading .link-arrow{margin-bottom:.25rem}
 .ga-visual,.ga-story{min-width:0}
+.ga-visual{position:relative}
+.ga-page .ga-enlarge{position:absolute;right:.7rem;bottom:.7rem;z-index:4;display:none;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bg);color:var(--ink);box-shadow:0 1px 9px #0002}
+.ga-page .is-ready .ga-enlarge{display:grid}
+.ga-page .ga-enlarge:is(:hover,:focus-visible){background:var(--olive-deep);color:var(--bg)}
 .ga-stage:not(.is-ready) .ga-scene{margin-bottom:2.5rem}
 .ga-visual .ba__head,.ga-visual .ba__hint{display:none}
-.ga-visual .ba__pair,.ga-duo{background:var(--stone)}
+.ga-visual .ba__pair{background:var(--stone)}
 .ga-visual .ba__label{font-size:clamp(.68rem,1vw,.8rem);letter-spacing:.1em}
-.ga-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;aspect-ratio:4/3;background:var(--bg)}
-.ga-duo .ga-photo{height:100%;min-height:0}
-.ga-duo .ga-photo:nth-child(2) .ba__label{left:auto;right:0}
 .ga-story{padding-block:1.25rem}
 .ga-story .eyebrow{display:inline-block;text-decoration:none;margin-bottom:.35rem}
 .ga-story a:hover{text-decoration:underline}
@@ -27,8 +28,8 @@
 .ga-count{font-variant-numeric:tabular-nums;font-size:.95rem;letter-spacing:.07em;color:var(--ink-soft)}
 .ga-count span{color:var(--olive-deep);font-weight:600}
 .ga-page .ga-paging button{border:1px solid var(--line-strong);border-radius:50%;width:46px;height:46px;line-height:1;font-size:1.35rem;display:grid;place-items:center}
-.ga-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.45rem,.8vw,.75rem)}
-.ga-picks button{position:relative;aspect-ratio:1.78;background:var(--stone);min-height:44px}
+.ga-picks{display:flex;flex-wrap:wrap;gap:clamp(.45rem,.7vw,.66rem)}
+.ga-picks button{position:relative;flex:1 0 16%;min-width:0;aspect-ratio:1.32;background:var(--stone);min-height:44px}
 .ga-picks button[aria-pressed=true]{outline:1.5px solid var(--olive-deep);outline-offset:3px}
 .ga-picks button:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
 .ga-picks picture,.ga-photo picture{position:absolute;inset:0}
@@ -47,7 +48,7 @@
 }
 @media(max-width:899px){
  .ga-top{max-width:44rem}
- .ga-picks button{aspect-ratio:1.8}
+ .ga-picks button{aspect-ratio:1.48}
 }
 @media(max-width:560px){
  .ga-heading{align-items:center;position:relative}
@@ -55,7 +56,7 @@
  .ga-heading .link-arrow{position:absolute;right:0;top:-.78rem;padding-block:.65rem;font-size:.88rem;border:none}
  .ga-heading .eyebrow,.ga-story .eyebrow{font-size:.7rem}
  .ga-heading .eyebrow{margin-bottom:1.25rem}
- .ga-visual .ba--slider .ba__pair,.ga-duo{aspect-ratio:1.15}
+ .ga-visual .ba--slider .ba__pair{aspect-ratio:1.15}
  .ga-picks{gap:9px}
 }
 .ga-collection{background:var(--bg-alt);padding-block:clamp(2.6rem,5vw,4.4rem)}
@@ -89,8 +90,3 @@
  .ga-page+.lightbox .lightbox__stage{padding:0}
  .ga-page+.lightbox .lightbox__caption{font-size:.85rem}
 }
-.ga-duo[data-view="living-room-01"] button:last-child img{object-position:24% center}
-.ga-duo[data-view="loggia-01"] button:last-child img{object-position:26% center}
-.ga-duo[data-view="bathroom-01"] button:last-child img{object-position:45% center}
-.ga-duo[data-view="shower-01"] button:first-child img{object-position:35% center}
-.ga-duo[data-view="shower-01"] button:last-child img{object-position:17% center}

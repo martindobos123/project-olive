@@ -2,8 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { comparisons } from '../src/gallery.mjs';
+import { projects } from '../src/data/projects.mjs';
 
 const read = file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+
+test('all project comparisons appear once, with the V15 corner first and kitchen fifth',()=>{
+  assert.equal(comparisons.length,14);
+  const projectPhotos=projects.flatMap(p=>p.beforeAfter.map(pair=>pair.before));
+  assert.deepEqual(comparisons.map(c=>c.pair.before).sort(),projectPhotos.sort());
+  assert.equal(comparisons[0].pair.before,'vamhaz-korut/before/nappali');
+  assert.equal(comparisons[4].pair.before,'vamhaz-korut/before/nappali-szemben');
+});
 
 for (const [prefix,url] of [['','/galeria/'],['en/','/en/gallery/']]) {
   test('gallery links, photographs and slider modes '+url,()=>{
@@ -21,11 +30,22 @@ for (const [prefix,url] of [['','/galeria/'],['en/','/en/gallery/']]) {
     const bath=page.split('id="'+id+'" data-scene>')[1].split('class="ga-story"')[0];
     assert.match(bath,/data-full="\/images\/projects\/v15\/before\/furdo-.*?"/);
     assert.match(bath,/data-full="\/images\/projects\/v15\/gallery\/furdo-zuhany-.*?"/);
-    assert.equal(page.match(/data-mode="slider"/g).length,comparisons.filter(c=>c.pair.displayMode==='slider').length);
+    assert.equal(page.match(/data-mode="slider"/g).length,14);
+    assert.equal(page.match(/class="ga-enlarge"/g).length,14);
+    const listing=prefix?'en/projects/':'projektek/';
+    for (const [id,n] of [['bb21',5],['g14',5],['v15',4]]) {
+      const project=read(listing+id+'/index.html');
+      assert.equal(project.match(/data-mode="slider"/g).length,n);
+    }
+    for (const html of [home,read(listing+'index.html')]) {
+      assert.equal(html.match(/class="pcard__compare"><figure class="ba" data-mode="slider"/g).length,3);
+    }
     assert.doesNotMatch(page,/vamhaz|gozmozdony|balazs-bela|pecz-samu|Vámház|Gőzmozdony|Balázs Béla|Pecz Samu/i);
     const collection=page.split('class="ga-grid" data-gallery>')[1].split('</div>')[0];
     const urls=[...collection.matchAll(/data-full="([^"]+)"/g)].map(m=>m[1]);
-    assert.ok(urls.length>=24);
+    assert.equal(urls.length,30);
+    assert.match(urls[0],/v15\/gallery\/nappali-ablakok-/);
+    assert.match(urls[4],/v15\/gallery\/nappali-galeria-/);
     assert.equal(urls.length,new Set(urls).size);
     assert.ok(urls.every(u=>/\/(gallery|after)\//.test(u)));
     const ld=JSON.parse(page.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);

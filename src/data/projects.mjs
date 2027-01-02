@@ -6,8 +6,7 @@
 // tulajdonos erősítette meg (2026-10-05).
 //
 // beforeAfter párosítás (képmanifest):
-//   displayMode 'slider'      — csak ha a két kép ugyanabból a nézőpontból készült
-//   displayMode 'side-by-side' — ugyanaz a helyiség, de eltérő kameraállás
+//   A galéria és a projektoldalak minden páron csúszkát használnak, eltérő nézőpontból is.
 //   A két kép soha nincs tükrözve, torzítva vagy AI-val módosítva.
 
 const BUDAPEST = { hu: 'Budapest', en: 'Budapest' };
@@ -122,7 +121,7 @@ export const projects = [
         },
       },
       {
-        pairId: 'living-room-01', room: { hu: 'Sarokszoba', en: 'Corner room' }, displayMode: 'side-by-side',
+        pairId: 'living-room-01', room: { hu: 'Sarokszoba', en: 'Corner room' }, displayMode: 'slider',
         before: 'vamhaz-korut/before/nappali', after: 'vamhaz-korut/gallery/nappali-galeria',
         altBefore: { hu: 'A sarokszoba a felújítás előtt: kopott halszálkás parketta, régi radiátorok, két falon magas ablakok', en: 'The corner room before the renovation: worn herringbone parquet, old radiators, tall windows on two walls' },
         altAfter: { hu: 'Ugyanez a sarokszoba nappaliként: világos padló, kanapé, étkezőasztal és a galériaszint', en: 'The same corner room as the living room: light flooring, sofa, dining table and the gallery level' },
@@ -133,18 +132,18 @@ export const projects = [
         },
       },
       {
-        pairId: 'light-shaft-01', room: { hu: 'Fényakna', en: 'Light well' }, displayMode: 'side-by-side',
+        pairId: 'light-shaft-01', room: { hu: 'Fényakna', en: 'Light well' }, displayMode: 'slider',
         before: 'vamhaz-korut/before/fenyakna', after: 'vamhaz-korut/after/fenyakna-alulrol',
         altBefore: { hu: 'A fényakna alulról a felújítás előtt: foltos, drótüveges felülvilágító', en: 'The light well from below before the renovation: a stained, wired-glass skylight' },
         altAfter: { hu: 'A fényakna alulról a felújítás után: zöld növényfal és a tetőablak, spotlámpákkal', en: 'The light well from below after the renovation: green plant wall and the roof window with spotlights' },
         objectPositionBefore: '50% 40%', objectPositionAfter: '50% 50%',
       },
       {
-        pairId: 'shower-01', room: { hu: 'Fürdőszoba', en: 'Bathroom' }, displayMode: 'side-by-side',
+        pairId: 'shower-01', room: { hu: 'Fürdőszoba', en: 'Bathroom' }, displayMode: 'slider',
         before: 'vamhaz-korut/before/furdo', after: 'vamhaz-korut/gallery/furdo-zuhany',
         altBefore: { hu: 'A régi fürdőszoba sárgult káddal', en: 'The old bathroom with a yellowed bathtub' },
         altAfter: { hu: 'A felújított fürdőszoba zöld levélmintás zuhanyfallal, üvegajtóval és márványhatású mosdóval', en: 'The renovated bathroom with a green leaf-patterned shower wall, glass door and marble-effect basin' },
-        objectPositionBefore: '50% 62%', objectPositionAfter: '30% center',
+        objectPositionBefore: '50% 62%', objectPositionAfter: '0% center',
         note: {
           hu: 'A régi kád helyére üvegajtós zuhany került. A zöld, levélmintás falhoz aranyszínű csaptelepet választottunk.',
           en: 'A glass-enclosed shower replaced the old bathtub. We paired the green leaf pattern with gold-toned fittings.',
@@ -247,21 +246,21 @@ export const projects = [
         objectPositionBefore: '50% 55%', objectPositionAfter: '50% 55%', aspect: '3 / 4',
       },
       {
-        pairId: 'living-room-01', room: { hu: 'Nappali', en: 'Living room' }, displayMode: 'side-by-side',
+        pairId: 'living-room-01', room: { hu: 'Nappali', en: 'Living room' }, displayMode: 'slider',
         before: 'gozmozdony-utca/before/nappali', after: 'gozmozdony-utca/after/nappali',
         altBefore: { hu: 'A nappali a felújítás előtt: üres szoba fóliázott padlóval, hármas ablak', en: 'The living room before the renovation: an empty room with protective sheeting on the floor, triple window' },
         altAfter: { hu: 'A nappali a felújítás után: kanapé, puff, szőnyeg a hármas ablak előtt', en: 'The living room after the renovation: sofa, pouf and rug in front of the triple window' },
         objectPositionBefore: '50% 40%', objectPositionAfter: '50% 50%',
       },
       {
-        pairId: 'bedroom-01', room: { hu: 'Hálószoba', en: 'Bedroom' }, displayMode: 'side-by-side',
+        pairId: 'bedroom-01', room: { hu: 'Hálószoba', en: 'Bedroom' }, displayMode: 'slider',
         before: 'gozmozdony-utca/before/haloszoba', after: 'gozmozdony-utca/after/haloszoba',
         altBefore: { hu: 'A hálószoba a felújítás előtt: régi erkélyajtó, klíma, csupasz falak', en: 'The bedroom before the renovation: old balcony door, air conditioner, bare walls' },
         altAfter: { hu: 'A hálószoba a felújítás után: ágy, komód, függönyök az erkélyajtó előtt', en: 'The bedroom after the renovation: bed, chest of drawers, curtains in front of the balcony door' },
         objectPositionBefore: '50% 50%', objectPositionAfter: '50% 50%',
       },
       {
-        pairId: 'bathroom-01', room: { hu: 'Fürdőszoba', en: 'Bathroom' }, displayMode: 'side-by-side',
+        pairId: 'bathroom-01', room: { hu: 'Fürdőszoba', en: 'Bathroom' }, displayMode: 'slider',
         before: 'gozmozdony-utca/before/furdo', after: 'gozmozdony-utca/after/furdo',
         altBefore: { hu: 'A fürdőszoba a bontás után: leszedett csempe, csupasz falak', en: 'The bathroom after demolition: tiles removed, bare walls' },
         altAfter: { hu: 'A fürdőszoba a felújítás után: új burkolat, kád, mosdópult és mosógép', en: 'The bathroom after the renovation: new tiling, bathtub, vanity and washing machine' },
@@ -336,28 +335,28 @@ export const projects = [
         objectPositionBefore: '50% 62%', objectPositionAfter: '50% 55%', aspect: '4 / 3',
       },
       {
-        pairId: 'living-room-01', room: { hu: 'Nappali', en: 'Living room' }, displayMode: 'side-by-side',
+        pairId: 'living-room-01', room: { hu: 'Nappali', en: 'Living room' }, displayMode: 'slider',
         before: 'balazs-bela-utca/before/nappali', after: 'balazs-bela-utca/after/nappali',
         altBefore: { hu: 'A nappali a felújítás előtt: zöld kanapé, szürke szőnyeg, sötét bútorok', en: 'The living room before the renovation: green sofa, grey rug, dark furniture' },
         altAfter: { hu: 'A nappali a felújítás után: bouclé kanapé, falpanelek, fotel és állólámpa', en: 'The living room after the renovation: bouclé sofa, wall panelling, armchair and floor lamp' },
         objectPositionBefore: '50% 50%', objectPositionAfter: '50% 50%',
       },
       {
-        pairId: 'kitchen-01', room: { hu: 'Konyha', en: 'Kitchen' }, displayMode: 'side-by-side',
+        pairId: 'kitchen-01', room: { hu: 'Konyha', en: 'Kitchen' }, displayMode: 'slider',
         before: 'balazs-bela-utca/before/konyha', after: 'balazs-bela-utca/after/konyha',
         altBefore: { hu: 'A konyha a felújítás előtt: fekete konyhabútor és hűtő', en: 'The kitchen before the renovation: black cabinets and fridge' },
         altAfter: { hu: 'A konyha a felújítás után: krémszínű konyhabútor, fa munkalap', en: 'The kitchen after the renovation: cream cabinets, wooden worktop' },
         objectPositionBefore: '50% 50%', objectPositionAfter: '50% 50%',
       },
       {
-        pairId: 'bathroom-01', room: { hu: 'Fürdőszoba', en: 'Bathroom' }, displayMode: 'side-by-side',
+        pairId: 'bathroom-01', room: { hu: 'Fürdőszoba', en: 'Bathroom' }, displayMode: 'slider',
         before: 'balazs-bela-utca/before/furdo', after: 'balazs-bela-utca/after/furdo',
         altBefore: { hu: 'A fürdőszoba a felújítás előtt: narancssárga csíkos csempe, régi mosdó', en: 'The bathroom before the renovation: orange striped tiles, old washbasin' },
         altAfter: { hu: 'A fürdőszoba a felújítás után: natúr burkolat, fa mosdópult, kerek tükör', en: 'The bathroom after the renovation: natural tiles, wooden vanity, round mirror' },
         objectPositionBefore: '50% 50%', objectPositionAfter: '50% 50%',
       },
       {
-        pairId: 'loggia-01', room: { hu: 'Loggia', en: 'Loggia' }, displayMode: 'side-by-side',
+        pairId: 'loggia-01', room: { hu: 'Loggia', en: 'Loggia' }, displayMode: 'slider',
         before: 'balazs-bela-utca/before/loggia', after: 'balazs-bela-utca/after/loggia',
         altBefore: { hu: 'A loggia korábban: műfű, sötét asztal és székek', en: 'The loggia before: artificial grass, dark table and chairs' },
         altAfter: { hu: 'A loggia most: étkezőasztal fa székekkel, függőfotel, szőnyeg', en: 'The loggia now: dining table with wooden chairs, hanging chair, rug' },

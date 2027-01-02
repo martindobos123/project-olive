@@ -174,10 +174,7 @@ export function ProjectCard(p, { headingLevel = 3 } = {}) {
     <${h} class="pcard-title" id="pc-${code}"><a href="${url}">${esc(title)}</a></${h}>
     <p>${esc(t({hu:copy,en:copyEn}))}</p>
     ${Tags(p.tags)}
-    ${ba ? `<div class="pcard__ba" role="group" aria-label="${t({ hu: 'Előtte–utána előnézet', en: 'Before and after preview' })}: ${esc(t(ba.room))}">
-      <figure>${Picture(ba.before, { alt: ba.altBefore, sizes: '11rem', objectPosition: ba.objectPositionBefore })}<figcaption>${t(L.before)}</figcaption></figure>
-      <figure>${Picture(ba.after, { alt: ba.altAfter, sizes: '11rem', objectPosition: ba.objectPositionAfter })}<figcaption>${t(L.after)}</figcaption></figure>
-    </div>` : ''}
+    ${ba ? `<div class="pcard__compare">${BeforeAfterSlider({...ba,room:code+' · '+t(ba.room),aspect:'16 / 9',note:null},{sizes:'22rem'})}</div>` : ''}
     <a class="link-arrow" href="${url}">${t({ hu: 'Projekt megtekintése', en: 'View project' })}<span class="visually-hidden">: ${esc(title)}</span></a>
   </div>
 </article></li>`;
