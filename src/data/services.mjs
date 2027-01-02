@@ -137,8 +137,8 @@ export const services = [
     pageKey: 'bespoke',
     title: {hu:'Egyedi projektek', en:'Bespoke projects'},
     text: {
-      hu:'Egy kastély vagy villa felújítását tervezi? Szívesen megismernénk az épületet és az elképzeléseit. Egy vadászkastély, egy régi budai villa vagy egy apró erdei faház berendezése is álommunka lenne számunkra. Ha a feladat úgy kívánja, akár egy évig kizárólag az Ön projektjén dolgoznánk.',
-      en:'Planning to renovate a castle or villa? We’d love to hear about your plans for the building. A hunting lodge, a period villa in the Buda hills or a tiny woodland cabin would be a dream commission for us. If needed, we’d dedicate up to a year exclusively to your project.',
+      hu:'Egy kastély vagy villa felújítását tervezi? Szívesen megismernénk az épületet és az elképzeléseit. Egy vadászkastély, egy régi budai villa vagy egy erdei chalet berendezése is álommunka lenne számunkra. Ha a feladat úgy kívánja, akár egy évig kizárólag az Ön projektjén dolgoznánk.',
+      en:'Planning to renovate a castle or villa? We’d love to hear about your plans for the building. A hunting lodge, a period villa in the Buda hills or a woodland chalet would be a dream commission for us. If needed, we’d dedicate up to a year exclusively to your project.',
     },
     cta: {hu:'Milyen helyekről álmodunk?', en:'Explore our dream projects'},
   },

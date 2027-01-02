@@ -13,6 +13,7 @@ const inspiration = {
     credit: 'Kontiki',
     url: 'https://commons.wikimedia.org/wiki/File:V._N%C3%A1dasdy-kast%C3%A9ly_%283730._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k%29_2.jpg',
     licence: 'https://creativecommons.org/licenses/by-sa/2.5/hu/',
+    licenceName: 'CC BY-SA 2.5 HU',
   },
   library: {
     sizes: [640, 1040, 1560],
@@ -22,35 +23,61 @@ const inspiration = {
     url: 'https://unsplash.com/photos/a-staircase-in-a-library-with-a-chandelier-hanging-from-the-ceiling-LT9XWac-0Mw',
   },
   villa: {
-    sizes: [720, 1440, 810],
-    place: ['Villa a Garda-tónál, Olaszország', 'Villa on Lake Garda, Italy'],
-    alt: ['A sárga villa nyitott ajtaja a napos teraszra és a kertre néz.', 'Open doors at a yellow villa overlooking a sunlit terrace and garden.'],
-    credit: 'Marc Snailum · Unsplash',
-    url: 'https://unsplash.com/photos/elegant-villa-with-manicured-gardens-by-a-lake-8oOPN5I_d2A',
+    file: 'barabas-villa',
+    sizes: [720, 1440, 771],
+    place: ['Barabás-villa, Budapest XII. kerület', 'Barabás Villa, Buda, Budapest'],
+    alt: ['A Barabás-villa oszlopos terasza és kék zsalugáterei a kert felől.', 'The columned terrace and blue shutters of Barabás Villa seen from the garden.'],
+    credit: 'Thaler Tamas',
+    url: 'https://commons.wikimedia.org/wiki/File:BarabasVillaFotoThalerTamas.jpg',
+    licence: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    licenceName: 'CC BY-SA 4.0',
   },
-  cabin: {
-    sizes: [640, 1040, 1560],
-    place: ['Erdei faház, Ausztria', 'Woodland cabin, Austria'],
-    alt: ['Keskeny erdei ösvény vezet a fenyők között álló kis faházhoz.', 'A narrow path through the trees leads to a small timber cabin in Austria.'],
-    credit: 'Daniel J. Schwarz · Unsplash',
-    url: 'https://unsplash.com/photos/brown-wooden-house-in-the-middle-of-green-trees-BNX4W2GDjxI',
+  chalet: {
+    sizes: [480, 800, 1200],
+    alt: ['Hóval borított erdei chalet, az erkély mögül meleg fény szűrődik ki a fenyők közé.', 'Snow-covered woodland chalet with warm light on the balcony among the pines.'],
+    credit: 'Darien Attridge',
+    url: 'https://unsplash.com/photos/wooden-cabin-surrounded-by-snow-and-pine-trees-cXp9gTERtvk',
+  },
+  fireplace: {
+    sizes: [720, 1440, 960],
+    alt: ['Égő kandalló és narancsszínű olvasófotelek egy havas kertre néző nappaliban.', 'A lit fireplace and orange reading chairs in a living room overlooking a snowy garden.'],
+    credit: 'Clay Banks',
+    url: 'https://unsplash.com/photos/cozy-living-room-with-fireplace-and-orange-chairs-aqdQyt580zY',
   },
 };
 
+function photoImage(name, priority = false) {
+  const photo = inspiration[name];
+  const base = '/images/bespoke/' + (photo.file || name);
+  const [small, large, height] = photo.sizes;
+  const sizes = name === 'chalet' ? '(min-width:1280px) 310px, (min-width:900px) 24vw, 44vw'
+    : '(min-width:1280px) 656px, (min-width:900px) 52vw, 94vw';
+  return `<img width="${large}" height="${height}" style="width:100%" alt="${esc(tr(...photo.alt))}" src="${base}-${small}.webp"
+      srcset="${base}-${small}.webp ${small}w, ${base}-${large}.webp ${large}w"
+      sizes="${sizes}"
+      ${priority ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+}
+
+function photoCredit({url, credit}) {
+  return `<a rel="noopener" href="${esc(url)}">${esc(credit)}</a>`;
+}
+
 export function inspirationPhoto(name, { compact = false } = {}) {
   const photo = inspiration[name];
-  const base = '/images/bespoke/' + name;
-  const [small, large, height] = photo.sizes;
-  const landmark = tr(...photo.place);
-  const alt = tr(...photo.alt);
-  const credit = `<a rel="noopener" href="${esc(photo.url)}">${esc(photo.credit)}</a>` +
-    (photo.licence ? ` · <a rel="license" href="${photo.licence}">CC BY-SA 2.5 HU</a> (${tr('átméretezve', 'resized')})` : '');
+  const credit = photoCredit(photo) +
+    (photo.licence ? ` · <a rel="license" href="${photo.licence}">${photo.licenceName}</a> (${tr('átméretezve', 'resized')})` : '');
   return `<figure class="bespoke-photo" style="margin:0">
-    <img width="${large}" height="${height}" style="width:100%" alt="${esc(alt)}" src="${base}-${small}.webp"
-      srcset="${base}-${small}.webp ${small}w, ${base}-${large}.webp ${large}w"
-      sizes="(min-width:1280px) 656px, (min-width:900px) 52vw, 94vw"
-      ${name === 'manor' && !compact ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>
-    <figcaption class="caption">${tr('Inspiráció', 'Inspiration')} · ${landmark}<br><small>${tr('Fotó', 'Photo')} · ${credit}</small></figcaption>
+    ${photoImage(name, name === 'manor' && !compact)}
+    <figcaption class="caption">${tr('Inspiráció', 'Inspiration')} · ${tr(...photo.place)}<br><small>${tr('Fotó', 'Photo')} · ${credit}</small></figcaption>
+  </figure>`;
+}
+
+function winterPhotos() {
+  return `<figure class="bespoke-photo" style="margin:0">
+    <div class="bespoke-winter">${photoImage('chalet')}${photoImage('fireplace')}</div>
+    <figcaption class="caption">${tr('Inspirációk · Erdei chalet és kandallós nappali','Inspiration · Woodland chalet and fireside living room')}<br>
+      <small>${tr('Fotók', 'Photos')} · ${photoCredit(inspiration.chalet)} · ${photoCredit(inspiration.fireplace)} · Unsplash</small>
+    </figcaption>
   </figure>`;
 }
 
@@ -81,7 +108,7 @@ export function bespokePage({ orgLd, breadcrumbLd, crumb }) {
       <div>
         <span class="eyebrow">${tr('Kastély- és villafelújítás', 'Castle and villa renovation')}</span>
         <h1>${tr('Ilyen felújításokról álmodunk.', 'The renovations we dream about.')}</h1>
-        <p>${tr('Egyszer szeretnénk felújítani és berendezni egy vadászkastélyt. Ugyanilyen lelkesedéssel vágnánk bele egy régi budai villa, egy vízimalom vagy egy apró erdei faház átalakításába is.', 'We’d love to restore and furnish a hunting lodge one day. We’d be just as excited to renovate a period villa in the Buda hills, turn an old watermill into a home or bring a little woodland cabin back to life.')}</p>
+        <p>${tr('Egyszer szeretnénk felújítani és berendezni egy vadászkastélyt. Ugyanilyen lelkesedéssel vágnánk bele egy régi budai villa, egy vízimalom vagy egy erdei chalet átalakításába is.', 'We’d love to restore and furnish a hunting lodge one day. We’d be just as excited to renovate a period villa in the Buda hills, turn an old watermill into a home or bring a woodland chalet back to life.')}</p>
         <a class="btn btn--solid" data-cta="bespoke_contact" href="#erdeklodes">${tr('Mesélek a tervemről', 'Tell us about your idea')} <span aria-hidden="true">↓</span></a>
       </div>
       ${inspirationPhoto('manor')}
@@ -122,13 +149,13 @@ export function bespokePage({ orgLd, breadcrumbLd, crumb }) {
     </div>
   </section>
 
-  <section class="wrap bespoke-pair bespoke-detail bespoke-cabin" aria-labelledby="wood-title">
-    ${inspirationPhoto('cabin')}
+  <section class="wrap bespoke-pair bespoke-detail bespoke-cabin" id="chalet" aria-labelledby="wood-title">
+    ${winterPhotos()}
     <div>
-      <span class="eyebrow">${tr('Egy apró faház', 'A tiny cabin')}</span>
+      <span class="eyebrow">${tr('Chalet a havas erdőben', 'A chalet in the snowy woods')}</span>
       <h2 id="wood-title">${tr('Hol inná meg a reggeli kávéját?', 'Where would you have your morning coffee?')}</h2>
-      <p>${tr('Képzelje el, hogy ott állunk a faházban. Ön megmutatja, honnan a legszebb a kilátás, mi pedig már azon gondolkodunk, hogyan férne el ott egy mély ablakpad, mellette a könyvei és egy kis asztal.', 'Imagine sitting together in a little cabin. You show us where the view is best. We’re already working out how to fit a deep window seat there, with your books within reach and a small table for your morning coffee.')}</p>
-      <p>${tr('Ha a házban minden centiméter számít, a pad alá kerülhet az ágynemű, a lépcső alá a tűzifa. Egy ilyen kis ház berendezését ugyanúgy élveznénk, mint egy egész kastélyét.', 'When every centimetre counts, the bedding can tuck under the seat and the firewood under the stairs. We’d enjoy furnishing this tiny cabin just as much as an entire castle.')}</p>
+      <p>${tr('A kandalló mellett vagy a havas erdőre néző ablaknál? Úgy is megtervezhetjük a nappalit, hogy a mély, párnázott ablakpadról a tüzet és a fenyőket is lássa. Mellé kerülhet egy kis asztal és egy polc a könyveinek.', 'By the fire or by the window overlooking the snowy woods? We could position a deep, cushioned window seat so you can see both the fire and the pines. A small table and a shelf for your books would be within reach.')}</p>
+      <p>${tr('Ha a házban minden centiméter számít, a pad alá kerülhet az ágynemű, a lépcső alá a tűzifa. Egy ilyen kis ház berendezését ugyanúgy élveznénk, mint egy egész kastélyét.', 'When every centimetre counts, the bedding can tuck under the seat and the firewood under the stairs. We’d enjoy furnishing this chalet just as much as an entire castle.')}</p>
     </div>
   </section>
 

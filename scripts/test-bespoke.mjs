@@ -35,7 +35,16 @@ for (const [home, page, alt, label, name, contact] of [
     }
     assert.ok(html.includes(home === '/' ? '<title>Kastélyfelújítás és villafelújítás' : '<title>Castle and villa renovation'));
     assert.match(html,/Adrian Botica · Unsplash/);
-    assert.match(html,/Marc Snailum · Unsplash/);
+    assert.match(html,/Barabás[- ](v|V)illa/);
+    assert.ok(html.includes('File:BarabasVillaFotoThalerTamas.jpg'));
+    assert.ok(html.includes('https://creativecommons.org/licenses/by-sa/4.0/'));
+    assert.match(html,/Thaler Tamas/);
+    assert.match(html,/Darien Attridge/);
+    assert.match(html,/Clay Banks/);
+    assert.doesNotMatch(html,/Lake Garda|Garda-tónál|tiny cabin|apró faház|Woodland cabin, Austria/i);
+    for(const photo of ['barabas-villa','chalet','fireplace']){
+      assert.ok(html.includes('/images/bespoke/'+photo+'-'));
+    }
     assert.equal((html.match(/<figure class="bespoke-photo"/g)||[]).length,4);
   });
 }
